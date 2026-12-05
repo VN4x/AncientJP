@@ -1,0 +1,251 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AmbientHeroBg from '../components/AmbientHeroBg.astro';
+import PillarExplorer from '../components/PillarExplorer.astro';
+import { HERO_STATS, SAMURAI_TIERS } from '../data/vitalityData';
+
+const portalCards = [
+  {
+    href: '/nutrition',
+    code: '02 // KAEN',
+    title: 'Nutritional Architecture & Seasonal Engine',
+    summary: 'Rice-and-fish fuel, raw onion enzymes, evening lettuce sedative, the 4-item Exclusion Matrix, Summer/Winter menus, and Nagasaki coal-passer profiles.',
+    bg: '/images/theme-fire-smoke.jpg',
+    border: 'hover:border-orange-500/60',
+    badge: 'text-orange-300 bg-orange-500/15 border-orange-500/30',
+  },
+  {
+    href: '/hydropathy',
+    code: '03 // MIZU',
+    title: 'Hydropathy, Thermal Shock & Atmosphere',
+    summary: 'Interactive 1-gallon water tracker, live 20-min hot soak -> cold plunge contrast timer, night-air exposure, and sake/tobacco moderation.',
+    bg: '/images/theme-glacial-crystal.jpg',
+    border: 'hover:border-cyan-400/60',
+    badge: 'text-cyan-200 bg-cyan-500/15 border-cyan-400/30',
+  },
+  {
+    href: '/composition',
+    code: '04 // BALANCE',
+    title: 'Body Composition Lab',
+    summary: 'Non-pharmacological protocols for Leanness Correction vs. Obesity Reduction across all 6 physiological variables, with direct Planner sync.',
+    panel: {
+      glyph: '04',
+      caption: 'Balance',
+      wash: 'bg-gradient-to-br from-amber-400/25 via-transparent to-orange-950/40',
+      ink: 'text-amber-200/40',
+    },
+    border: 'hover:border-amber-400/60',
+    badge: 'text-amber-200 bg-amber-500/15 border-amber-400/30',
+  },
+  {
+    href: '/practice',
+    code: '05 // DOJO',
+    title: '7-Week Roadmap, Even Temper & Movement Matrix',
+    summary: 'Persistent 4-phase habit tracker, the Samurai Daimio cliff account, and all 7 foundational partner & self-resistant protocols.',
+    panel: {
+      glyph: '05',
+      caption: 'Dojo',
+      wash: 'bg-gradient-to-br from-red-500/25 via-transparent to-red-950/45',
+      ink: 'text-red-200/40',
+    },
+    border: 'hover:border-red-500/60',
+    badge: 'text-red-200 bg-red-500/15 border-red-400/30',
+  },
+  {
+    href: '/planner',
+    code: '06 // SYNTHESIS',
+    title: 'Interactive Daily Vitality Planner',
+    summary: 'Personalized hydration schedule, walk & +50% endurance calculator, seasonal meal portioning, animated breathing pacer, and Markdown export.',
+    bg: '/images/hero-pyromancer-poster.webp',
+    width: 1536,
+    height: 1024,
+    border: 'hover:border-sky-400/60',
+    badge: 'text-sky-200 bg-sky-500/15 border-sky-400/30',
+  },
+];
+---
+
+<BaseLayout
+  title="KŪKAN & KAEN — Blueprint for Contemporary Vitality"
+  description="Adapting the Ancient Japanese Jiu-Jitsu Diet, Hydration, and Life System into an interactive editorial platform."
+  theme="obsidian"
+  activePath="/"
+>
+  <!-- Full-Bleed Pyromancer Hero -->
+  <section class="relative isolate flex min-h-[88vh] items-center overflow-hidden border-b border-[var(--border-subtle)]">
+    <AmbientHeroBg
+      poster="/images/hero-pyromancer-poster.webp"
+      webmSrc="/videos/hero-pyromancer.webm"
+      mp4Src="/videos/hero-pyromancer.mp4"
+      alt="Ancient pyromancer standing between volcanic flames and twin glacial cyan streams"
+      opacityClass="opacity-80"
+      overlayStyle="background: linear-gradient(180deg, rgba(9,11,15,0.58) 0%, rgba(9,11,15,0.42) 45%, rgba(9,11,15,0.94) 100%), radial-gradient(circle at 50% 42%, rgba(9,11,15,0.18), rgba(9,11,15,0.82) 78%);"
+    />
+
+    <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="max-w-3xl reveal-up">
+        <p class="stat-mono inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] text-amber-300 backdrop-blur-md">
+          <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
+          Samurai Caste Life System · Est. Antiquity · Recorded 1903
+        </p>
+
+        <h1 class="font-editorial mt-6 text-4xl font-bold leading-[1.08] tracking-wide text-white sm:text-6xl lg:text-7xl">
+          KŪKAN &amp; KAEN
+        </h1>
+        <p class="font-editorial mt-3 text-xl text-orange-200/90 sm:text-2xl">
+          Blueprint for Contemporary Vitality
+        </p>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-200/90 sm:text-lg">
+          Adapting the Ancient Japanese <em>Jiu-Jitsu</em> (“muscle-breaking”) Diet, Hydration, and Life System—where internal digestive fire and pure hydropathic water forge unmatched functional endurance without brute muscular bulk.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="/planner" class="btn-fire inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm tracking-wide">
+            <span>Launch Daily Planner</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </a>
+          <a href="#pillars" class="btn-ghost inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold backdrop-blur-md">
+            <span>Explore the 4 Pillars</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Historical Efficacy Strip -->
+      <div class="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {HERO_STATS.map((stat) => (
+          <div class="glass-panel rounded-2xl p-5 backdrop-blur-xl">
+            <p
+              class:list={[
+                'stat-mono text-2xl font-bold sm:text-3xl',
+                stat.accent === 'fire' ? 'text-orange-400' : 'text-cyan-300',
+              ]}
+            >
+              {stat.value}
+            </p>
+            <p class="mt-1 text-sm font-semibold text-white">{stat.label}</p>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300/85">{stat.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Samurai 3-Tier Architecture & Comparative Assessment -->
+  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <span class="stat-mono text-xs uppercase tracking-[0.2em] text-orange-400">Section 01 // Theoretical Foundation</span>
+      <h2 class="font-editorial mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
+        Organic Power Over Brute Hypertrophy
+      </h2>
+      <p class="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
+        Refined for over two millennia by Japan’s hereditary warrior caste, <em>jiu-jitsu</em> united combat leverage, nutritional simplicity, internal/external hydropathy, atmospheric exposure, and mental governance into a single daily life discipline.
+      </p>
+    </div>
+
+    <!-- 3 Tiers -->
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {SAMURAI_TIERS.map((item, idx) => (
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between">
+            <span class="stat-mono text-xs uppercase tracking-[0.18em] text-cyan-300">{item.element}</span>
+            <span class="stat-mono text-xs text-white/40">0{idx + 1}</span>
+          </div>
+          <h3 class="font-editorial mt-3 text-xl font-semibold text-white">{item.tier}</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">{item.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Comparative Assessment -->
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="glass-card rounded-2xl border-l-4 border-l-orange-500 p-7">
+        <span class="stat-mono text-xs uppercase tracking-[0.16em] text-orange-400">Japanese Samurai Paradigm</span>
+        <h3 class="font-editorial mt-2 text-2xl font-semibold text-white">Digestive Purity &amp; Structural Leverage</h3>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+          <li>• Physical weakness, chronic fatigue, or long illness is viewed as an unnatural eccentricity or freak occurrence, not as ordinary variance. Hancock records that the Japanese look upon lack of fitness as a freak or an eccentricity.</li>
+          <li>• Light, nutrient-dense whole foods leave vital energy unencumbered, directing maximum oxygenated blood flow to active neuromuscular tissues.</li>
+          <li>• Foundational diet, clean assimilation, and daily environmental habits supersede raw muscular bulk.</li>
+        </ul>
+      </div>
+
+      <div class="glass-card rounded-2xl border-l-4 border-l-slate-500 p-7">
+        <span class="stat-mono text-xs uppercase tracking-[0.16em] text-slate-400">Modern Western Athletic Model</span>
+        <h3 class="font-editorial mt-2 text-2xl font-semibold text-white">Heavy Feeding &amp; Muscular Bulk</h3>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+          <li>• Celebrates massive muscular bulk, heavy iron exertion, and high-calorie meat-heavy feeding.</li>
+          <li>• Heavy animal fats, rich meats, and excessive protein burden digestive organs, generating metabolic exudate and systemic sluggishness.</li>
+          <li>• Muscular mass without clean digestion and cellular respiration becomes an encumbrance—evidenced by the 1900 Allied campaign marching gap.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="editorial-rule mx-auto max-w-7xl"></div>
+
+  <PillarExplorer />
+
+  <!-- Elemental Multi-Page Atlas -->
+  <section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <span class="stat-mono text-xs uppercase tracking-[0.2em] text-orange-400">System Atlas</span>
+      <h2 class="font-editorial mt-2 text-3xl font-bold text-white sm:text-4xl">
+        Explore Each Elemental Domain
+      </h2>
+      <p class="mt-2 text-sm text-[var(--text-muted)]">
+        Each chapter adopts its own elemental palette—volcanic soot and ember for nutrition and metabolism, abyssal sapphire and glacial cyan for hydropathy, and dual-element obsidian for movement and daily planning.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {portalCards.map((card) => (
+        <a
+          href={card.href}
+          class:list={[
+            'group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-all duration-300 hover:-translate-y-1',
+            card.border,
+          ]}
+        >
+          {card.bg && (
+            <img
+              src={card.bg}
+              alt=""
+              aria-hidden="true"
+              width={card.width}
+              height={card.height}
+              class="absolute inset-0 h-full w-full object-cover opacity-15 transition duration-500 group-hover:scale-105 group-hover:opacity-25"
+            />
+          )}
+          {card.panel && (
+            <div aria-hidden="true" class:list={['pointer-events-none absolute inset-0', card.panel.wash]}>
+              <span class:list={['font-editorial absolute top-3 right-4 text-6xl font-bold leading-none', card.panel.ink]}>
+                {card.panel.glyph}
+              </span>
+              <span class:list={['stat-mono absolute right-4 bottom-4 text-[11px] uppercase tracking-[0.28em]', card.panel.ink]}>
+                {card.panel.caption}
+              </span>
+            </div>
+          )}
+          <div class="relative z-10 flex h-full flex-col justify-between">
+            <div>
+              <span class:list={['stat-mono inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold', card.badge]}>
+                {card.code}
+              </span>
+              <h3 class="font-editorial mt-4 text-xl font-bold text-white group-hover:text-orange-200 transition-colors">
+                {card.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-300/90">
+                {card.summary}
+              </p>
+            </div>
+            <div class="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/80 group-hover:text-white">
+              <span>Enter Domain</span>
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

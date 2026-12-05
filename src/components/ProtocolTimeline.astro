@@ -1,0 +1,61 @@
+<section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+  <div class="glass-card rounded-3xl p-6 sm:p-9">
+    <div class="flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
+      <div>
+        <span class="stat-mono text-xs uppercase tracking-[0.18em] text-sky-300">Daily Execution Sheet</span>
+        <h2 class="font-editorial mt-1 text-2xl font-bold text-white sm:text-3xl">
+          Chronological Protocol Timeline
+        </h2>
+        <p class="mt-1 text-xs text-[var(--text-muted)]">
+          Auto-computed from your <span class="stat-mono text-white" x-text="wakeTime"></span> wake time and <span class="stat-mono text-white" x-text="goal.toUpperCase()"></span> sleep target (<span x-text="targetSleepHours"></span>).
+          <span x-show="goal === 'obesity'" x-cloak> Hancock’s figure is a short historical reduction, not a standing bedtime. Stop if you feel unwell.</span>
+        </p>
+      </div>
+
+      <div class="no-print flex flex-wrap gap-2.5">
+        <button type="button" @click="cycleDrill()" class="btn-ghost stat-mono rounded-xl px-3.5 py-2 text-xs cursor-pointer">
+          Rotate Drill ↻
+        </button>
+        <button type="button" @click="copyMarkdownPlan()" class="btn-water stat-mono rounded-xl px-4 py-2 text-xs cursor-pointer" x-text="copied ? '✓ Copied Markdown' : 'Copy Markdown Plan'"></button>
+        <button type="button" onclick="window.print()" class="btn-ghost stat-mono rounded-xl px-3.5 py-2 text-xs cursor-pointer">
+          Print Sheet
+        </button>
+        <button type="button" @click="resetToday()" class="btn-ghost stat-mono rounded-xl px-3.5 py-2 text-xs text-rose-300 cursor-pointer">
+          Reset Today
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-6 space-y-3">
+      <template x-for="item in timelineItems" :key="item.id">
+        <label
+          :class="dailyChecks[item.id] ? 'border-emerald-400/30 bg-emerald-950/15' : 'border-white/10 bg-black/30 hover:border-sky-400/40'"
+          class="flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition"
+        >
+          <input
+            type="checkbox"
+            :checked="!!dailyChecks[item.id]"
+            @change="toggleCheck(item.id)"
+            class="mt-1 h-4 w-4 shrink-0 accent-sky-400 cursor-pointer"
+          />
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="stat-mono rounded-md bg-white/10 px-2.5 py-0.5 text-xs font-bold text-sky-300" x-text="item.time"></span>
+              <h3
+                :class="dailyChecks[item.id] ? 'line-through text-slate-400' : 'text-white'"
+                class="font-semibold text-sm sm:text-base"
+                x-text="item.title"
+              ></h3>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]" x-text="item.detail"></p>
+          </div>
+        </label>
+      </template>
+    </div>
+
+    <div class="no-print mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-[var(--text-muted)]">
+      <span>Need the live 20-min Hot Soak → Cold Plunge timer?</span>
+      <a href="/hydropathy" class="stat-mono font-semibold text-cyan-300 hover:underline">Open Thermal Shock Timer →</a>
+    </div>
+  </div>
+</section>

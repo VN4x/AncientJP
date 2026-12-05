@@ -1,0 +1,125 @@
+---
+interface Props {
+  poster: string;
+  mp4Src?: string;
+  webmSrc?: string;
+  alt?: string;
+  opacityClass?: string;
+  overlayStyle: string;
+}
+
+const {
+  poster,
+  mp4Src,
+  webmSrc,
+  alt = '',
+  opacityClass = 'opacity-75',
+  overlayStyle,
+} = Astro.props;
+
+const hasVideo = Boolean(mp4Src || webmSrc);
+---
+
+<div class:list={['pointer-events-none absolute inset-0 -z-20 overflow-hidden', opacityClass]}>
+  <!-- Static high-resolution poster / fallback layer -->
+  <img
+    src={poster}
+    alt={alt}
+    aria-hidden={alt ? undefined : 'true'}
+    class="h-full w-full object-cover object-center"
+  />
+
+  {hasVideo && (
+    <div
+      x-data="{
+        reduced: false,
+        paused: false,
+        init() {
+          this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          try {
+            this.paused = localStorage.getItem('kukan_ambient_motion') === 'paused';
+          } catch (e) {
+            this.paused = false;
+          }
+          this.syncPlayback();
+          window.addEventListener('kukan-motion-updated', () => {
+            try {
+              this.paused = localStorage.getItem('kukan_ambient_motion') === 'paused';
+            } catch (e) {}
+            this.syncPlayback();
+          });
+        },
+        syncPlayback() {
+          const vid = this.$refs.bgVideo;
+          if (!vid) return;
+          vid.muted = true;
+          if (this.reduced || this.paused) {
+            vid.pause();
+          } else {
+            const p = vid.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        }
+      }"
+      class="absolute inset-0"
+    >
+      <video
+        x-ref="bgVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={poster}
+        aria-hidden="true"
+        :class="(reduced || paused) ? 'opacity-0' : 'opacity-100'"
+        class="h-full w-full scale-[1.02] object-cover object-center transition-opacity duration-500"
+      >
+        {webmSrc && <source src={webmSrc} type="video/webm" />}
+        {mp4Src && <source src={mp4Src} type="video/mp4" />}
+      </video>
+    </div>
+  )}
+</div>
+
+<!-- Contrast gradient overlay -->
+<div class="pointer-events-none absolute inset-0 -z-10" style={overlayStyle}></div>
+
+{hasVideo && (
+  <div
+    x-data="{
+      reduced: false,
+      paused: false,
+      init() {
+        this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try {
+          this.paused = localStorage.getItem('kukan_ambient_motion') === 'paused';
+        } catch (e) {}
+      },
+      toggle() {
+        this.paused = !this.paused;
+        try {
+          localStorage.setItem('kukan_ambient_motion', this.paused ? 'paused' : 'playing');
+        } catch (e) {}
+        window.dispatchEvent(new CustomEvent('kukan-motion-updated'));
+      }
+    }"
+    class="no-print absolute right-4 bottom-4 z-20 sm:right-6 sm:bottom-6"
+  >
+    <button
+      type="button"
+      x-show="!reduced"
+      @click="toggle()"
+      :aria-pressed="!paused"
+      class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-[11px] font-medium text-slate-200 backdrop-blur-md transition hover:border-white/35 hover:text-white cursor-pointer"
+    >
+      <span
+        class="h-1.5 w-1.5 rounded-full transition-colors"
+        :class="paused ? 'bg-slate-400' : 'bg-orange-400 animate-pulse'"
+      ></span>
+      <span class="stat-mono uppercase tracking-wider" x-text="paused ? 'Ambient Video: Paused' : 'Ambient Video: ON'">
+        Ambient Video: ON
+      </span>
+    </button>
+  </div>
+)}

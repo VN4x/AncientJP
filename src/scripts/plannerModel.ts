@@ -1,0 +1,243 @@
+import { splitDoses } from './plannerRules.ts';
+
+export const DRILLS = [
+  'Deep Abdominal Breathing + Self-Resistant Arm Arcs',
+  '"The Struggle" Full-Body Trunk Resistance',
+  'Wrist-to-Wrist & Self-Resistant Forearm Arcs',
+  'Back-to-Back Spinal Leverage Lift',
+  'Seated Leg Resistance (Foot, Ankle, Shin & Knee)',
+  'Spine-Clasp / Chin-Press & Throat Counters',
+  'Bamboo Pole Tensioning & Side-Falling Agility',
+];
+
+const HYDRATION_NOTES = [
+  'cool spring water (first flush)',
+  'cool water mid-morning',
+  'cool water before lunch',
+  'cool water afternoon',
+  'cool water pre-bath',
+  'cool water post-plunge',
+  'cool water early evening',
+  'final flush (90m pre-sleep)',
+];
+
+const HYDRATION_OFFSETS = [10, 120, 270, 420, 570, 660, 780, 870];
+
+export type BreathPhase = { label: string; sec: number; scale: number; freq: number };
+
+export type TimelineItem = { id: string; time: string; title: string; detail: string };
+
+export type MealSlot = { label: string; items?: string[] } | null;
+
+export function addMinutes(baseHHMM: string, deltaMins: number): string {
+  const parts = (baseHHMM || '06:30').split(':');
+  const h = parseInt(parts[0], 10) || 6;
+  const m = parseInt(parts[1], 10) || 30;
+  const total = (((h * 60 + m + deltaMins) % 1440) + 1440) % 1440;
+  const nh = String(Math.floor(total / 60)).padStart(2, '0');
+  const nm = String(total % 60).padStart(2, '0');
+  return `${nh}:${nm}`;
+}
+
+export function weightMin(unit: string): number {
+  return unit === 'lb' ? 77 : 35;
+}
+
+export function weightMax(unit: string): number {
+  return unit === 'lb' ? 441 : 200;
+}
+
+export function displayWeight(weightKg: number, unit: string): number {
+  return unit === 'lb' ? Math.round(weightKg * 2.20462) : Math.round(weightKg);
+}
+
+export function weightKgFromDisplay(val: unknown, unit: string): number | null {
+  const n = Number(val);
+  if (!isFinite(n)) return null;
+  let kg = unit === 'lb' ? n / 2.20462 : n;
+  kg = Math.max(35, Math.min(200, kg));
+  return Math.round(kg * 10) / 10;
+}
+
+export function calibratedWaterOz(weightKg: number, activity: string): number {
+  const activityBonusMl = activity === 'heavy' ? 600 : activity === 'moderate' ? 300 : 0;
+  const ml = weightKg * 38 + activityBonusMl;
+  return Math.round(ml / 29.5735);
+}
+
+export function calibratedLiters(oz: number): string {
+  return (oz * 0.0295735).toFixed(2);
+}
+
+export function walkDistanceKm(minutes: number, speedKmh: number): string {
+  return ((minutes / 60) * speedKmh).toFixed(2);
+}
+
+export function walkDistanceMi(minutes: number, speedKmh: number): string {
+  return ((minutes / 60) * speedKmh * 0.621371).toFixed(2);
+}
+
+export function walkSteps(distanceKm: string): number {
+  return Math.round(Number(distanceKm) * 1310);
+}
+
+export function walkCalories(speedKmh: number, weightKg: number, minutes: number): number {
+  const met = speedKmh >= 6.0 ? 4.3 : speedKmh >= 5.0 ? 3.5 : 2.8;
+  return Math.round(met * weightKg * (minutes / 60));
+}
+
+export function alliedEnduranceKm(distanceKm: string): string {
+  return (Number(distanceKm) * 1.5).toFixed(2);
+}
+
+export function riceGramsPerDay(goal: string, activity: string, season: string, weightKg: number): number {
+  if (goal === 'obesity') return 0;
+  const mult = activity === 'heavy' ? 7.5 : activity === 'moderate' ? 5.8 : 4.6;
+  const seasonBoost = season === 'winter' ? 1.15 : 0.95;
+  return Math.round(weightKg * mult * seasonBoost);
+}
+
+export function fishGramsPerDay(goal: string, weightKg: number): number {
+  const mult = goal === 'obesity' ? 2.4 : 2.1;
+  return Math.round(weightKg * mult);
+}
+
+export function targetSleepHours(goal: string): string {
+  if (goal === 'leanness') return 'at least 10 hours';
+  if (goal === 'obesity') return 'not more than 5 or 6 hours';
+  return '7 or 8 hours';
+}
+
+export function hydrationSchedule(wakeTime: string, targetOz: number) {
+  const doses = splitDoses(targetOz, 8);
+  return HYDRATION_OFFSETS.map((mins, i) => ({
+    time: addMinutes(wakeTime, mins),
+    dose: `${doses[i]} oz ${HYDRATION_NOTES[i]}`,
+    oz: doses[i],
+  }));
+}
+
+export function mealText(slot?: { items?: string[] } | null): string {
+  return slot ? (slot.items || []).join(' · ') : '';
+}
+
+export function timelineItems(input: {
+  wakeTime: string;
+  walkMinutes: number;
+  walkDistanceKm: string;
+  walkSteps: number;
+  goal: string;
+  includeDevBlock: boolean;
+  drillIndex: number;
+  drills: string[];
+  meals: { breakfast: MealSlot; luncheon: MealSlot; dinner: MealSlot };
+}): TimelineItem[] {
+  const meals = input.meals;
+  const sleepMins = input.goal === 'leanness' ? 600 : input.goal === 'obesity' ? 360 : 480;
+  const bedDelta = 1440 - sleepMins;
+  const wake = input.wakeTime;
+  const items: TimelineItem[] = [
+    { id: 't-wake', time: wake, title: 'Wake & Open Windows', detail: 'Air out sleeping space + 16 oz cool spring/distilled water flush.' },
+    { id: 't-breath-am', time: addMinutes(wake, 15), title: 'Morning Deep Abdominal Breathing', detail: '10–15 min open-window diaphragmatic expansion & contraction.' },
+    { id: 't-walk', time: addMinutes(wake, 30), title: `Morning Dew Walk (${input.walkMinutes} min)`, detail: `${input.walkDistanceKm} km (${input.walkSteps} steps). Barefoot in morning dew if outdoors.` },
+    { id: 't-breakfast', time: addMinutes(wake, 85), title: meals.breakfast?.label || '', detail: mealText(meals.breakfast) },
+    { id: 't-hands', time: addMinutes(wake, 180), title: 'Hand-Edge Toughening (Set 1–2)', detail: 'Light springy recoil blows against wooden desk/chair arm (outer hand edge).' },
+  ];
+
+  if (meals.luncheon) {
+    items.push({
+      id: 't-lunch',
+      time: addMinutes(wake, 345),
+      title: meals.luncheon.label,
+      detail: mealText(meals.luncheon),
+    });
+  }
+
+  if (input.includeDevBlock) {
+    items.push({
+      id: 't-vibecode',
+      time: addMinutes(wake, 450),
+      title: 'Modern Deep-Focus / Vibecode Block (Antigravity Mode)',
+      detail: 'Plain weak green tea (zero milk/sugar!), wrist-to-wrist forearm decompression, & upright spinal posture every 45 min.',
+    });
+  }
+
+  const drill = input.drills[input.drillIndex];
+  items.push(
+    {
+      id: 't-drill',
+      time: addMinutes(wake, 540),
+      title: 'Daily Resistant Movement Drill',
+      detail: `${drill} + evening hand-edge set.${input.drillIndex === 5 ? ' Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light.' : ''}`,
+    },
+    {
+      id: 't-bath',
+      time: addMinutes(wake, 615),
+      title: 'Contrast Hydropathy Bath',
+      detail: input.goal === 'obesity' ? 'Cold water immersion / crisp plunge for thermogenesis.' : '20-min hot soak followed immediately by cold shock plunge.',
+    },
+    { id: 't-dinner', time: addMinutes(wake, 690), title: meals.dinner?.label || '', detail: mealText(meals.dinner) },
+    { id: 't-breath-pm', time: addMinutes(wake, bedDelta - 35), title: 'Evening Breath & Even Temper Review', detail: '10–15 min diaphragmatic breathing + release daily tension.' },
+    { id: 't-sleep', time: addMinutes(wake, bedDelta), title: 'Ventilated Night-Air Sleep', detail: `Target: ${targetSleepHours(input.goal)}. Loose attire, open window airflow.` },
+  );
+
+  return items;
+}
+
+export function breathSequence(preset: string): BreathPhase[] {
+  if (preset === 'box') {
+    return [
+      { label: 'Inhale', sec: 4, scale: 1.0, freq: 392 },
+      { label: 'Hold', sec: 4, scale: 1.0, freq: 440 },
+      { label: 'Exhale', sec: 4, scale: 0.68, freq: 330 },
+      { label: 'Hold Empty', sec: 4, scale: 0.68, freq: 294 },
+    ];
+  }
+  if (preset === 'evening') {
+    return [
+      { label: 'Inhale Nose', sec: 4, scale: 1.0, freq: 392 },
+      { label: 'Hold Calmly', sec: 7, scale: 1.0, freq: 440 },
+      { label: 'Slow Exhale', sec: 8, scale: 0.66, freq: 294 },
+    ];
+  }
+  return [
+    { label: 'Abdominal Inhale', sec: 5, scale: 1.02, freq: 392 },
+    { label: 'Pause', sec: 2, scale: 1.02, freq: 440 },
+    { label: 'Firm Exhale', sec: 6, scale: 0.68, freq: 329 },
+  ];
+}
+
+export function markdownPlan(input: {
+  date: string;
+  displayWeight: number;
+  unit: string;
+  season: string;
+  goal: string;
+  activeTargetOz: number;
+  waterBasis: string;
+  calibratedWaterOz: number;
+  calibratedLiters: string;
+  walkMinutes: number;
+  walkDistanceKm: string;
+  walkSteps: number;
+  alliedEnduranceKm: string;
+  targetSleepHours: string;
+  items: TimelineItem[];
+  checks: Record<string, boolean | undefined>;
+}): string {
+  const basis = input.waterBasis === 'calibrated' ? 'today’s target' : 'historical gallon';
+  const lines = [
+    `# KŪKAN & KAEN — Daily Vitality Plan (${input.date})`,
+    `- Profile: ${input.displayWeight} ${input.unit} | Season: ${input.season.toUpperCase()} | Goal: ${input.goal.toUpperCase()}`,
+    `- Hydration Target: ${input.activeTargetOz} oz active (${basis}) / 128 oz historical / ${input.calibratedWaterOz} oz (${input.calibratedLiters} L) calibrated`,
+    `- Daily Walk: ${input.walkMinutes} min (${input.walkDistanceKm} km / ~${input.walkSteps} steps) | +50% Allied Benchmark: ${input.alliedEnduranceKm} km`,
+    `- Sleep Target: ${input.targetSleepHours}`,
+    '',
+    '## Chronological Schedule',
+  ];
+  for (const item of input.items) {
+    const mark = input.checks[item.id] ? '[x]' : '[ ]';
+    lines.push(`- ${mark} **${item.time}** — ${item.title}: ${item.detail}`);
+  }
+  return lines.join('\n');
+}

@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  alliedEnduranceKm,
+  breathSequence,
+  calibratedLiters,
+  calibratedWaterOz,
+  fishGramsPerDay,
+  hydrationSchedule,
+  markdownPlan,
+  riceGramsPerDay,
+  targetSleepHours,
+  timelineItems,
+  walkCalories,
+  walkDistanceKm,
+  walkDistanceMi,
+  walkSteps,
+  weightKgFromDisplay,
+  DRILLS,
+} from './plannerModel.ts';
+
+const meals = {
+  breakfast: { label: 'Breakfast (SUMMER)', items: ['Fresh seasonal fruit'] },
+  luncheon: { label: 'Luncheon (Light Digestive Load)', items: ['Fresh fruit alone'] },
+  dinner: { label: 'Dinner & Evening Lettuce Sedative', items: ['Steamed rice'] },
+};
+
+function day(goal: string, includeDevBlock = false, drillIndex = 1) {
+  const km = walkDistanceKm(45, 5.5);
+  return timelineItems({
+    wakeTime: '06:30',
+    walkMinutes: 45,
+    walkDistanceKm: km,
+    walkSteps: walkSteps(km),
+    goal,
+    includeDevBlock,
+    drillIndex,
+    drills: DRILLS,
+    meals: goal === 'leanness' ? { ...meals, luncheon: null } : meals,
+  });
+}
+
+test('a historical gallon from 06:30 is eight 16 oz doses at the book times', () => {
+  const slots = hydrationSchedule('06:30', 128);
+  assert.deepEqual(slots.map((slot) => slot.time), ['06:40', '08:30', '11:00', '13:30', '16:00', '17:30', '19:30', '21:00']);
+  assert.equal(slots.reduce((sum, slot) => sum + slot.oz, 0), 128);
+  assert.equal(slots[0].dose, '16 oz cool spring water (first flush)');
+  assert.equal(slots[7].dose, '16 oz final flush (90m pre-sleep)');
+  assert.equal(hydrationSchedule('06:30', 103).reduce((sum, slot) => sum + slot.oz, 0), 103);
+});
+
+test('portions and the march stay on the 72 kg moderate summer figures', () => {
+  assert.equal(calibratedWaterOz(72, 'moderate'), 103);
+  assert.equal(calibratedLiters(103), '3.05');
+  assert.equal(riceGramsPerDay('maintain', 'moderate', 'summer', 72), 397);
+  assert.equal(riceGramsPerDay('obesity', 'moderate', 'summer', 72), 0);
+  assert.equal(fishGramsPerDay('maintain', 72), 151);
+  const km = walkDistanceKm(45, 5.5);
+  assert.equal(km, '4.13');
+  assert.equal(walkDistanceMi(45, 5.5), '2.56');
+  assert.equal(walkSteps(km), 5410);
+  assert.equal(walkCalories(5.5, 72, 45), 189);
+  assert.equal(alliedEnduranceKm(km), '6.20');
+});
+
+test('sleep wording follows Hancock and the timeline keeps Vibecode optional', () => {
+  assert.equal(targetSleepHours('maintain'), '7 or 8 hours');
+  assert.equal(targetSleepHours('obesity'), 'not more than 5 or 6 hours');
+  assert.equal(targetSleepHours('leanness'), 'at least 10 hours');
+
+  const maintain = day('maintain');
+  assert.equal(maintain.find((item) => item.id === 't-sleep')?.time, '22:30');
+  assert.equal(maintain.find((item) => item.id === 't-sleep')?.detail, 'Target: 7 or 8 hours. Loose attire, open window airflow.');
+  assert.equal(maintain.find((item) => item.id === 't-drill')?.detail.startsWith('"The Struggle"'), true);
+  assert.equal(maintain.some((item) => item.id === 't-lunch'), true);
+  assert.equal(maintain.some((item) => item.id === 't-vibecode'), false);
+
+  const withBlock = day('maintain', true);
+  assert.equal(withBlock.find((item) => item.id === 't-vibecode')?.title, 'Modern Deep-Focus / Vibecode Block (Antigravity Mode)');
+
+  const lean = day('leanness');
+  assert.equal(lean.some((item) => item.id === 't-lunch'), false);
+  assert.equal(lean.find((item) => item.id === 't-bath')?.detail, '20-min hot soak followed immediately by cold shock plunge.');
+  assert.equal(day('obesity').find((item) => item.id === 't-bath')?.detail, 'Cold water immersion / crisp plunge for thermogenesis.');
+  assert.match(day('maintain', false, 5).find((item) => item.id === 't-drill')?.detail || '', /no neck compression/);
+});
+
+test('breath presets and the markdown export keep their labels', () => {
+  assert.deepEqual(breathSequence('traditional').map((phase) => [phase.label, phase.sec]), [
+    ['Abdominal Inhale', 5],
+    ['Pause', 2],
+    ['Firm Exhale', 6],
+  ]);
+  assert.equal(breathSequence('box').length, 4);
+  assert.equal(breathSequence('evening')[1].sec, 7);
+
+  const items = day('maintain');
+  const text = markdownPlan({
+    date: '2026-12-05',
+    displayWeight: 72,
+    unit: 'kg',
+    season: 'summer',
+    goal: 'maintain',
+    activeTargetOz: 128,
+    waterBasis: 'historical',
+    calibratedWaterOz: 103,
+    calibratedLiters: '3.05',
+    walkMinutes: 45,
+    walkDistanceKm: '4.13',
+    walkSteps: 5410,
+    alliedEnduranceKm: '6.20',
+    targetSleepHours: '7 or 8 hours',
+    items,
+    checks: { 't-wake': true },
+  });
+  assert.match(text, /historical gallon/);
+  assert.match(text, /Sleep Target: 7 or 8 hours/);
+  assert.match(text, /- \[x\] \*\*06:30\*\* — Wake & Open Windows/);
+  assert.match(text, /- \[ \] \*\*22:30\*\*/);
+  assert.equal(weightKgFromDisplay('nope', 'kg'), null);
+  assert.equal(weightKgFromDisplay(159, 'lb'), 72.1);
+});

@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { INTEGRATION_PHASES, buildMealCatalog } from '../data/vitalityData';
+
+const roadmapTaskIds = INTEGRATION_PHASES.flatMap((phase) => phase.tasks.map((task) => task.id));
+const mealCatalog = buildMealCatalog();
+
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'obsidian' | 'kaen' | 'mizu' | 'synthesis';
+  activePath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'KŪKAN & KAEN: Adapting the Ancient Japanese Jiu-Jitsu Diet, Hydration, and Life System into an interactive contemporary vitality protocol.',
+  theme = 'obsidian',
+  activePath = '/',
+  noindex = false,
+} = Astro.props;
+
+const origin = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const shareImage = new URL('/images/hero-pyromancer-poster.webp', origin).href;
+const shareImageAlt = 'Ancient pyromancer standing between volcanic flames and twin glacial cyan streams';
+
+const navLinks = [
+  { href: '/', label: 'Manifesto', tag: '01' },
+  { href: '/nutrition', label: 'Nutrition', tag: '02' },
+  { href: '/hydropathy', label: 'Hydropathy', tag: '03' },
+  { href: '/composition', label: 'Composition', tag: '04' },
+  { href: '/practice', label: 'Practice', tag: '05' },
+  { href: '/planner', label: 'Planner', tag: '06' },
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme={theme} data-roadmap-tasks={JSON.stringify(roadmapTaskIds)} data-meals={JSON.stringify(mealCatalog)}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <script>
+      import { installKukanState } from '../scripts/kukanState';
+
+      installKukanState();
+    </script>
+    <script>
+      import {
+        WALK_PACE_STEP,
+        compositionGoal,
+        formatPaceKmh,
+        goalAfterModeSelect,
+        rollDailyState,
+        roundPaceKmh,
+        splitDoses,
+      } from '../scripts/plannerRules';
+
+      window.KukanRules = {
+        WALK_PACE_STEP,
+        compositionGoal,
+        formatPaceKmh,
+        goalAfterModeSelect,
+        rollDailyState,
+        roundPaceKmh,
+        splitDoses,
+      };
+    </script>
+  </head>
+  <body class="selection:bg-orange-500/30 selection:text-white flex flex-col min-h-screen">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+    >
+      Skip to content
+    </a>
+
+    <!-- Ambient radial backdrop -->
+    <div
+      class="pointer-events-none fixed inset-0 -z-10"
+      style="background: radial-gradient(circle at 12% 8%, var(--glow-primary), transparent 42%), radial-gradient(circle at 88% 18%, var(--glow-secondary), transparent 40%);"
+    ></div>
+
+    <SiteHeader activePath={activePath} navLinks={navLinks} />
+
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+
+    <SiteFooter navLinks={navLinks} />
+  </body>
+</html>

@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { INTEGRATION_PHASES, MOVEMENT_MATRIX } from '../data/vitalityData';
+---
+
+<BaseLayout
+  title="7-Week Integration & Movement Matrix — KŪKAN & KAEN"
+  description="Interactive 4-phase transition roadmap, Psychological Governance ('Even Temper' rule), Hand-Edge Toughening, and all 7 Foundational Movement protocols."
+  theme="obsidian"
+  activePath="/practice"
+>
+  <!-- Page Header -->
+  <section class="border-b border-[var(--border-subtle)] bg-gradient-to-b from-black/40 to-transparent">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <span class="stat-mono inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3.5 py-1 text-xs uppercase tracking-[0.2em] text-orange-300">
+        Section 05 · Phased Integration &amp; Dojo Practice
+      </span>
+      <h1 class="font-editorial mt-4 text-3xl font-bold text-white sm:text-5xl">
+        7-Week Transition &amp; Movement Matrix
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+        Sudden lifestyle overhauls trigger systemic shock. Follow the 4-phase transition schedule, cultivate an unshakeable “Even Temper,” and master all seven partner and self-resistant drills.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive 7-Week Phased Integration Roadmap -->
+  <section
+    class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+    x-data="{
+      checks: {},
+      weekNumber: 1,
+      weekCaption: 'Started today · Week 1',
+      init() {
+        this.sync();
+        window.addEventListener('kukan-state-updated', () => this.sync());
+      },
+      sync() {
+        const s = window.KukanState.load();
+        this.checks = Object.assign({}, s.phaseChecks || {});
+        this.weekNumber = window.KukanState.roadmapWeekNumber(s);
+        this.weekCaption = window.KukanState.roadmapCaption(s);
+      },
+      toggle(id) {
+        this.checks[id] = !this.checks[id];
+        const copy = Object.assign({}, this.checks);
+        window.KukanState.update((s) => {
+          s.phaseChecks = copy;
+          return s;
+        });
+      },
+      resetRoadmap() {
+        this.checks = {};
+        window.KukanState.update((s) => {
+          s.phaseChecks = {};
+          return s;
+        });
+      },
+      get doneCount() {
+        return window.KukanState.roadmapStats({ phaseChecks: this.checks }).done;
+      },
+      get totalTasks() {
+        return window.KukanState.roadmapTaskIds.length;
+      },
+      get pct() {
+        return window.KukanState.roadmapStats({ phaseChecks: this.checks }).pct;
+      }
+    }"
+  >
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <span class="stat-mono text-xs uppercase tracking-[0.18em] text-cyan-300">Phased Implementation Schedule</span>
+        <h2 class="font-editorial mt-1.5 text-3xl font-bold text-white">Weeks 1–7+ Mastery Roadmap</h2>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="glass-panel rounded-xl px-4 py-2 text-right">
+          <span class="stat-mono block text-xs text-[var(--text-muted)]">ROADMAP PROGRESS</span>
+          <span class="stat-mono text-sm font-bold text-cyan-300" x-text="doneCount + ' / ' + totalTasks + ' (' + pct + '%)'">0 / 13 (0%)</span>
+          <span class="stat-mono block text-[10px] text-[var(--text-muted)]" x-text="weekCaption">Started today · Week 1</span>
+        </div>
+        <button type="button" @click="resetRoadmap()" class="btn-ghost stat-mono rounded-xl px-3.5 py-2.5 text-xs cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div
+      class="mt-5 h-2.5 w-full overflow-hidden rounded-full bg-white/10"
+      role="progressbar"
+      aria-label="Roadmap progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      :aria-valuenow="pct"
+      :aria-valuetext="doneCount + ' of ' + totalTasks + ' tasks'"
+    >
+      <div
+        class="h-full rounded-full transition-all duration-500"
+        :style="'width:' + pct + '%; background: linear-gradient(90deg, #d9381e 0%, #ff6b2b 45%, #29b6f6 100%);'"
+      ></div>
+    </div>
+
+    <!-- 4 Phases Grid -->
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      {INTEGRATION_PHASES.map((phase, index) => {
+        const bounds = [
+          [1, 2],
+          [3, 4],
+          [5, 6],
+          [7, 99],
+        ][index];
+        const borderAccent =
+          phase.themeColor === 'water'
+            ? 'border-t-cyan-400'
+            : phase.themeColor === 'fire'
+            ? 'border-t-orange-500'
+            : phase.themeColor === 'amber'
+            ? 'border-t-amber-400'
+            : 'border-t-sky-300';
+        return (
+          <article
+            class:list={['glass-card rounded-2xl border-t-4 p-6', borderAccent]}
+            :class={`weekNumber >= ${bounds[0]} && weekNumber <= ${bounds[1]} ? 'ring-1 ring-cyan-300/55' : ''`}
+          >
+            <div class="flex items-center justify-between">
+              <span class="stat-mono text-xs font-bold tracking-widest text-orange-300">{phase.phaseLabel}</span>
+              <span class="stat-mono rounded-full border border-white/15 bg-black/35 px-2.5 py-0.5 text-xs text-cyan-200">
+                {phase.weeks}
+              </span>
+            </div>
+            <h3 class="font-editorial mt-2 text-xl font-bold text-white">{phase.title}</h3>
+
+            <ul class="mt-4 space-y-3">
+              {phase.tasks.map((task) => (
+                <li>
+                  <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-white/5 bg-black/25 p-3 transition hover:border-white/15">
+                    <input
+                      type="checkbox"
+                      :checked={`!!checks['${task.id}']`}
+                      @change={`toggle('${task.id}')`}
+                      class="mt-1 h-4 w-4 shrink-0 rounded border-white/30 bg-black/60 accent-cyan-400 cursor-pointer"
+                    />
+                    <span
+                      :class={`checks['${task.id}'] ? 'line-through text-slate-500' : 'text-slate-200'`}
+                      class="text-sm leading-relaxed transition-colors"
+                    >
+                      {task.text}
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <div class="editorial-rule mx-auto max-w-7xl"></div>
+
+  <!-- Psychological Governance Spotlight: The Even Temper Rule -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="glass-card relative overflow-hidden rounded-3xl border border-orange-500/30 p-8 sm:p-11">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <span class="stat-mono text-xs uppercase tracking-[0.2em] text-orange-400">
+            Psychological Governance · Pillar IV
+          </span>
+          <h2 class="font-editorial mt-2 text-3xl font-bold text-white sm:text-4xl">
+            The “Even Temper” Rule
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-200">
+            In Japanese physical culture, an even temper is an absolute prerequisite for health, longevity, and physical supremacy. Uncontrolled anger acts as a poisonous irritant to the heart, destabilizing nervous equilibrium and accelerating physical fatigue.
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+            <strong class="text-emerald-300">Autonomic Shield:</strong> Chronic rage triggers sustained catecholamine surges, elevated cortisol, and arterial constriction. Emotional steadiness preserves vagal tone and keeps neuromuscular response crisp under extreme pressure.
+          </p>
+        </div>
+
+        <blockquote class="rounded-2xl border border-white/15 bg-black/45 p-6 lg:col-span-5">
+          <p class="stat-mono text-[11px] uppercase tracking-widest text-amber-300">Historical Samurai Account</p>
+          <p class="mt-3 text-sm italic leading-relaxed text-slate-200">
+            A samurai <em>daimio</em> whose decimated command was backed against a steep cliff above a boulder-strewn gully refused surrender. He looked down into the gully and shouted “Follow me!” A few moments later he leaped over the cliff and went to instant death. His men followed without stopping to question the order.
+          </p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <div class="editorial-rule mx-auto max-w-7xl"></div>
+
+  <!-- Foundational Movement Matrix (All 7 Drills + Hand Toughening) -->
+  <section
+    class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+    x-data="{
+      filter: 'all',
+      expanded: 'deep-breathing'
+    }"
+  >
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div>
+        <span class="stat-mono text-xs uppercase tracking-[0.2em] text-cyan-300">Foundational Movement Matrix</span>
+        <h2 class="font-editorial mt-1.5 text-3xl font-bold text-white sm:text-4xl">
+          The 7 Foundational Resistance &amp; Agility Protocols
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
+          Click any protocol card to reveal exact Setup, Execution, and Counter/Solo variations.
+        </p>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          @click="filter = 'all'"
+          :class="filter === 'all' ? 'bg-cyan-400 text-slate-950 font-bold' : 'bg-white/5 text-slate-300 hover:bg-white/10'"
+          class="stat-mono rounded-lg px-3.5 py-2 text-xs transition cursor-pointer"
+        >
+          All (7)
+        </button>
+        <button
+          type="button"
+          @click="filter = 'solo'"
+          :class="filter === 'solo' ? 'bg-cyan-400 text-slate-950 font-bold' : 'bg-white/5 text-slate-300 hover:bg-white/10'"
+          class="stat-mono rounded-lg px-3.5 py-2 text-xs transition cursor-pointer"
+        >
+          Solo &amp; Breath
+        </button>
+        <button
+          type="button"
+          @click="filter = 'partner'"
+          :class="filter === 'partner' ? 'bg-orange-500 text-white font-bold' : 'bg-white/5 text-slate-300 hover:bg-white/10'"
+          class="stat-mono rounded-lg px-3.5 py-2 text-xs transition cursor-pointer"
+        >
+          Partner Resistance
+        </button>
+        <button
+          type="button"
+          @click="filter = 'agility'"
+          :class="filter === 'agility' ? 'bg-amber-400 text-slate-950 font-bold' : 'bg-white/5 text-slate-300 hover:bg-white/10'"
+          class="stat-mono rounded-lg px-3.5 py-2 text-xs transition cursor-pointer"
+        >
+          Agility &amp; Counters
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 space-y-4">
+      {MOVEMENT_MATRIX.map((drill) => (
+        <article
+          x-show={`filter === 'all' || filter === '${drill.category}'`}
+          x-transition.opacity.duration.150ms
+          class="glass-card rounded-2xl overflow-hidden"
+        >
+          <button
+            type="button"
+            @click={`expanded = expanded === '${drill.id}' ? '' : '${drill.id}'`}
+            class="flex w-full items-center justify-between gap-4 p-6 text-left cursor-pointer hover:bg-white/[0.03]"
+          >
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="stat-mono flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-500/35 bg-orange-500/15 text-sm font-bold text-orange-300">
+                0{drill.number}
+              </span>
+              <div>
+                <h3 class="font-editorial text-lg font-bold text-white sm:text-xl">{drill.name}</h3>
+                <p class="mt-0.5 text-xs text-cyan-200/85">Focus: {drill.focus}</p>
+                {drill.limit && <p class="mt-1 max-w-xl text-[11px] leading-relaxed text-emerald-200/90">{drill.limit}</p>}
+              </div>
+            </div>
+            <span class="stat-mono text-xl text-slate-300" x-text={`expanded === '${drill.id}' ? '−' : '+'`}>+</span>
+          </button>
+
+          <div
+            x-show={`expanded === '${drill.id}'`}
+            x-transition.opacity.duration.150ms
+            x-cloak
+            class="border-t border-white/10 bg-black/30 p-6"
+          >
+            <div class="grid gap-5 md:grid-cols-2">
+              <div class="rounded-xl border border-white/10 bg-black/30 p-4">
+                <span class="stat-mono text-xs font-semibold uppercase tracking-wider text-cyan-300">Setup</span>
+                <p class="mt-2 text-sm leading-relaxed text-slate-200">{drill.setup}</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-black/30 p-4">
+                <span class="stat-mono text-xs font-semibold uppercase tracking-wider text-orange-300">Execution</span>
+                <p class="mt-2 text-sm leading-relaxed text-slate-200">{drill.execution}</p>
+              </div>
+            </div>
+
+            {drill.extraTitle && (
+              <div class="mt-4 rounded-xl border border-amber-400/30 bg-amber-950/20 p-4">
+                <span class="stat-mono text-xs font-semibold uppercase tracking-wider text-amber-300">{drill.extraTitle}</span>
+                <p class="mt-1.5 text-sm leading-relaxed text-amber-50">{drill.extraText}</p>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Phase 1 Hand-Edge Toughening Companion Callout -->
+    <div class="glass-panel mt-8 rounded-2xl border-l-4 border-l-orange-500 p-6">
+      <span class="stat-mono text-xs uppercase tracking-[0.18em] text-orange-300">Supplemental Conditioning · Phase 1 Drill</span>
+      <h3 class="font-editorial mt-1.5 text-xl font-bold text-white">Hand-Edge Toughening (Shuto Conditioning)</h3>
+      <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+        Strike the outer edge of the hand and little finger against wooden chair arms or desks for a few minutes, <strong class="text-white">3 to 4 times daily</strong>, using light, springy recoil blows—gradually desensitizing the ulnar border without bruising or joint trauma.
+      </p>
+    </div>
+
+    <div class="glass-card mt-10 rounded-3xl p-8 sm:p-10">
+      <span class="stat-mono text-xs uppercase tracking-[0.2em] text-cyan-300">Final Synthesis</span>
+      <p class="mt-4 text-base leading-relaxed text-slate-200">
+        Long-term vitality, emotional happiness, and supreme physical endurance are not achieved through complex machinery, expensive facility memberships, or synthetic drug supplements. True functional health is mastered by adhering to nature’s core elements: clean unadulterated food, abundant pure water, fresh atmospheric air, unyielding mental composure, and deliberate daily physical resistance. By integrating these time-tested principles, the modern individual builds an invincible bodily structure capable of meeting any physical challenge.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AmbientHeroBg from '../components/AmbientHeroBg.astro';
+import {
+  NUTRITIONAL_PILLARS,
+  EXCLUSION_MATRIX,
+  SEASONAL_MATRIX,
+  NAGASAKI_PROFILES,
+} from '../data/vitalityData';
+---
+
+<BaseLayout
+  title="Nutritional Architecture & Seasonal Engine — KŪKAN & KAEN"
+  description="The Rice-and-Fish framework, botanical enzymes, Exclusion Matrix, Summer vs. Winter Menu Engine, and Nagasaki laborer efficiency metrics."
+  theme="kaen"
+  activePath="/nutrition"
+>
+  <!-- Volcanic Ember Hero Banner -->
+  <section class="relative isolate overflow-hidden border-b border-[var(--border-subtle)]">
+    <AmbientHeroBg
+      poster="/images/theme-fire-smoke.jpg"
+      alt="Volcanic crimson embers and obsidian smoke"
+      opacityClass="opacity-50"
+      overlayStyle="background: linear-gradient(180deg, rgba(13,9,10,0.68) 0%, rgba(13,9,10,0.88) 70%, #0d090a 100%);"
+    />
+
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <span class="stat-mono inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-950/50 px-3.5 py-1 text-xs uppercase tracking-[0.2em] text-orange-300">
+        Section 02 · Kaen Metabolic Fire
+      </span>
+      <h1 class="font-editorial mt-4 text-3xl font-bold text-white sm:text-5xl">
+        Nutritional Architecture &amp; Seasonal Engine
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+        Clean, unadulterated whole foods yield high athletic glycogen and cellular renewal without generating visceral sluggishness or metabolic toxicity.
+      </p>
+    </div>
+  </section>
+
+  <!-- Core Rice-and-Fish Framework -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <!-- Grain Engine -->
+      <article class="glass-card rounded-2xl p-7">
+        <span class="stat-mono text-xs uppercase tracking-[0.18em] text-amber-300">01 // Grain Engine</span>
+        <h2 class="font-editorial mt-2 text-2xl font-bold text-white">
+          {NUTRITIONAL_PILLARS.grain.title}
+        </h2>
+        <p class="mt-2 text-sm text-orange-200/90">{NUTRITIONAL_PILLARS.grain.summary}</p>
+        <ul class="mt-5 space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+          {NUTRITIONAL_PILLARS.grain.points.map((pt) => (
+            <li class="flex gap-3">
+              <span class="stat-mono mt-0.5 text-orange-400">▸</span>
+              <span>{pt}</span>
+            </li>
+          ))}
+        </ul>
+      </article>
+
+      <!-- Aquatic Protein & Fats -->
+      <article class="glass-card rounded-2xl p-7">
+        <span class="stat-mono text-xs uppercase tracking-[0.18em] text-orange-400">02 // Aquatic Protein &amp; Lipids</span>
+        <h2 class="font-editorial mt-2 text-2xl font-bold text-white">
+          {NUTRITIONAL_PILLARS.aquatic.title}
+        </h2>
+        <p class="mt-2 text-sm text-orange-200/90">{NUTRITIONAL_PILLARS.aquatic.summary}</p>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          {NUTRITIONAL_PILLARS.aquatic.preparations.map((prep) => (
+            <div class="rounded-xl border border-orange-500/20 bg-black/30 p-3.5">
+              <p class="font-semibold text-white text-sm">{prep.name}</p>
+              <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{prep.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-5 rounded-xl border border-amber-400/30 bg-amber-950/25 p-4 text-xs leading-relaxed text-amber-100/90">
+          <strong class="stat-mono text-amber-300">HISTORICAL BENCHMARK:</strong> {NUTRITIONAL_PILLARS.aquatic.commissionNote}
+        </div>
+      </article>
+    </div>
+
+    <!-- Botanical Dynamics -->
+    <div class="mt-8">
+      <span class="stat-mono text-xs uppercase tracking-[0.18em] text-amber-300">03 // Botanical &amp; Enzymatic Dynamics</span>
+      <h2 class="font-editorial mt-1.5 text-2xl font-bold text-white sm:text-3xl">
+        Raw Enzymes, Evening Sedatives &amp; Boiled Fibers
+      </h2>
+
+      <div class="mt-5 grid gap-5 md:grid-cols-3">
+        {NUTRITIONAL_PILLARS.botanical.cards.map((card) => (
+          <div class="glass-card flex flex-col justify-between rounded-2xl p-6">
+            <div>
+              <h3 class="font-editorial text-xl font-bold text-white">{card.name}</h3>
+              <p class="stat-mono mt-1.5 text-xs text-orange-300">{card.items}</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-200">{card.mechanism}</p>
+            </div>
+            <div class="mt-5 border-t border-white/10 pt-3.5 text-xs leading-relaxed text-[var(--text-muted)]">
+              <span class="stat-mono text-emerald-300">CONTEMPORARY LENS:</span> {card.modernNote}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="editorial-rule mx-auto max-w-7xl"></div>
+
+  <!-- Interactive Exclusion Matrix -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8" x-data="{ openId: 'tea-milk', viewMode: 'historical' }">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <span class="stat-mono text-xs uppercase tracking-[0.18em] text-red-400">Section 02 // Exclusion Matrix</span>
+        <h2 class="font-editorial mt-1.5 text-3xl font-bold text-white">
+          Prohibited Foods &amp; Synergistic Irritants
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
+          Click any exclusion card to reveal its physiological rationale. Toggle between the 1903 system text and modern biochemical mechanisms.
+        </p>
+      </div>
+
+      <div class="inline-flex rounded-xl border border-[var(--border-subtle)] bg-black/40 p-1">
+        <button
+          type="button"
+          @click="viewMode = 'historical'"
+          :aria-pressed="viewMode === 'historical'"
+          :class="viewMode === 'historical' ? 'bg-orange-600 text-white' : 'text-[var(--text-muted)] hover:text-white'"
+          class="stat-mono rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+        >
+          1903 Rationale
+        </button>
+        <button
+          type="button"
+          @click="viewMode = 'modern'"
+          :aria-pressed="viewMode === 'modern'"
+          :class="viewMode === 'modern' ? 'bg-amber-500 text-black' : 'text-[var(--text-muted)] hover:text-white'"
+          class="stat-mono rounded-lg px-3 py-1.5 text-xs font-semibold transition cursor-pointer"
+        >
+          Modern Biochemistry
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {EXCLUSION_MATRIX.map((item) => (
+        <div
+          :class={`openId === '${item.id}' ? 'border-red-500/60 bg-red-950/20' : 'border-[var(--border-subtle)]'`}
+          class="glass-card rounded-2xl p-6 transition"
+        >
+          <button
+            type="button"
+            @click={`openId = openId === '${item.id}' ? '' : '${item.id}'`}
+            :aria-expanded={`openId === '${item.id}'`}
+            aria-controls={`exclusion-${item.id}`}
+            class="flex w-full cursor-pointer items-start justify-between gap-3 text-left"
+          >
+            <span>
+              <span class="stat-mono inline-block rounded-full border border-red-500/35 bg-red-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-red-300">
+                {item.tag}
+              </span>
+              <span class="font-editorial mt-2.5 block text-xl font-bold text-white">{item.title}</span>
+              <span class="stat-mono mt-1 block text-xs text-orange-300/90">Risk: {item.severity}</span>
+            </span>
+            <span class="stat-mono text-lg text-orange-300" x-text={`openId === '${item.id}' ? '−' : '+'`}>+</span>
+          </button>
+
+          <div
+            id={`exclusion-${item.id}`}
+            x-show={`openId === '${item.id}'`}
+            x-transition.opacity.duration.150ms
+            class="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-slate-200"
+          >
+            <p x-show="viewMode === 'historical'">{item.historicalRationale}</p>
+            <p x-show="viewMode === 'modern'" x-cloak class="text-amber-100">{item.modernBiochemistry}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="editorial-rule mx-auto max-w-7xl"></div>
+
+  <!-- Seasonal Menu Engine -->
+  <section
+    class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+    x-data="{
+      season: 'summer',
+      goal: 'maintain',
+      init() {
+        this.sync();
+        window.addEventListener('kukan-state-updated', () => this.sync());
+      },
+      sync() {
+        const s = window.KukanState.load();
+        if (s.profile && s.profile.season) this.season = s.profile.season;
+        if (s.profile && s.profile.goal) this.goal = s.profile.goal;
+      },
+      setSeason(val) {
+        this.season = val;
+        window.KukanState.update((st) => { st.profile.season = val; return st; });
+      },
+      get dayMeals() {
+        return window.KukanState.mealsFor(this.season, this.goal);
+      },
+      get mealCards() {
+        const meals = this.dayMeals;
+        const cards = [meals.breakfast];
+        if (meals.luncheon) cards.push(meals.luncheon);
+        cards.push(meals.dinner);
+        return cards;
+      }
+    }"
+  >
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div>
+        <span class="stat-mono text-xs uppercase tracking-[0.18em] text-amber-300">Section 02 // Seasonal Adaptation</span>
+        <h2 class="font-editorial mt-1.5 text-3xl font-bold text-white">
+          Seasonal Dietary Engine &amp; Meal Switcher
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
+          Instead of relying on heavy artificial indoor heating, intake shifts dynamically between cooling summer hydration and winter internal thermogenesis. The cards use the same menu as the Daily Planner.
+        </p>
+        <p class="mt-2 text-xs text-amber-200/80" x-text="'Menu for ' + (goal === 'leanness' ? 'leanness correction' : goal === 'obesity' ? 'obesity reduction' : 'maintenance') + '.'"></p>
+      </div>
+
+      <!-- Summer / Winter Toggle -->
+      <div class="inline-flex rounded-xl border border-white/15 bg-black/50 p-1.5">
+        <button
+          type="button"
+          @click="setSeason('summer')"
+          :class="season === 'summer' ? 'bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/30' : 'text-slate-300 hover:text-white'"
+          class="stat-mono rounded-lg px-4 py-2 text-xs font-bold tracking-wider transition cursor-pointer"
+        >
+          [ SUMMER PROTOCOL ]
+        </button>
+        <button
+          type="button"
+          @click="setSeason('winter')"
+          :class="season === 'winter' ? 'bg-orange-600 text-white shadow-lg shadow-orange-600/35' : 'text-slate-300 hover:text-white'"
+          class="stat-mono rounded-lg px-4 py-2 text-xs font-bold tracking-wider transition cursor-pointer"
+        >
+          [ WINTER PROTOCOL ]
+        </button>
+      </div>
+    </div>
+
+    <!-- Comparative Seasonal Matrix -->
+    <div class="glass-card mt-8 overflow-hidden rounded-2xl">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-white/10 bg-black/40 text-xs uppercase tracking-wider">
+            <tr>
+              <th class="stat-mono px-5 py-4 text-[var(--text-muted)]">Parameter</th>
+              <th
+                :class="season === 'summer' ? 'text-cyan-300 bg-cyan-500/10' : 'text-slate-400'"
+                class="stat-mono px-5 py-4 transition-colors"
+              >
+                Summer Diet Protocol
+              </th>
+              <th
+                :class="season === 'winter' ? 'text-orange-300 bg-orange-500/10' : 'text-slate-400'"
+                class="stat-mono px-5 py-4 transition-colors"
+              >
+                Winter Diet Protocol
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            {SEASONAL_MATRIX.map((row) => (
+              <tr>
+                <td class="px-5 py-4 font-semibold text-white">{row.parameter}</td>
+                <td
+                  :class="season === 'summer' ? 'bg-cyan-500/10 text-cyan-50 font-medium' : 'text-slate-400 opacity-65'"
+                  class="px-5 py-4 transition-all"
+                >
+                  {row.summer}
+                </td>
+                <td
+                  :class="season === 'winter' ? 'bg-orange-500/10 text-orange-50 font-medium' : 'text-slate-400 opacity-65'"
+                  class="px-5 py-4 transition-all"
+                >
+                  {row.winter}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Dynamic Daily Menu Cards -->
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <template x-for="card in mealCards" :key="card.eyebrow">
+        <div class="glass-card rounded-2xl border-t-2 p-6" :class="season === 'winter' ? 'border-t-orange-500' : 'border-t-cyan-400'">
+          <span class="stat-mono text-xs" :class="season === 'winter' ? 'text-orange-300' : 'text-cyan-300'" x-text="card.eyebrow"></span>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-100">
+            <template x-for="item in card.items" :key="item">
+              <li class="flex gap-2.5">
+                <span :class="season === 'winter' ? 'text-orange-400' : 'text-cyan-400'">•</span>
+                <span x-text="item"></span>
+              </li>
+            </template>
+          </ul>
+        </div>
+      </template>
+    </div>
+  </section>
+
+  <!-- Nagasaki Coal-Passers Efficiency Spotlight -->
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8" x-data="{ selectedWorker: 'woman' }">
+    <div class="glass-card rounded-3xl border border-orange-500/25 p-7 sm:p-10">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-6">
+          <span class="stat-mono text-xs uppercase tracking-[0.18em] text-amber-300">
+            H. Irving Hancock Field Observation · Nagasaki Port
+          </span>
+          <h2 class="font-editorial mt-2 text-2xl font-bold text-white sm:text-3xl">
+            Low-Volume Metabolic Efficiency
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+            Nagasaki coal-passers performed <strong class="text-white">10 to 12 hours</strong> of grueling daily labor carrying <strong class="text-white">30-to-40-pound coal baskets</strong> up ship gangways on astonishingly compact food allocations—proving sustained output comes from clean, unburdening assimilation rather than overeating.
+          </p>
+
+          <div class="mt-5 flex flex-wrap gap-2">
+            {NAGASAKI_PROFILES.map((w) => (
+              <button
+                type="button"
+                @click={`selectedWorker = '${w.id}'`}
+                :class={`selectedWorker === '${w.id}' ? 'bg-orange-600 text-white border-orange-400' : 'bg-black/35 text-slate-300 border-white/10 hover:border-orange-500/40'`}
+                class="stat-mono rounded-lg border px-3 py-1.5 text-xs font-medium transition cursor-pointer"
+              >
+                {w.subject}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          {NAGASAKI_PROFILES.map((w) => (
+            <div
+              x-show={`selectedWorker === '${w.id}'`}
+              x-transition.opacity.duration.150ms
+              x-cloak
+              class="rounded-2xl border border-orange-500/25 bg-black/45 p-6"
+            >
+              <p class="stat-mono text-xs uppercase tracking-wider text-orange-300">{w.subject}</p>
+              <p class="mt-2 text-xs text-[var(--text-muted)]">Workload: {w.shift}</p>
+              <p class="font-editorial mt-4 text-xl font-bold text-white">“{w.ration}”</p>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">{w.insight}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

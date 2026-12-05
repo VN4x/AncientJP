@@ -1,0 +1,22 @@
+{
+  "name": "kukan-kaen-vitality",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test src/scripts/plannerRules.test.ts src/scripts/kukanState.test.ts src/scripts/plannerModel.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/alpinejs": "^0.4.5",
+    "@fontsource/cinzel": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "alpinejs": "^3.14.8",
+    "astro": "^5.5.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

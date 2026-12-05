@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sections = [
+  { href: '/', tag: '01', label: 'Manifesto' },
+  { href: '/nutrition', tag: '02', label: 'Nutrition' },
+  { href: '/hydropathy', tag: '03', label: 'Hydropathy' },
+  { href: '/composition', tag: '04', label: 'Composition' },
+  { href: '/practice', tag: '05', label: 'Practice' },
+  { href: '/planner', tag: '06', label: 'Planner' },
+];
+---
+
+<BaseLayout
+  title="Page not found — KŪKAN & KAEN"
+  description="This path is not one of the six sections of the KŪKAN & KAEN vitality blueprint."
+  theme="obsidian"
+  activePath=""
+  noindex
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
+    <span class="stat-mono text-xs uppercase tracking-[0.2em] text-orange-300">
+      404 · Path not in the blueprint
+    </span>
+    <h1 class="font-editorial mt-4 text-3xl font-bold text-white sm:text-5xl">
+      This page is not one of the six sections
+    </h1>
+    <p class="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
+      The address does not match the manifesto, nutrition, hydropathy, composition, practice, or the daily planner.
+    </p>
+
+    <ul class="mt-10 grid gap-3 sm:grid-cols-2">
+      {sections.map((section) => (
+        <li>
+          <a
+            href={section.href}
+            class="glass-card flex items-center justify-between rounded-2xl px-5 py-4 text-white transition hover:border-orange-400/50"
+          >
+            <span>
+              <span class="stat-mono block text-[10px] uppercase tracking-[0.18em] text-orange-300">{section.tag}</span>
+              <span class="font-editorial mt-1 block text-lg font-bold">{section.label}</span>
+            </span>
+            <span aria-hidden="true" class="text-sm text-white/70">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

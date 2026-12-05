@@ -1,0 +1,58 @@
+---
+interface NavLink {
+  href: string;
+  label: string;
+  tag: string;
+}
+
+interface Props {
+  navLinks: NavLink[];
+}
+
+const { navLinks } = Astro.props;
+---
+
+<footer class="mt-20 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/50">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-3">
+      <div>
+        <p class="font-editorial text-base font-bold tracking-[0.14em] text-[var(--text-primary)]">
+          KŪKAN &amp; KAEN
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          Adapted from <em>Ancient Japanese Jiu-Jitsu Diet, Hydration, and Life System</em> and H. Irving Hancock’s 1903 documentation of Japanese physical training (<em>Inouye San</em> / Nagasaki &amp; Meiji practice).
+        </p>
+      </div>
+
+      <div>
+        <p class="stat-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+          System Architecture
+        </p>
+        <ul class="mt-3 grid grid-cols-2 gap-2 text-sm">
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-[var(--text-muted)] transition hover:text-[var(--text-primary)]">
+                <span class="stat-mono mr-1.5 text-xs opacity-50">{link.tag}</span>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="stat-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+          Educational &amp; Safety Notice
+        </p>
+        <p class="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+          Historical protocols—including near-boiling bathing, cold plunges, 5–6 hour sleep restriction, and high-volume fluid intake—are presented for educational exploration. Consult a qualified clinician before attempting extreme thermal stress, drastic sleep changes, or dietary exclusions.
+        </p>
+      </div>
+    </div>
+    <div class="editorial-rule my-8"></div>
+    <div class="flex flex-col items-start justify-between gap-3 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
+      <span class="stat-mono">ELEMENTAL DUALITY · METABOLIC FIRE (KAEN) &amp; PURE WATER (MIZU)</span>
+      <span class="stat-mono">BUILT WITH ASTRO + TAILWIND V4 + ALPINE.JS</span>
+    </div>
+  </div>
+</footer>

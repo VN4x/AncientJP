@@ -1,0 +1,726 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProtocolTimeline from '../components/ProtocolTimeline.astro';
+---
+
+<BaseLayout
+  title="Interactive Daily Vitality Planner — KŪKAN & KAEN"
+  description="Calibrated daily hydration schedule, walk & +50% endurance calculator, seasonal meal portion builder, animated breathing pacer, and daily checklist."
+  theme="synthesis"
+  activePath="/planner"
+>
+  <script>
+    import {
+      DRILLS,
+      alliedEnduranceKm as alliedKmFor,
+      breathSequence,
+      calibratedLiters as litersFor,
+      calibratedWaterOz as calibratedOzFor,
+      fishGramsPerDay as fishFor,
+      hydrationSchedule as scheduleFor,
+      markdownPlan,
+      mealText as mealLineFor,
+      riceGramsPerDay as riceFor,
+      targetSleepHours as sleepFor,
+      timelineItems as timelineFor,
+      walkCalories as caloriesFor,
+      walkDistanceKm as kmFor,
+      walkDistanceMi as miFor,
+      walkSteps as stepsFor,
+      displayWeight as displayFor,
+      weightKgFromDisplay,
+      weightMax as maxFor,
+      weightMin as minFor,
+    } from '../scripts/plannerModel';
+
+    window.kukanPlanner = function () {
+      return {
+        weightKg: 72,
+        unit: 'kg',
+        season: 'summer',
+        goal: 'maintain',
+        wakeTime: '06:30',
+        activity: 'moderate',
+        includeDevBlock: false,
+        waterBasis: 'historical',
+        waterOz: 0,
+        walkMinutes: 45,
+        walkSpeedKmh: 5.5,
+        get paceStep() {
+          return window.KukanRules.WALK_PACE_STEP;
+        },
+        dailyChecks: {},
+        oilDosesToday: 0,
+        drillIndex: 1,
+        copied: false,
+
+        breathPreset: 'traditional',
+        breathSessionMin: 10,
+        breathRunning: false,
+        breathPhase: 'Ready',
+        breathCountdown: 5,
+        breathCycleCount: 0,
+        breathElapsedSec: 0,
+        breathScale: 0.72,
+        breathSound: true,
+        breathTimer: null,
+        breathPhaseStep: 0,
+
+        drills: DRILLS,
+
+        init: function () {
+          var self = this;
+          var s = window.KukanState.load();
+          this.weightKg = s.profile.weightKg || 72;
+          this.unit = s.profile.unit || 'kg';
+          this.season = s.profile.season || 'summer';
+          this.goal = s.profile.goal || 'maintain';
+          this.wakeTime = s.profile.wakeTime || '06:30';
+          this.activity = s.profile.activity || 'moderate';
+          this.includeDevBlock = !!s.profile.includeDevBlock;
+          this.waterBasis = s.profile.waterBasis === 'calibrated' ? 'calibrated' : 'historical';
+          this.waterOz = s.waterOz || 0;
+          this.walkMinutes = s.walkMinutes || 45;
+          this.walkSpeedKmh = window.KukanRules.roundPaceKmh(Number(s.walkSpeedKmh) || 5.5);
+          this.dailyChecks = Object.assign({}, s.dailyChecks || {});
+          this.oilDosesToday = s.oilDosesToday || 0;
+          var drillIdx = Number(s.drillIndex);
+          this.drillIndex = drillIdx >= 0 && drillIdx < this.drills.length ? drillIdx : 1;
+
+          window.addEventListener('kukan-state-updated', function () {
+            var latest = window.KukanState.load();
+            self.waterOz = latest.waterOz || 0;
+          });
+        },
+
+        persist: function () {
+          var self = this;
+          window.KukanState.update(function (s) {
+            s.profile.weightKg = Math.max(35, Math.min(200, Number(self.weightKg) || 72));
+            s.profile.unit = self.unit;
+            s.profile.season = self.season;
+            s.profile.goal = self.goal;
+            s.profile.wakeTime = self.wakeTime;
+            s.profile.activity = self.activity;
+            s.profile.includeDevBlock = self.includeDevBlock;
+            s.profile.waterBasis = self.waterBasis === 'calibrated' ? 'calibrated' : 'historical';
+            s.walkMinutes = self.walkMinutes;
+            s.walkSpeedKmh = window.KukanRules.roundPaceKmh(Number(self.walkSpeedKmh) || 5.5);
+            s.dailyChecks = Object.assign({}, self.dailyChecks);
+            s.oilDosesToday = self.oilDosesToday;
+            s.drillIndex = self.drillIndex;
+            return s;
+          });
+        },
+
+        setDisplayWeight: function (val) {
+          var kg = weightKgFromDisplay(val, this.unit);
+          if (kg == null) return;
+          this.weightKg = kg;
+          this.persist();
+        },
+
+        get weightMin() {
+          return minFor(this.unit);
+        },
+
+        get weightMax() {
+          return maxFor(this.unit);
+        },
+
+        get displayWeight() {
+          return displayFor(this.weightKg, this.unit);
+        },
+
+        get calibratedWaterOz() {
+          return calibratedOzFor(this.weightKg, this.activity);
+        },
+
+        get calibratedLiters() {
+          return litersFor(this.calibratedWaterOz);
+        },
+
+        get activeTargetOz() {
+          return window.KukanState.activeTargetOz({
+            profile: {
+              weightKg: this.weightKg,
+              activity: this.activity,
+              waterBasis: this.waterBasis,
+            },
+          });
+        },
+
+        get waterPct() {
+          var target = this.activeTargetOz || 128;
+          return Math.min(100, Math.round((this.waterOz / target) * 100));
+        },
+
+        addWater: function (oz) {
+          window.KukanState.update(function (s) {
+            var cap = window.KukanState.waterCapOz(s);
+            s.waterOz = Math.max(0, Math.min(cap, (s.waterOz || 0) + oz));
+            return s;
+          });
+        },
+
+        setWaterBasis: function (basis) {
+          this.waterBasis = basis === 'calibrated' ? 'calibrated' : 'historical';
+          this.persist();
+        },
+
+        get walkDistanceKm() {
+          return kmFor(this.walkMinutes, this.walkSpeedKmh);
+        },
+
+        get walkDistanceMi() {
+          return miFor(this.walkMinutes, this.walkSpeedKmh);
+        },
+
+        get walkSteps() {
+          return stepsFor(this.walkDistanceKm);
+        },
+
+        get walkCalories() {
+          return caloriesFor(this.walkSpeedKmh, this.weightKg, this.walkMinutes);
+        },
+
+        get alliedEnduranceKm() {
+          return alliedKmFor(this.walkDistanceKm);
+        },
+
+        get riceGramsPerDay() {
+          return riceFor(this.goal, this.activity, this.season, this.weightKg);
+        },
+
+        get fishGramsPerDay() {
+          return fishFor(this.goal, this.weightKg);
+        },
+
+        get targetSleepHours() {
+          return sleepFor(this.goal);
+        },
+
+        formatPace: function (value) {
+          return window.KukanRules.formatPaceKmh(value);
+        },
+
+        get hydrationSchedule() {
+          return scheduleFor(this.wakeTime, this.activeTargetOz);
+        },
+
+        get dayMeals() {
+          return window.KukanState.mealsFor(this.season, this.goal);
+        },
+
+        mealText: function (slot) {
+          return mealLineFor(slot);
+        },
+
+        get timelineItems() {
+          return timelineFor({
+            wakeTime: this.wakeTime,
+            walkMinutes: this.walkMinutes,
+            walkDistanceKm: this.walkDistanceKm,
+            walkSteps: this.walkSteps,
+            goal: this.goal,
+            includeDevBlock: this.includeDevBlock,
+            drillIndex: this.drillIndex,
+            drills: this.drills,
+            meals: this.dayMeals,
+          });
+        },
+
+        toggleCheck: function (id) {
+          this.dailyChecks[id] = !this.dailyChecks[id];
+          this.persist();
+        },
+
+        get completedCount() {
+          var self = this;
+          return this.timelineItems.filter(function (item) { return !!self.dailyChecks[item.id]; }).length;
+        },
+
+        get completionPct() {
+          if (!this.timelineItems.length) return 0;
+          return Math.round((this.completedCount / this.timelineItems.length) * 100);
+        },
+
+        cycleDrill: function () {
+          this.drillIndex = (this.drillIndex + 1) % this.drills.length;
+          this.persist();
+        },
+
+        resetToday: function () {
+          this.dailyChecks = {};
+          this.oilDosesToday = 0;
+          window.KukanState.update(function (s) {
+            s.waterOz = 0;
+            s.dailyChecks = {};
+            s.oilDosesToday = 0;
+            return s;
+          });
+        },
+
+        copyMarkdownPlan: function () {
+          var self = this;
+          var text = markdownPlan({
+            date: window.KukanState.todayStr(),
+            displayWeight: this.displayWeight,
+            unit: this.unit,
+            season: this.season,
+            goal: this.goal,
+            activeTargetOz: this.activeTargetOz,
+            waterBasis: this.waterBasis,
+            calibratedWaterOz: this.calibratedWaterOz,
+            calibratedLiters: this.calibratedLiters,
+            walkMinutes: this.walkMinutes,
+            walkDistanceKm: this.walkDistanceKm,
+            walkSteps: this.walkSteps,
+            alliedEnduranceKm: this.alliedEnduranceKm,
+            targetSleepHours: this.targetSleepHours,
+            items: this.timelineItems,
+            checks: this.dailyChecks,
+          });
+          navigator.clipboard.writeText(text).then(function () {
+            self.copied = true;
+            setTimeout(function () { self.copied = false; }, 2200);
+          });
+        },
+
+        getBreathSequence: function () {
+          return breathSequence(this.breathPreset);
+        },
+
+        startBreath: function () {
+          var self = this;
+          if (this.breathRunning) return;
+          var seq = this.getBreathSequence();
+          if (this.breathPhase === 'Ready' || this.breathPhase === 'Complete') {
+            this.breathPhaseStep = 0;
+            this.breathCycleCount = 0;
+            this.breathElapsedSec = 0;
+            this.breathPhase = seq[0].label;
+            this.breathCountdown = seq[0].sec;
+            this.breathScale = seq[0].scale;
+            if (this.breathSound) window.KukanState.playTone(seq[0].freq, 280, 0.05);
+          }
+          this.breathRunning = true;
+          this.breathTimer = setInterval(function () {
+            self.breathElapsedSec += 1;
+            if (self.breathElapsedSec >= self.breathSessionMin * 60) {
+              self.stopBreath();
+              self.breathPhase = 'Complete';
+              if (self.breathSound) window.KukanState.playTone(523, 550, 0.07);
+              return;
+            }
+            if (self.breathCountdown > 1) {
+              self.breathCountdown -= 1;
+              return;
+            }
+            var currentSeq = self.getBreathSequence();
+            self.breathPhaseStep = (self.breathPhaseStep + 1) % currentSeq.length;
+            if (self.breathPhaseStep === 0) self.breathCycleCount += 1;
+            var next = currentSeq[self.breathPhaseStep];
+            self.breathPhase = next.label;
+            self.breathCountdown = next.sec;
+            self.breathScale = next.scale;
+            if (self.breathSound) window.KukanState.playTone(next.freq, 260, 0.05);
+          }, 1000);
+        },
+
+        pauseBreath: function () {
+          this.breathRunning = false;
+          if (this.breathTimer) {
+            clearInterval(this.breathTimer);
+            this.breathTimer = null;
+          }
+        },
+
+        stopBreath: function () {
+          this.pauseBreath();
+          this.breathPhase = 'Ready';
+          this.breathCountdown = this.getBreathSequence()[0].sec;
+          this.breathScale = 0.72;
+          this.breathElapsedSec = 0;
+        },
+      };
+    };
+  </script>
+
+  <div class="daily-sheet" x-data="kukanPlanner()">
+    <!-- Header & Calibration Control Strip -->
+    <section class="border-b border-[var(--border-subtle)] bg-gradient-to-b from-black/40 to-transparent">
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span class="stat-mono text-xs uppercase tracking-[0.2em] text-sky-300">
+              Section 06 // Interactive Command Center
+            </span>
+            <h1 class="font-editorial mt-2 text-3xl font-bold text-white sm:text-5xl">
+              Daily Vitality Planner &amp; Calculators
+            </h1>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+              Calibrate body weight, season, composition goal, and wake time to generate a live hydropathy schedule, walk endurance benchmark, meal portions, and breathing pacer—persisted locally in your browser.
+            </p>
+          </div>
+
+          <div class="glass-panel flex items-center gap-4 rounded-2xl px-5 py-3.5">
+            <div
+              role="progressbar"
+              aria-label="Today’s protocol"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              :aria-valuenow="completionPct"
+              :aria-valuetext="completionPct + ' percent of today’s protocol'"
+            >
+              <span class="stat-mono block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Today’s Protocol</span>
+              <span class="stat-mono text-2xl font-bold text-sky-300" x-text="completionPct + '%'">0%</span>
+            </div>
+            <div class="h-9 w-px bg-white/10"></div>
+            <div>
+              <span class="stat-mono block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Water Logged</span>
+              <span class="stat-mono text-lg font-bold text-white" x-text="waterOz + ' / ' + activeTargetOz + ' oz'">0 / 128 oz</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calibration Strip -->
+        <div class="glass-card no-print mt-8 rounded-2xl p-5">
+          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            <div>
+              <div class="flex items-center justify-between">
+                <label for="planner-weight" class="stat-mono text-[11px] uppercase text-[var(--text-muted)]">Weight</label>
+                <button
+                  type="button"
+                  @click="unit = unit === 'kg' ? 'lb' : 'kg'; persist()"
+                  :aria-label="unit === 'lb' ? 'Weight unit, pounds. Switch to kilograms.' : 'Weight unit, kilograms. Switch to pounds.'"
+                  class="stat-mono rounded bg-white/10 px-2 py-0.5 text-[10px] text-sky-300 cursor-pointer"
+                  x-text="unit.toUpperCase()"
+                >KG</button>
+              </div>
+              <input
+                id="planner-weight"
+                type="number"
+                :min="weightMin"
+                :max="weightMax"
+                :value="displayWeight"
+                @change="setDisplayWeight($event.target.value)"
+                class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="planner-season" class="stat-mono text-[11px] uppercase text-[var(--text-muted)]">Season</label>
+              <select
+                id="planner-season"
+                x-model="season"
+                @change="persist()"
+                class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+              >
+                <option value="summer">Summer (Cooling)</option>
+                <option value="winter">Winter (Thermogenic)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="planner-goal" class="stat-mono text-[11px] uppercase text-[var(--text-muted)]">Composition Goal</label>
+              <select
+                id="planner-goal"
+                x-model="goal"
+                @change="persist()"
+                class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+              >
+                <option value="maintain">Maintain (Standard)</option>
+                <option value="leanness">Leanness Correction</option>
+                <option value="obesity">Obesity Reduction</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="planner-wake" class="stat-mono text-[11px] uppercase text-[var(--text-muted)]">Wake Time</label>
+              <input
+                id="planner-wake"
+                type="time"
+                x-model="wakeTime"
+                @change="persist()"
+                class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="planner-activity" class="stat-mono text-[11px] uppercase text-[var(--text-muted)]">Activity Output</label>
+              <select
+                id="planner-activity"
+                x-model="activity"
+                @change="persist()"
+                class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/45 px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+              >
+                <option value="light">Light / Desk</option>
+                <option value="moderate">Moderate Training</option>
+                <option value="heavy">Heavy / Nagasaki Pace</option>
+              </select>
+            </div>
+
+            <div class="flex items-end">
+              <label class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-slate-200 hover:border-sky-400/50">
+                <span class="leading-tight">
+                  <strong class="block text-[11px] text-sky-300">Vibecode Block</strong>
+                  <span class="text-[10px] text-[var(--text-muted)]">Focus + Wrist Reset</span>
+                </span>
+                <input
+                  type="checkbox"
+                  x-model="includeDevBlock"
+                  @change="persist()"
+                  class="h-4 w-4 accent-sky-400 cursor-pointer"
+                />
+              </label>
+            </div>
+          </div>
+          <p x-show="goal === 'obesity'" x-cloak class="mt-4 text-xs leading-relaxed text-cyan-100/90">
+            Sleep target stays Hancock’s <strong>not more than five or six hours</strong>. That is a short historical reduction, not a standing bedtime. Stop if you feel unwell.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Interactive Calculators Grid -->
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Calculator 1: Hydration & Pacing Engine -->
+        <article class="glass-card rounded-3xl border-t-2 border-t-cyan-400 p-6 sm:p-7">
+          <div class="flex items-center justify-between">
+            <span class="stat-mono text-xs uppercase tracking-wider text-cyan-300">01 // Hydration &amp; Pacing Engine</span>
+            <span class="stat-mono text-xs text-white" x-text="waterPct + '% of ' + activeTargetOz + ' oz'">0%</span>
+          </div>
+          <h2 class="font-editorial mt-1.5 text-2xl font-bold text-white">Pure Water Flush Schedule</h2>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              @click="setWaterBasis('historical')"
+              :aria-pressed="waterBasis === 'historical'"
+              :class="waterBasis === 'historical' ? 'border-cyan-300 bg-cyan-950/40' : 'border-white/10 bg-black/35'"
+              class="rounded-2xl border p-4 text-left cursor-pointer"
+            >
+              <span class="stat-mono text-[10px] uppercase text-[var(--text-muted)]">Historical gallon</span>
+              <p class="stat-mono text-lg font-bold text-cyan-300">128 oz (3.79 L)</p>
+              <p class="mt-1 text-[10px] text-[var(--text-muted)]">Book volume. The log fills this when selected.</p>
+            </button>
+            <button
+              type="button"
+              @click="setWaterBasis('calibrated')"
+              :aria-pressed="waterBasis === 'calibrated'"
+              :class="waterBasis === 'calibrated' ? 'border-white bg-white/10' : 'border-white/10 bg-black/35'"
+              class="rounded-2xl border p-4 text-left cursor-pointer"
+            >
+              <span class="stat-mono text-[10px] uppercase text-[var(--text-muted)]">Today’s target</span>
+              <p class="stat-mono text-lg font-bold text-white" x-text="calibratedWaterOz + ' oz (' + calibratedLiters + ' L)'"></p>
+              <p class="mt-1 text-[10px] text-[var(--text-muted)]">Weight and activity. The log fills this when selected.</p>
+            </button>
+          </div>
+
+          <div
+            class="mt-4 h-2.5 overflow-hidden rounded-full bg-white/10"
+            role="progressbar"
+            aria-label="Water logged"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            :aria-valuenow="waterPct"
+            :aria-valuetext="waterOz + ' of ' + activeTargetOz + ' ounces'"
+          >
+            <div class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-300" :style="'width:' + waterPct + '%'"></div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" @click="addWater(8)" class="btn-water rounded-xl px-3.5 py-2 text-xs cursor-pointer">+8 oz Glass</button>
+            <button type="button" @click="addWater(16)" class="btn-water rounded-xl px-3.5 py-2 text-xs cursor-pointer">+16 oz Vessel</button>
+            <button type="button" @click="addWater(-8)" class="btn-ghost rounded-xl px-3.5 py-2 text-xs cursor-pointer">−8 oz</button>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-2 text-xs">
+            <template x-for="slot in hydrationSchedule" :key="slot.time">
+              <div class="rounded-lg border border-white/10 bg-black/25 px-3 py-2">
+                <span class="stat-mono font-bold text-cyan-300" x-text="slot.time"></span>
+                <p class="text-[11px] text-[var(--text-muted)]" x-text="slot.dose"></p>
+              </div>
+            </template>
+          </div>
+        </article>
+
+        <!-- Calculator 2: Walk & Endurance Calculator -->
+        <article class="glass-card rounded-3xl border-t-2 border-t-orange-500 p-6 sm:p-7">
+          <span class="stat-mono text-xs uppercase tracking-wider text-orange-300">02 // Walk &amp; Endurance Benchmark</span>
+          <h2 class="font-editorial mt-1.5 text-2xl font-bold text-white">Daily March &amp; +50% Ratio</h2>
+
+          <div class="mt-5 space-y-4">
+            <div>
+              <div class="flex justify-between text-xs">
+                <label for="planner-walk-minutes" class="text-slate-300">Walk Duration</label>
+                <span class="stat-mono font-bold text-orange-300" x-text="walkMinutes + ' min'">45 min</span>
+              </div>
+              <input id="planner-walk-minutes" type="range" min="15" max="120" step="5" x-model.number="walkMinutes" @change="persist()" class="mt-1.5 w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs">
+                <label for="planner-walk-pace" class="text-slate-300">Marching Pace</label>
+                <span class="stat-mono font-bold text-orange-300" x-text="formatPace(walkSpeedKmh) + ' km/h'">5.5 km/h</span>
+              </div>
+              <input id="planner-walk-pace" type="range" min="4.0" max="7.0" :step="paceStep" x-model.number="walkSpeedKmh" @change="persist()" class="mt-1.5 w-full cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-xl border border-white/10 bg-black/35 p-3">
+              <span class="stat-mono text-[10px] text-[var(--text-muted)]">DISTANCE</span>
+              <p class="stat-mono mt-1 text-base font-bold text-white" x-text="walkDistanceKm + ' km'"></p>
+              <p class="stat-mono text-[10px] text-[var(--text-muted)]" x-text="walkDistanceMi + ' mi'"></p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/35 p-3">
+              <span class="stat-mono text-[10px] text-[var(--text-muted)]">STEPS</span>
+              <p class="stat-mono mt-1 text-base font-bold text-white" x-text="walkSteps"></p>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-black/35 p-3">
+              <span class="stat-mono text-[10px] text-[var(--text-muted)]">ENERGY</span>
+              <p class="stat-mono mt-1 text-base font-bold text-orange-300" x-text="walkCalories + ' kcal'"></p>
+            </div>
+            <div class="rounded-xl border border-orange-500/35 bg-orange-950/25 p-3">
+              <span class="stat-mono text-[10px] text-orange-200">+50% ALLIED</span>
+              <p class="stat-mono mt-1 text-base font-bold text-amber-300" x-text="alliedEnduranceKm + ' km'"></p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">
+            <strong class="text-white">1900 Allied Campaign Ratio:</strong> A standard Western march matching your distance would be outpaced 1.5× (<span class="stat-mono text-amber-300" x-text="alliedEnduranceKm + ' km'"></span>) under the Japanese digestive-efficiency standard. Walk barefoot in morning dew when feasible.
+          </p>
+        </article>
+
+        <!-- Calculator 3: Seasonal Meal & Portion Builder -->
+        <article class="glass-card rounded-3xl border-t-2 border-t-amber-400 p-6 sm:p-7">
+          <span class="stat-mono text-xs uppercase tracking-wider text-amber-300">03 // Meal &amp; Portion Builder</span>
+          <h2 class="font-editorial mt-1.5 text-2xl font-bold text-white">Dynamic Daily Rations</h2>
+
+          <div class="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-black/35 p-4">
+            <div>
+              <span class="stat-mono text-[10px] uppercase text-[var(--text-muted)]">Cooked Rice Target</span>
+              <p class="stat-mono text-lg font-bold text-amber-300" x-text="goal === 'obesity' ? '0 g (Excluded)' : riceGramsPerDay + ' g / day'"></p>
+            </div>
+            <div>
+              <span class="stat-mono text-[10px] uppercase text-[var(--text-muted)]">Ocean Fish Target</span>
+              <p class="stat-mono text-lg font-bold text-white" x-text="fishGramsPerDay + ' g / day'"></p>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-3 text-xs leading-relaxed text-slate-200">
+            <div class="rounded-xl border border-white/10 bg-black/25 p-3.5">
+              <span class="stat-mono font-bold text-amber-300" x-text="dayMeals.breakfast.shortLabel"></span>
+              <p class="mt-1" x-text="mealText(dayMeals.breakfast)"></p>
+            </div>
+
+            <template x-if="dayMeals.luncheon">
+              <div class="rounded-xl border border-white/10 bg-black/25 p-3.5">
+                <span class="stat-mono font-bold text-amber-300" x-text="dayMeals.luncheon.shortLabel"></span>
+                <p class="mt-1" x-text="mealText(dayMeals.luncheon)"></p>
+              </div>
+            </template>
+
+            <div class="rounded-xl border border-white/10 bg-black/25 p-3.5">
+              <span class="stat-mono font-bold text-amber-300" x-text="dayMeals.dinner.shortLabel"></span>
+              <p class="mt-1" x-text="mealText(dayMeals.dinner)"></p>
+            </div>
+          </div>
+
+          <!-- Extra Oil Tracker for Leanness -->
+          <div x-show="goal === 'leanness'" x-cloak class="mt-4 flex items-center justify-between rounded-xl border border-amber-400/35 bg-amber-950/25 p-3.5 text-xs">
+            <div>
+              <strong class="text-amber-300">1-oz Olive Oil Doses (Target 3–4×/day)</strong>
+              <p class="text-[11px] text-[var(--text-muted)]">Take 2 doses directly with your 2 meals.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" @click="oilDosesToday = Math.max(0, oilDosesToday - 1); persist()" class="btn-ghost rounded-lg px-2.5 py-1 cursor-pointer">−</button>
+              <span class="stat-mono font-bold text-white" x-text="oilDosesToday + '/4'">0/4</span>
+              <button type="button" @click="oilDosesToday = Math.min(4, oilDosesToday + 1); persist()" class="btn-fire rounded-lg px-2.5 py-1 cursor-pointer">+</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Calculator 4: Interactive Diaphragmatic Breathing Pacer -->
+        <article class="glass-card rounded-3xl border-t-2 border-t-sky-400 p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="stat-mono text-xs uppercase tracking-wider text-sky-300">04 // Diaphragmatic Breathing Pacer</span>
+            <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" x-model="breathSound" class="accent-sky-400 cursor-pointer" />
+              <span class="stat-mono text-[11px]">Audio Chime</span>
+            </label>
+          </div>
+          <h2 class="font-editorial mt-1.5 text-2xl font-bold text-white">Abdominal Lung Expansion</h2>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button
+              type="button"
+              @click="stopBreath(); breathPreset = 'traditional'"
+              :aria-pressed="breathPreset === 'traditional'"
+              :class="breathPreset === 'traditional' ? 'bg-sky-400 text-slate-950 font-bold' : 'bg-white/5 text-slate-300'"
+              class="stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer"
+            >
+              5-2-6 Traditional
+            </button>
+            <button
+              type="button"
+              @click="stopBreath(); breathPreset = 'box'"
+              :aria-pressed="breathPreset === 'box'"
+              :class="breathPreset === 'box' ? 'bg-sky-400 text-slate-950 font-bold' : 'bg-white/5 text-slate-300'"
+              class="stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer"
+            >
+              4-4-4-4 Even Temper
+            </button>
+            <button
+              type="button"
+              @click="stopBreath(); breathPreset = 'evening'"
+              :aria-pressed="breathPreset === 'evening'"
+              :class="breathPreset === 'evening' ? 'bg-sky-400 text-slate-950 font-bold' : 'bg-white/5 text-slate-300'"
+              class="stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer"
+            >
+              4-7-8 Evening Calm
+            </button>
+          </div>
+
+          <div class="mt-6 flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-black/40 py-7">
+            <div
+              class="flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-sky-300/70 bg-gradient-to-br from-sky-500/30 to-orange-500/20 shadow-[0_0_40px_rgba(56,189,248,0.25)] transition-transform duration-1000 ease-in-out"
+              :style="'transform: scale(' + breathScale + ');'"
+            >
+              <span class="stat-mono text-xs font-bold uppercase tracking-wider text-sky-200" x-text="breathPhase">Ready</span>
+              <span class="stat-mono mt-1 text-3xl font-bold text-white" x-text="breathCountdown">5</span>
+            </div>
+
+            <div class="mt-5 flex items-center gap-6 text-xs text-[var(--text-muted)]">
+              <span>Cycles: <strong class="stat-mono text-white" x-text="breathCycleCount">0</strong></span>
+              <label for="planner-breath-minutes">Target:
+                <select id="planner-breath-minutes" x-model.number="breathSessionMin" class="rounded bg-white/10 px-2 py-0.5 text-white stat-mono">
+                  <option value="5">5 min</option>
+                  <option value="10">10 min</option>
+                  <option value="15">15 min</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-4 flex gap-3">
+            <button type="button" x-show="!breathRunning" @click="startBreath()" class="btn-water flex-1 rounded-xl py-2.5 text-xs cursor-pointer">
+              Start Breathing
+            </button>
+            <button type="button" x-show="breathRunning" x-cloak @click="pauseBreath()" class="btn-ghost flex-1 rounded-xl py-2.5 text-xs cursor-pointer">
+              Pause
+            </button>
+            <button type="button" @click="stopBreath()" class="btn-ghost rounded-xl px-4 py-2.5 text-xs cursor-pointer">
+              Reset
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <ProtocolTimeline />
+  </div>
+</BaseLayout>
