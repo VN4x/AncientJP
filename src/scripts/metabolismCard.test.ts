@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import {
+  METABOLISM_COURSE_NOTE,
+  METABOLISM_LEVELS,
+  METABOLISM_PRINCIPLE,
+} from './metabolismCard.ts';
+
+test('the metabolism card rises stomach, heart and lungs, skin, then legs', () => {
+  assert.deepEqual(
+    METABOLISM_LEVELS.map((level) => level.title),
+    ['Stomach', 'Heart and lungs', 'Skin', 'Legs'],
+  );
+  for (const level of METABOLISM_LEVELS.slice(0, 3)) {
+    assert.equal(level.role, 'Makes the level');
+  }
+  assert.equal(METABOLISM_LEVELS[3].role, 'Carries it');
+  assert.match(METABOLISM_PRINCIPLE, /near the edge, without exhaustion/);
+  assert.match(METABOLISM_PRINCIPLE, /Hold that level\. Then let it rise a little/);
+  assert.match(METABOLISM_COURSE_NOTE, /four-year course/);
+  assert.match(METABOLISM_COURSE_NOTE, /seven-week board/);
+
+  const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
+  const heading = page.indexOf('Metabolism is the key');
+  const list = page.indexOf('METABOLISM_LEVELS.map');
+  const note = page.indexOf('{METABOLISM_COURSE_NOTE}');
+  assert.ok(heading > 0);
+  assert.ok(list > heading);
+  assert.ok(note > list);
+});

@@ -1,6 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KanjiSeal from '../components/KanjiSeal.astro';
+import {
+  METABOLISM_COURSE_NOTE,
+  METABOLISM_LEVELS,
+  METABOLISM_PRINCIPLE,
+} from '../scripts/metabolismCard';
 
 const hierarchy = [
   {
@@ -105,13 +110,21 @@ const contrast = [
         <div>
           <span class="stat-mono text-xs uppercase tracking-[0.18em] text-cyan-300">How stamina is built</span>
           <h2 class="font-editorial mt-2 text-2xl font-bold text-white">Metabolism is the key</h2>
-          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-            Stamina comes from letting the body do its ordinary functions actively, near the edge, without exhaustion. Hold that level. Then let it rise a little, and hold the new one. Improvement comes from that gradual rise: the same work, repeated at a height the metabolism can restore by the next day. The stomach, the heart and lungs, and the skin are where the level is made. The legs carry it.
-          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">{METABOLISM_PRINCIPLE}</p>
+          <p class="stat-mono mt-5 text-[10px] uppercase tracking-[0.18em] text-cyan-300">Hold, then rise</p>
+          <ol class="mt-3 space-y-2.5">
+            {METABOLISM_LEVELS.map((level) => (
+              <li class="flex items-baseline justify-between gap-3 border-b border-[var(--border-subtle)] pb-2 last:border-b-0">
+                <span class="min-w-0">
+                  <span class="stat-mono mr-2 text-[10px] text-cyan-300">{level.n}</span>
+                  <span class="font-semibold text-white">{level.title}</span>
+                </span>
+                <span class="stat-mono shrink-0 text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{level.role}</span>
+              </li>
+            ))}
+          </ol>
         </div>
-        <p class="mt-6 text-xs leading-relaxed text-[var(--text-muted)]">
-          The book describes a four-year course. The practice page’s seven-week board is a daily on-ramp for the same habits, not a claim that mastery takes seven weeks.
-        </p>
+        <p class="mt-6 text-xs leading-relaxed text-[var(--text-muted)]">{METABOLISM_COURSE_NOTE}</p>
       </aside>
     </div>
 
