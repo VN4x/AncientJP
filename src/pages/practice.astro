@@ -299,7 +299,17 @@ import { ALONE_DAY_LIMIT, ALONE_DAY_ORDER } from '../scripts/alonePractice';
               </span>
               <div>
                 <h3 class="font-editorial text-lg font-bold text-white sm:text-xl">{drill.name}</h3>
-                <p class="mt-0.5 text-xs text-cyan-200/85">Focus: {drill.focus}</p>
+                <p
+                  class="mt-0.5 text-xs text-cyan-200/85"
+                  x-show={drill.alone?.focus ? "company !== 'alone'" : 'true'}
+                >
+                  Focus: {drill.focus}
+                </p>
+                {drill.alone?.focus && (
+                  <p class="mt-0.5 text-xs text-cyan-200/85" x-show="company === 'alone'" x-cloak>
+                    Focus: {drill.alone.focus}
+                  </p>
+                )}
                 {drill.limit && <p class="mt-1 max-w-xl text-[11px] leading-relaxed text-emerald-200/90">{drill.limit}</p>}
               </div>
             </div>

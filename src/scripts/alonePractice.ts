@@ -8,7 +8,9 @@ export const ALONE_DAY_LIMIT =
 
 export function alonePracticeText(drill: MovementProtocol): string {
   if (!drill.alone) return '';
-  return [drill.alone.flow, ...drill.alone.implements.map((tool) => `${tool.name}. ${tool.how}`)].join(' ');
+  return [drill.alone.focus, drill.alone.flow, ...drill.alone.implements.map((tool) => `${tool.name}. ${tool.how}`)]
+    .filter((part) => part)
+    .join(' ');
 }
 
 /** A sentence trains the throat or jaw when it names that target and does not refuse it. */

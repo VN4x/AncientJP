@@ -25,6 +25,19 @@ test('drill 06 alone does not train the throat or jaw', () => {
   assert.match(copy, /never pressed/i);
 });
 
+test('drill 06 alone focus is the chest opening, not the throat counter', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.number === 6);
+  assert.ok(drill?.alone?.focus);
+  assert.match(drill.focus, /defensive throat counters/);
+  assert.match(drill.alone.focus, /chest opening/i);
+  assert.equal(/\bthroat\b|\bjaw\b/i.test(drill.alone.focus), false);
+  assert.equal(sentenceTrainsThroatOrJaw(drill.alone.focus), false);
+  const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
+  const focusAt = page.indexOf('drill.alone.focus');
+  assert.ok(focusAt > 0);
+  assert.match(page.slice(focusAt - 80, focusAt), /company === 'alone'/);
+});
+
 test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
   const limitTraining = ALONE_DAY_LIMIT.split(/(?<=[.!?])\s+/).filter(sentenceTrainsThroatOrJaw);
