@@ -6,7 +6,7 @@ export const DRILLS = [
   'Wrist-to-Wrist & Self-Resistant Forearm Arcs',
   'Back-to-Back Spinal Leverage Lift',
   'Seated Leg Resistance (Foot, Ankle, Shin & Knee)',
-  'Spine-Clasp / Chin-Press & Throat Counters',
+  'Chest opening and upper-back extension',
   'Bamboo Pole Tensioning & Side-Falling Agility',
 ];
 

@@ -85,6 +85,15 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(day('maintain', false, 5).find((item) => item.id === 't-drill')?.detail || '', /no neck compression/);
 });
 
+test('the daily rotator does not schedule drill 06 as a throat counter', () => {
+  assert.equal(DRILLS[5], 'Chest opening and upper-back extension');
+  assert.equal(/throat|chin-press|back-breaker/i.test(DRILLS[5]), false);
+  const detail = day('maintain', false, 5).find((item) => item.id === 't-drill')?.detail || '';
+  assert.match(detail, /^Chest opening and upper-back extension \+ evening hand-edge set/);
+  assert.match(detail, /no neck compression/);
+  assert.equal(/Throat Counters/.test(detail), false);
+});
+
 test('breath presets and the markdown export keep their labels', () => {
   assert.deepEqual(breathSequence('traditional').map((phase) => [phase.label, phase.sec]), [
     ['Abdominal Inhale', 5],
