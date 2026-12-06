@@ -29,6 +29,7 @@ const shareImage = new URL('/images/hero-pyromancer-poster.webp', origin).href;
 const shareImageAlt = 'Ancient pyromancer standing between volcanic flames and twin glacial cyan streams';
 
 const navLinks = [
+  { href: '/origins', label: 'Origins', tag: '00' },
   { href: '/', label: 'Manifesto', tag: '01' },
   { href: '/nutrition', label: 'Nutrition', tag: '02' },
   { href: '/hydropathy', label: 'Hydropathy', tag: '03' },
@@ -61,6 +62,36 @@ const navLinks = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <script is:inline>
+      (function () {
+        var KEY = 'kukan_kaen_style_v1';
+        function readStyle() {
+          try {
+            return localStorage.getItem(KEY) === 'washi' ? 'washi' : 'obsidian';
+          } catch (e) {
+            return 'obsidian';
+          }
+        }
+        function applyStyle(next) {
+          var mode = next === 'washi' ? 'washi' : 'obsidian';
+          document.documentElement.dataset.style = mode;
+          try {
+            localStorage.setItem(KEY, mode);
+          } catch (e) {}
+          window.dispatchEvent(new CustomEvent('kukan-style-updated', { detail: mode }));
+          return mode;
+        }
+        document.documentElement.dataset.style = readStyle();
+        window.KukanStyle = {
+          get: readStyle,
+          set: applyStyle,
+          toggle: function () {
+            return applyStyle(readStyle() === 'washi' ? 'obsidian' : 'washi');
+          },
+        };
+      })();
+    </script>
 
     <script>
       import { installKukanState } from '../scripts/kukanState';

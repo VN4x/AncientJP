@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const sections = [
+  { href: '/origins', tag: '00', label: 'Origins' },
   { href: '/', tag: '01', label: 'Manifesto' },
   { href: '/nutrition', tag: '02', label: 'Nutrition' },
   { href: '/hydropathy', tag: '03', label: 'Hydropathy' },
@@ -13,7 +14,7 @@ const sections = [
 
 <BaseLayout
   title="Page not found — KŪKAN & KAEN"
-  description="This path is not one of the six sections of the KŪKAN & KAEN vitality blueprint."
+  description="This path is not origins or one of the six sections of the KŪKAN & KAEN vitality blueprint."
   theme="obsidian"
   activePath=""
   noindex
@@ -23,10 +24,10 @@ const sections = [
       404 · Path not in the blueprint
     </span>
     <h1 class="font-editorial mt-4 text-3xl font-bold text-white sm:text-5xl">
-      This page is not one of the six sections
+      This page is not in the blueprint
     </h1>
     <p class="mt-4 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
-      The address does not match the manifesto, nutrition, hydropathy, composition, practice, or the daily planner.
+      The address does not match origins, the manifesto, nutrition, hydropathy, composition, practice, or the daily planner.
     </p>
 
     <ul class="mt-10 grid gap-3 sm:grid-cols-2">

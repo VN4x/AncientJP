@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KanjiSeal from '../components/KanjiSeal.astro';
+
+const hierarchy = [
+  {
+    n: '01',
+    title: 'Stomach and intestinal tract',
+    role: 'The core engine',
+    text: 'Hancock’s teachers treat a healthy stomach as the basis of all strength. Heavy meats and overeating pull vital energy into digestion. Light food, chiefly rice and vegetables, and a daily flush of cool pure water approaching a gallon keep the tract clear.',
+    href: '/nutrition',
+    link: 'Nutrition',
+  },
+  {
+    n: '02',
+    title: 'Heart and lungs',
+    role: 'The stamina',
+    text: 'Once the stomach is sound, the next requirement is the heart and lungs. Endurance under severe work comes from cardiac efficiency and lung capacity, trained by deep diaphragmatic breathing that moves the lowest muscles of the abdomen.',
+    href: '/practice',
+    link: 'Practice',
+  },
+  {
+    n: '03',
+    title: 'Skin',
+    role: 'Elimination and circulation',
+    text: 'The skin is an organ of elimination, not only a covering. A hot soak opens the pores. The cold shock that follows snaps circulation back and is meant to keep the bather from the enervation of prolonged heat.',
+    href: '/hydropathy',
+    link: 'Hydropathy',
+  },
+  {
+    n: '04',
+    title: 'Legs',
+    role: 'The executors',
+    text: 'Legs carry the march. Hancock records daily miles on foot, walking pilgrimages, and resistant leg work. They perform the labour. They are not the wellspring of stamina. Without the stomach, lungs, heart, and skin, conditioned legs still fail into fatigue and panting.',
+    href: '/planner',
+    link: 'Planner',
+  },
+];
+
+const chapters = [
+  { id: 'I', title: 'History and first principles', note: 'Muscle-breaking by leverage and nerve centers, not by bulk. Open-hand work, and the slow hardening of the hand’s lower edge.', href: '/practice' },
+  { id: 'II', title: 'A healthy stomach', note: 'Rice first, vegetables second, fish third, fruit fourth. The 1899 imperial commission, and the Nagasaki coal-heavers.', href: '/nutrition' },
+  { id: 'III', title: 'Heart, lungs, and arms', note: 'No dumbbells or Indian clubs. Deep abdominal breathing, “The Struggle,” and resistant arm work.', href: '/practice' },
+  { id: 'IV', title: 'Legs and ground stamina', note: 'Seated foot, ankle, shin, and thigh resistance, plus walking as daily leg culture.', href: '/practice' },
+  { id: 'V', title: 'Even temper', note: 'Anger is called a poisonous irritant of the heart. A quick temper is refused instruction.', href: '/practice' },
+  { id: 'VI', title: 'Water', note: 'About one gallon of cool spring or distilled water in twenty-four hours. Near-boiling soak, then cold shock. More than 900 public bathhouses in Tokio.', href: '/hydropathy' },
+  { id: 'VII', title: 'Fresh air, tea, sake, tobacco', note: 'Paper partitions and oiled-paper windows. Weak green tea with neither milk nor sugar. Mild sake. A pinch of tobacco in a miniature pipe.', href: '/hydropathy' },
+  { id: 'VIII', title: 'Leanness and obesity', note: 'Under-weight rest is at least ten hours. Weight reduction allows not more than five or six hours. Neither figure is a general bedtime.', href: '/composition' },
+  { id: 'IX–X', title: 'Combat feats', note: 'Throws, police holds, and disarming appear only after months of diet, water, and resistant conditioning. This site does not teach those sequences.', href: '/practice' },
+  { id: 'XI', title: 'Agility and falling', note: 'Land on the side or hip, never flat on the back. Rise without hesitation.', href: '/practice' },
+  { id: 'XII', title: 'Closing counsel', note: 'Two daily sessions, about fifteen to twenty minutes in the morning and twenty to thirty later. Stop for breathlessness or violent palpitation. Surrender by a slap on the thigh or the floor.', href: '/planner' },
+];
+
+const contrast = [
+  ['Nourishment', 'Steamed rice, vegetables, fish. Meat, heavy flour, and potatoes set aside.', 'Heavy meat, steaks, potatoes, rich puddings.'],
+  ['Resistance', 'No apparatus. Opposing muscles, locked grips, and a partner.', 'Dumbbells, barbells, pulleys, Indian clubs.'],
+  ['Water', 'A gallon of cool water. Near-boiling soaks followed at once by cold shock.', 'Occasional bathing, ice-water, and a fear of frequent washing.'],
+  ['Air', 'Open windows, including in winter. Bare feet in the morning dew.', 'Closed heated rooms and a dread of night air.'],
+  ['Temper', 'Serenity, immediate surrender on a secured hold, a patient four-year course.', 'Combative rage, and impatience for rapid mastery.'],
+];
+---
+
+<BaseLayout
+  title="Origins — H. Irving Hancock, 1903 — KŪKAN & KAEN"
+  description="Who H. Irving Hancock was, how he studied with Inouye San in Nagasaki, and the chapter order of Japanese Physical Training (Putnam, November 1903)."
+  theme="obsidian"
+  activePath="/origins"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-gradient-to-b from-black/40 to-transparent">
+    <div class="mx-auto flex max-w-7xl items-start justify-between gap-8 px-4 py-16 sm:px-6 lg:px-8">
+      <div>
+      <span class="stat-mono inline-flex items-center gap-2 rounded-full border border-orange-500/35 bg-orange-500/10 px-3.5 py-1 text-xs uppercase tracking-[0.2em] text-orange-300">
+        Section 00 · Lineage
+      </span>
+      <h1 class="font-editorial mt-4 text-3xl font-bold text-white sm:text-5xl">
+        Origins
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-muted)]">
+        The six working sections adapt one book: H. Irving Hancock’s <em>Japanese Physical Training</em>, published in November 1903 by G. P. Putnam’s Sons. Its subtitle calls the system the exercise, diet, and mode of living that Hancock believed had made the Mikado’s people the healthiest and strongest he had observed. This page is the lineage. The drills, the gallon, and the daily sheet stay in their own sections.
+      </p>
+      </div>
+      <KanjiSeal kanji="源流・一九〇三" seal="源" subtitle="Lineage" />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-12">
+      <article class="glass-card rounded-2xl p-7 sm:p-8 lg:col-span-7">
+        <span class="stat-mono text-xs uppercase tracking-[0.18em] text-amber-300">The author</span>
+        <h2 class="font-editorial mt-2 text-2xl font-bold text-white sm:text-3xl">H. Irving Hancock</h2>
+        <div class="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+          <p>
+            Hancock was an American author, journalist, and war correspondent. Before this book he had written <em>Life at West Point</em>, <em>Tales from Luzon</em>, and <em>What One Man Saw</em>. In the Philippines he served as president of an army mess and first noticed the health of men drinking imported Japanese mineral water. He dedicated <em>Japanese Physical Training</em> to the American physical culturist Bernarr Macfadden.
+          </p>
+          <p>
+            He began studying jiu-jitsu around 1896, more than seven years before publication, with Japanese friends living in the United States. He then went to Japan. His primary teacher was <strong class="text-white">Inouye San</strong>, veteran chief instructor of jiu-jitsu for the police department of Nagasaki. He also took supplementary courses with teachers in Yokohama and Tokio. When Inouye San later visited the United States, Hancock resumed tuition under him and took that method as the core of the book, adding selected techniques from about six other contemporary systems.
+          </p>
+          <p>
+            He had practised for those seven years, taught his wife and friends in the United States, and recorded one serious injury: lacerated ligaments in the right leg, from an advanced throw attempted before the student was grounded. He also records disarming a man who had drawn a firearm in a hotel lobby during a political altercation. In Japan he watched coal-heavers at work in Nagasaki harbor and visited public bathhouses with a female physician to look at muscular development. Those two observations are the Nagasaki ration cards and the hydropathy chapter, not separate inventions of this site.
+          </p>
+        </div>
+      </article>
+
+      <aside class="glass-card flex flex-col justify-between rounded-2xl p-7 lg:col-span-5">
+        <div>
+          <span class="stat-mono text-xs uppercase tracking-[0.18em] text-cyan-300">How stamina is built</span>
+          <h2 class="font-editorial mt-2 text-2xl font-bold text-white">Metabolism is the key</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+            Stamina comes from letting the body do its ordinary functions actively, near the edge, without exhaustion. Hold that level. Then let it rise a little, and hold the new one. Improvement comes from that gradual rise: the same work, repeated at a height the metabolism can restore by the next day. The stomach, the heart and lungs, and the skin are where the level is made. The legs carry it.
+          </p>
+        </div>
+        <p class="mt-6 text-xs leading-relaxed text-[var(--text-muted)]">
+          The book describes a four-year course. The practice page’s seven-week board is a daily on-ramp for the same habits, not a claim that mastery takes seven weeks.
+        </p>
+      </aside>
+    </div>
+
+    <ol class="mt-6 grid gap-4 sm:grid-cols-2">
+      {hierarchy.map((item) => (
+        <li class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-3">
+            <span class="stat-mono text-xs uppercase tracking-[0.18em] text-orange-300">{item.n} · {item.role}</span>
+          </div>
+          <h3 class="font-editorial mt-2 text-xl font-semibold text-white">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{item.text}</p>
+          <a href={item.href} class="stat-mono mt-4 inline-block text-xs font-semibold text-cyan-300 hover:underline">
+            Open {item.link} →
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <span class="stat-mono text-xs uppercase tracking-[0.18em] text-orange-300">November 1903 · twelve chapters</span>
+    <h2 class="font-editorial mt-2 text-3xl font-bold text-white">Where each chapter went</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
+      The chapter digest in the source notes follows Putnam’s book. Names of holds are listed so the map is complete. The steps are not repeated here.
+    </p>
+    <ol class="mt-8 divide-y divide-white/10 overflow-hidden rounded-2xl border border-[var(--border-subtle)]">
+      {chapters.map((chapter) => (
+        <li class="grid gap-2 bg-[var(--bg-surface)]/40 px-5 py-4 sm:grid-cols-[5rem_1fr_auto] sm:items-center sm:gap-6">
+          <span class="stat-mono text-xs text-amber-300">{chapter.id}</span>
+          <div>
+            <h3 class="font-semibold text-white">{chapter.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">{chapter.note}</p>
+          </div>
+          <a href={chapter.href} class="stat-mono text-xs font-semibold text-cyan-300 hover:underline">Section →</a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <span class="stat-mono text-xs uppercase tracking-[0.18em] text-slate-400">Hancock’s contrast, not a later wellness rewrite</span>
+    <h2 class="font-editorial mt-2 text-3xl font-bold text-white">Japanese training and Western athletics, as he set them side by side</h2>
+    <div class="mt-8 overflow-x-auto rounded-2xl border border-[var(--border-subtle)]">
+      <table class="w-full min-w-[40rem] text-left text-sm">
+        <thead class="border-b border-white/10 bg-black/30 text-xs uppercase tracking-wider">
+          <tr>
+            <th class="stat-mono px-5 py-4 text-[var(--text-muted)]">Domain</th>
+            <th class="stat-mono px-5 py-4 text-orange-300">Japanese Physical Training</th>
+            <th class="stat-mono px-5 py-4 text-slate-400">Western athletics, circa 1903</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          {contrast.map((row) => (
+            <tr>
+              <th scope="row" class="px-5 py-4 font-semibold text-white">{row[0]}</th>
+              <td class="px-5 py-4 text-slate-200">{row[1]}</td>
+              <td class="px-5 py-4 text-[var(--text-muted)]">{row[2]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)]">
+      Two figures stay in Hancock’s wording when the planner and the composition lab use them. Under-weight rest is <strong class="text-white">at least ten hours</strong>. Weight reduction allows <strong class="text-white">not more than five or six hours</strong>. The ordinary sleep he records is seven or eight. For leanness he names nuts, hard-boiled eggs, fresh milk, and an ounce of oil three or four times a day, listing olive oil or cottonseed oil. The composition page keeps olive oil and does not recommend cottonseed. The hot bath in the book is near-boiling, about twenty minutes, then a cold application.
+    </p>
+  </section>
+</BaseLayout>

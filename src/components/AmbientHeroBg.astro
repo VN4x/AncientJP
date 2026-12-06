@@ -1,6 +1,8 @@
 ---
 interface Props {
   poster: string;
+  washiPoster?: string;
+  washiOverlayStyle?: string;
   mp4Src?: string;
   webmSrc?: string;
   alt?: string;
@@ -10,6 +12,8 @@ interface Props {
 
 const {
   poster,
+  washiPoster,
+  washiOverlayStyle,
   mp4Src,
   webmSrc,
   alt = '',
@@ -20,7 +24,7 @@ const {
 const hasVideo = Boolean(mp4Src || webmSrc);
 ---
 
-<div class:list={['pointer-events-none absolute inset-0 -z-20 overflow-hidden', opacityClass]}>
+<div class:list={['pointer-events-none absolute inset-0 -z-20 overflow-hidden', washiPoster ? 'obsidian-only' : '', opacityClass]}>
   <!-- Static high-resolution poster / fallback layer -->
   <img
     src={poster}
@@ -83,7 +87,24 @@ const hasVideo = Boolean(mp4Src || webmSrc);
 </div>
 
 <!-- Contrast gradient overlay -->
-<div class="pointer-events-none absolute inset-0 -z-10" style={overlayStyle}></div>
+<div class:list={['pointer-events-none absolute inset-0 -z-10', washiPoster ? 'obsidian-only' : '']} style={overlayStyle}></div>
+
+{washiPoster && (
+  <>
+    <div class="washi-only pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+      <img
+        src={washiPoster}
+        alt=""
+        aria-hidden="true"
+        class="h-full w-full object-cover object-center"
+      />
+    </div>
+    <div
+      class="washi-only pointer-events-none absolute inset-0 -z-10"
+      style={washiOverlayStyle || 'background: linear-gradient(90deg, rgba(245,239,228,0.92) 0%, rgba(245,239,228,0.68) 48%, rgba(245,239,228,0.18) 100%), linear-gradient(180deg, rgba(245,239,228,0.15) 0%, rgba(245,239,228,0.88) 100%);'}
+    ></div>
+  </>
+)}
 
 {hasVideo && (
   <div
@@ -104,7 +125,7 @@ const hasVideo = Boolean(mp4Src || webmSrc);
         window.dispatchEvent(new CustomEvent('kukan-motion-updated'));
       }
     }"
-    class="no-print absolute right-4 bottom-4 z-20 sm:right-6 sm:bottom-6"
+    class="obsidian-only no-print absolute right-4 bottom-4 z-20 sm:right-6 sm:bottom-6"
   >
     <button
       type="button"

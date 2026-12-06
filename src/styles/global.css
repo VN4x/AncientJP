@@ -80,7 +80,145 @@
   --text-muted: #94a3b8;
   --glow-primary: rgba(224, 62, 26, 0.22);
   --glow-secondary: rgba(56, 189, 248, 0.22);
+  --kanji-ink: rgba(255, 255, 255, 0.22);
+  --hanko-red: #d9381e;
 }
+
+/* ==========================================================================
+   Washi Light Natural Japanese Edition (data-style="washi")
+   ========================================================================== */
+[data-style="washi"],
+[data-style="washi"][data-theme="obsidian"] {
+  --bg-primary: #f5efe4;
+  --bg-surface: #fbf8f1;
+  --bg-surface-elevated: #ffffff;
+  --border-subtle: rgba(28, 25, 23, 0.11);
+  --border-strong: rgba(28, 25, 23, 0.24);
+  --accent-primary: #b32e24;
+  --accent-secondary: #1b5e75;
+  --accent-amber: #a3521b;
+  --text-primary: #1c1917;
+  --text-muted: #57534e;
+  --glow-primary: rgba(179, 46, 36, 0.06);
+  --glow-secondary: rgba(27, 94, 117, 0.07);
+  --kanji-ink: rgba(28, 25, 23, 0.2);
+  --hanko-red: #b32e24;
+}
+
+[data-style="washi"][data-theme="kaen"] {
+  --bg-primary: #f6efe3;
+  --bg-surface: #fcf9f2;
+  --bg-surface-elevated: #ffffff;
+  --border-subtle: rgba(140, 56, 32, 0.14);
+  --border-strong: rgba(179, 46, 36, 0.34);
+  --accent-primary: #b32e24;
+  --accent-secondary: #9c4a1a;
+  --accent-amber: #9c4a1a;
+  --text-primary: #1c1917;
+  --text-muted: #5c534a;
+  --glow-primary: rgba(179, 46, 36, 0.07);
+  --glow-secondary: rgba(156, 74, 26, 0.06);
+  --kanji-ink: rgba(124, 45, 28, 0.22);
+}
+
+[data-style="washi"][data-theme="mizu"] {
+  --bg-primary: #f2f4f0;
+  --bg-surface: #fafbf9;
+  --bg-surface-elevated: #ffffff;
+  --border-subtle: rgba(27, 94, 117, 0.15);
+  --border-strong: rgba(27, 94, 117, 0.36);
+  --accent-primary: #1b5e75;
+  --accent-secondary: #216f85;
+  --accent-amber: #1b5e75;
+  --text-primary: #162229;
+  --text-muted: #4b5d67;
+  --glow-primary: rgba(27, 94, 117, 0.08);
+  --glow-secondary: rgba(66, 133, 148, 0.08);
+  --kanji-ink: rgba(27, 94, 117, 0.24);
+}
+
+[data-style="washi"][data-theme="synthesis"] {
+  --bg-primary: #f4efe6;
+  --bg-surface: #fbf9f4;
+  --bg-surface-elevated: #ffffff;
+  --border-subtle: rgba(28, 25, 23, 0.12);
+  --border-strong: rgba(27, 94, 117, 0.32);
+  --accent-primary: #b32e24;
+  --accent-secondary: #1b5e75;
+  --accent-amber: #9c4a1a;
+  --text-primary: #1c1917;
+  --text-muted: #524d47;
+  --glow-primary: rgba(179, 46, 36, 0.05);
+  --glow-secondary: rgba(27, 94, 117, 0.06);
+  --kanji-ink: rgba(28, 25, 23, 0.2);
+}
+
+.washi-only {
+  display: none;
+}
+
+[data-style="washi"] .washi-only {
+  display: block;
+}
+
+[data-style="washi"] .obsidian-only {
+  display: none !important;
+}
+
+/* Japanese Editorial Motifs: Tategaki & Hanko Stamp */
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.hanko-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--hanko-red, #b32e24);
+  border-radius: 3px;
+  color: var(--hanko-red, #b32e24);
+  background: color-mix(in srgb, var(--hanko-red, #b32e24) 7%, transparent);
+  letter-spacing: 0;
+}
+
+/* Physiological SVG Schematics */
+.schematic-svg {
+  font-family: var(--font-mono);
+}
+.schematic-svg .svg-label { fill: var(--text-primary); }
+.schematic-svg .svg-muted { fill: var(--text-muted); }
+.schematic-svg .svg-on-accent { fill: #ffffff; }
+.schematic-svg .svg-track { fill: rgba(255, 255, 255, 0.06); stroke: var(--border-subtle); }
+.schematic-svg .svg-rule { stroke: var(--border-strong); }
+.schematic-svg .svg-fill-warm { fill: #d96b27; }
+.schematic-svg .svg-fill-water { fill: #0288d1; }
+.schematic-svg .svg-fill-alert { fill: #c6362c; }
+.schematic-svg .svg-fill-muted { fill: rgba(148, 163, 184, 0.28); }
+.schematic-svg .svg-box { fill: rgba(255, 255, 255, 0.04); stroke: var(--border-strong); }
+.schematic-svg .svg-box-accent { fill: rgba(217, 107, 39, 0.14); stroke: rgba(255, 140, 59, 0.5); }
+.schematic-svg .svg-box-water { fill: rgba(41, 182, 246, 0.14); stroke: rgba(92, 225, 255, 0.45); }
+.schematic-svg .svg-box-alert { fill: rgba(217, 56, 30, 0.14); stroke: rgba(248, 113, 113, 0.5); }
+.schematic-svg .svg-node-water { fill: #0288d1; }
+.schematic-svg .svg-node-alert { fill: #c6362c; }
+.schematic-svg .svg-arrow { stroke: var(--text-muted); }
+.schematic-svg .svg-arrow-head { fill: var(--text-muted); }
+.schematic-svg .svg-alert-text { fill: #fca5a5; }
+
+[data-style="washi"] .schematic-svg .svg-track { fill: rgba(28, 25, 23, 0.05); }
+[data-style="washi"] .schematic-svg .svg-fill-warm { fill: #a3521b; }
+[data-style="washi"] .schematic-svg .svg-fill-water { fill: #1b5e75; }
+[data-style="washi"] .schematic-svg .svg-fill-alert { fill: #b32e24; }
+[data-style="washi"] .schematic-svg .svg-fill-muted { fill: rgba(28, 25, 23, 0.14); }
+[data-style="washi"] .schematic-svg .svg-box { fill: #fbf8f1; stroke: rgba(28, 25, 23, 0.2); }
+[data-style="washi"] .schematic-svg .svg-box-accent { fill: rgba(163, 82, 27, 0.1); stroke: rgba(163, 82, 27, 0.45); }
+[data-style="washi"] .schematic-svg .svg-box-water { fill: rgba(27, 94, 117, 0.1); stroke: rgba(27, 94, 117, 0.45); }
+[data-style="washi"] .schematic-svg .svg-box-alert { fill: rgba(179, 46, 36, 0.08); stroke: rgba(179, 46, 36, 0.45); }
+[data-style="washi"] .schematic-svg .svg-node-water { fill: #1b5e75; }
+[data-style="washi"] .schematic-svg .svg-node-alert { fill: #b32e24; }
+[data-style="washi"] .schematic-svg .svg-alert-text { fill: #9e241b; }
 
 /* ==========================================================================
    Base & Typography
@@ -228,6 +366,187 @@ h1, h2, h3, .font-editorial {
 /* Custom Range Inputs */
 input[type="range"] {
   accent-color: var(--accent-secondary);
+}
+
+/* ==========================================================================
+   Washi Light-Paper Surface & Contrast Overrides
+   ========================================================================== */
+[data-style="washi"] body {
+  background-image:
+    radial-gradient(rgba(28, 25, 23, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(179, 46, 36, 0.018) 1px, transparent 0);
+  background-size: 24px 24px, 41px 41px;
+  background-position: 0 0, 11px 13px;
+}
+
+[data-style="washi"] .glass-panel {
+  background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  border-color: var(--border-subtle);
+  box-shadow: 0 10px 26px -18px rgba(28, 25, 23, 0.16);
+}
+
+[data-style="washi"] .glass-card {
+  background: linear-gradient(180deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+  border-color: var(--border-subtle);
+  box-shadow: 0 12px 28px -20px rgba(28, 25, 23, 0.18);
+}
+
+[data-style="washi"] .glass-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 16px 34px -20px rgba(28, 25, 23, 0.24);
+}
+
+[data-style="washi"] .btn-fire {
+  background: linear-gradient(135deg, #9e261d 0%, #c13929 100%);
+  color: #fffaf5 !important;
+  box-shadow: 0 10px 24px -10px rgba(158, 38, 29, 0.45);
+}
+
+[data-style="washi"] .btn-water {
+  background: linear-gradient(135deg, #164f63 0%, #236e86 100%);
+  color: #f7fbfc !important;
+  box-shadow: 0 10px 24px -10px rgba(22, 79, 99, 0.4);
+}
+
+[data-style="washi"] .btn-ghost {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+[data-style="washi"] .btn-ghost:hover {
+  background: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+/* Ink & surface remapping for dark-first Tailwind utilities on Washi paper */
+[data-style="washi"] .text-white:not(.btn-fire):not(.btn-water):not(.bg-orange-600):not(.bg-emerald-600) {
+  color: var(--text-primary) !important;
+}
+
+[data-style="washi"] .text-slate-200,
+[data-style="washi"] .text-slate-200\/90,
+[data-style="washi"] .text-slate-300,
+[data-style="washi"] .text-slate-300\/90,
+[data-style="washi"] .text-slate-300\/85 {
+  color: #36322e !important;
+}
+
+[data-style="washi"] .text-slate-400,
+[data-style="washi"] .text-slate-500 {
+  color: #6b655e !important;
+}
+
+[data-style="washi"] .text-orange-200,
+[data-style="washi"] .text-orange-200\/90,
+[data-style="washi"] .text-orange-300,
+[data-style="washi"] .text-orange-400,
+[data-style="washi"] .text-amber-200,
+[data-style="washi"] .text-amber-200\/90,
+[data-style="washi"] .text-amber-300 {
+  color: #9c3818 !important;
+}
+
+[data-style="washi"] .text-amber-50,
+[data-style="washi"] .text-amber-100\/90,
+[data-style="washi"] .text-cyan-50,
+[data-style="washi"] .text-cyan-100\/90 {
+  color: #2c2621 !important;
+}
+
+[data-style="washi"] .text-cyan-200,
+[data-style="washi"] .text-cyan-200\/80,
+[data-style="washi"] .text-cyan-300,
+[data-style="washi"] .text-sky-300 {
+  color: #16556b !important;
+}
+
+[data-style="washi"] .text-emerald-200\/90,
+[data-style="washi"] .text-emerald-300 {
+  color: #1f5c40 !important;
+}
+
+[data-style="washi"] .text-red-400,
+[data-style="washi"] .text-rose-200,
+[data-style="washi"] .text-rose-300 {
+  color: #a12520 !important;
+}
+
+[data-style="washi"] .bg-black\/25,
+[data-style="washi"] .bg-black\/30,
+[data-style="washi"] .bg-black\/35,
+[data-style="washi"] .bg-black\/40,
+[data-style="washi"] .bg-black\/45,
+[data-style="washi"] .bg-black\/50,
+[data-style="washi"] .bg-black\/55 {
+  background-color: rgba(28, 25, 23, 0.045) !important;
+}
+
+[data-style="washi"] .bg-slate-950\/60 {
+  background-color: rgba(27, 94, 117, 0.08) !important;
+}
+
+[data-style="washi"] .bg-orange-950\/50,
+[data-style="washi"] .bg-amber-950\/25 {
+  background-color: rgba(179, 46, 36, 0.08) !important;
+}
+
+[data-style="washi"] .bg-cyan-950\/50,
+[data-style="washi"] .bg-cyan-500\/15 {
+  background-color: rgba(27, 94, 117, 0.1) !important;
+}
+
+[data-style="washi"] .bg-emerald-950\/15,
+[data-style="washi"] .bg-emerald-950\/30 {
+  background-color: rgba(31, 92, 64, 0.08) !important;
+}
+
+[data-style="washi"] .bg-white\/5,
+[data-style="washi"] .bg-white\/10 {
+  background-color: rgba(28, 25, 23, 0.065) !important;
+}
+
+[data-style="washi"] .border-white\/10,
+[data-style="washi"] .border-white\/15,
+[data-style="washi"] .border-white\/20,
+[data-style="washi"] .divide-white\/10 > :not(:first-child) {
+  border-color: rgba(28, 25, 23, 0.12) !important;
+}
+
+[data-style="washi"] .border-white {
+  border-color: var(--accent-primary) !important;
+}
+
+[data-style="washi"] .from-black\/40 {
+  --tw-gradient-from: rgba(28, 25, 23, 0.04) !important;
+}
+
+[data-style="washi"] input,
+[data-style="washi"] select {
+  background-color: #ffffff !important;
+  color: var(--text-primary) !important;
+  border-color: rgba(28, 25, 23, 0.2) !important;
+}
+
+.composition-hero {
+  background: radial-gradient(circle at 20% 20%, rgba(255, 140, 59, 0.2), transparent 55%), #0d090a;
+}
+
+.composition-hero[data-mode="obesity"] {
+  background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.18), transparent 55%), #090d16;
+}
+
+[data-style="washi"] .composition-hero {
+  background: radial-gradient(circle at 20% 20%, rgba(179, 46, 36, 0.08), transparent 55%), var(--bg-primary);
+}
+
+[data-style="washi"] .composition-hero[data-mode="obesity"] {
+  background: radial-gradient(circle at 80% 20%, rgba(27, 94, 117, 0.09), transparent 55%), var(--bg-primary);
+}
+
+[data-style="washi"] .vessel-readout {
+  color: #162229 !important;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
 }
 
 /* ==========================================================================

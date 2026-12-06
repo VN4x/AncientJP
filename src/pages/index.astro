@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AmbientHeroBg from '../components/AmbientHeroBg.astro';
 import PillarExplorer from '../components/PillarExplorer.astro';
+import KanjiSeal from '../components/KanjiSeal.astro';
 import { HERO_STATS, SAMURAI_TIERS } from '../data/vitalityData';
 
 const portalCards = [
@@ -75,6 +76,8 @@ const portalCards = [
   <section class="relative isolate flex min-h-[88vh] items-center overflow-hidden border-b border-[var(--border-subtle)]">
     <AmbientHeroBg
       poster="/images/hero-pyromancer-poster.webp"
+      washiPoster="/images/washi-hero-mountain.jpg"
+      washiOverlayStyle="background: linear-gradient(90deg, rgba(245,239,228,0.92) 0%, rgba(245,239,228,0.62) 45%, rgba(245,239,228,0.12) 100%), linear-gradient(180deg, rgba(245,239,228,0.12) 0%, rgba(245,239,228,0.88) 100%);"
       webmSrc="/videos/hero-pyromancer.webm"
       mp4Src="/videos/hero-pyromancer.mp4"
       alt="Ancient pyromancer standing between volcanic flames and twin glacial cyan streams"
@@ -83,6 +86,7 @@ const portalCards = [
     />
 
     <div class="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="flex items-start justify-between gap-10">
       <div class="max-w-3xl reveal-up">
         <p class="stat-mono inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.22em] text-amber-300 backdrop-blur-md">
           <span class="h-1.5 w-1.5 rounded-full bg-orange-500"></span>
@@ -109,7 +113,12 @@ const portalCards = [
           <a href="#pillars" class="btn-ghost inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold backdrop-blur-md">
             <span>Explore the 4 Pillars</span>
           </a>
+          <a href="/origins" class="text-sm font-semibold text-amber-200/90 underline-offset-4 hover:underline">
+            Read the 1903 origins
+          </a>
         </div>
+      </div>
+      <KanjiSeal kanji="空間・火炎" seal="道" subtitle="Honour · Continuity" />
       </div>
 
       <!-- Historical Efficacy Strip -->

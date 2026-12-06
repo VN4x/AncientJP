@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const paths = ['/', '/nutrition', '/hydropathy', '/composition', '/practice', '/planner'];
+const paths = ['/', '/origins', '/nutrition', '/hydropathy', '/composition', '/practice', '/planner'];
 
 export const GET: APIRoute = ({ site, url }) => {
   const origin = (site ?? url).origin;

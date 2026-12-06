@@ -20,6 +20,7 @@ const { activePath = '/', navLinks } = Astro.props;
     targetOz: 128,
     phasePct: 0,
     roadmapMark: '7W 1',
+    styleMode: 'obsidian',
     sync() {
       const s = window.KukanState.load();
       this.waterOz = s.waterOz || 0;
@@ -27,6 +28,10 @@ const { activePath = '/', navLinks } = Astro.props;
       const stats = window.KukanState.roadmapStats(s);
       this.phasePct = stats.pct;
       this.roadmapMark = window.KukanState.roadmapMark(s);
+      if (window.KukanStyle) this.styleMode = window.KukanStyle.get();
+    },
+    toggleStyle() {
+      if (window.KukanStyle) this.styleMode = window.KukanStyle.toggle();
     },
     closeMenu() {
       if (!this.mobileOpen) return;
@@ -34,31 +39,31 @@ const { activePath = '/', navLinks } = Astro.props;
       this.$refs.menuButton.focus();
     }
   }"
-  x-init="sync(); window.addEventListener('kukan-state-updated', () => sync())"
+  x-init="sync(); window.addEventListener('kukan-state-updated', () => sync()); window.addEventListener('kukan-style-updated', (e) => { styleMode = e.detail; })"
   @keydown.escape.window="closeMenu()"
   class="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-primary)_82%,transparent)] backdrop-blur-xl"
 >
-  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-    <a href="/" class="group flex items-center gap-3">
-      <img src="/favicon.svg" alt="Kūkan & Kaen emblem" class="h-8 w-8 rounded-lg ring-1 ring-white/15 transition-transform group-hover:scale-105" />
-      <div>
-        <span class="font-editorial block text-sm font-bold tracking-[0.16em] text-[var(--text-primary)] sm:text-base">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="group flex shrink-0 items-center gap-2.5">
+      <img src="/favicon.svg" alt="Kūkan & Kaen emblem" class="h-8 w-8 shrink-0 rounded-lg ring-1 ring-white/15 transition-transform group-hover:scale-105" />
+      <div class="whitespace-nowrap">
+        <span class="font-editorial block text-sm font-bold tracking-[0.14em] text-[var(--text-primary)]">
           KŪKAN &amp; KAEN
         </span>
-        <span class="stat-mono block text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+        <span class="stat-mono block text-[9px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
           Vitality Blueprint
         </span>
       </div>
     </a>
 
-    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+    <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
       {navLinks.map((link) => {
         const isActive = activePath === link.href;
         return (
           <a
             href={link.href}
             class:list={[
-              'relative rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-colors',
+              'relative whitespace-nowrap rounded-lg px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[0.11em] transition-colors',
               isActive
                 ? 'bg-white/10 text-[var(--text-primary)]'
                 : 'text-[var(--text-muted)] hover:bg-white/5 hover:text-[var(--text-primary)]',
@@ -68,7 +73,7 @@ const { activePath = '/', navLinks } = Astro.props;
             {link.label}
             {isActive && (
               <span
-                class="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full"
+                class="absolute inset-x-2.5 bottom-0.5 h-0.5 rounded-full"
                 style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));"
               />
             )}
@@ -77,12 +82,23 @@ const { activePath = '/', navLinks } = Astro.props;
       })}
     </nav>
 
-    <div class="flex items-center gap-2.5">
+    <div class="flex shrink-0 items-center gap-2">
+      <button
+        type="button"
+        @click="toggleStyle()"
+        :aria-pressed="styleMode === 'washi'"
+        :aria-label="styleMode === 'washi' ? 'Switch to Obsidian dark edition' : 'Switch to Washi light Japanese edition'"
+        class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/85 px-3 py-1.5 text-[11px] font-semibold text-[var(--text-primary)] transition hover:border-[var(--accent-primary)] cursor-pointer"
+      >
+        <span class="font-serif text-xs text-[var(--accent-primary)]" x-text="styleMode === 'washi' ? '和紙' : '黒曜'">黒曜</span>
+        <span class="stat-mono hidden xl:inline text-[10px] uppercase tracking-wider" x-text="styleMode === 'washi' ? 'Washi' : 'Obsidian'">Obsidian</span>
+      </button>
+
       <a
         href="/planner"
         title="Open Daily Vitality Planner"
         :title="'Open Daily Vitality Planner · ' + roadmapMark + ' · ' + phasePct + '%'"
-        class="hidden sm:inline-flex items-center gap-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/80 px-3.5 py-1.5 text-xs transition hover:border-[var(--accent-secondary)]"
+        class="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/80 px-3 py-1.5 text-xs transition hover:border-[var(--accent-secondary)]"
       >
         <span class="inline-block h-2 w-2 rounded-full bg-[var(--accent-secondary)] animate-pulse"></span>
         <span class="stat-mono text-[11px] text-[var(--text-primary)]" x-text="waterOz + '/' + targetOz + ' oz'">0/128 oz</span>

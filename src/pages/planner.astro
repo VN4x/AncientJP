@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProtocolTimeline from '../components/ProtocolTimeline.astro';
+import KanjiSeal from '../components/KanjiSeal.astro';
 ---
 
 <BaseLayout
@@ -364,6 +365,7 @@ import ProtocolTimeline from '../components/ProtocolTimeline.astro';
             </p>
           </div>
 
+          <div class="flex items-center gap-5">
           <div class="glass-panel flex items-center gap-4 rounded-2xl px-5 py-3.5">
             <div
               role="progressbar"
@@ -381,6 +383,8 @@ import ProtocolTimeline from '../components/ProtocolTimeline.astro';
               <span class="stat-mono block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Water Logged</span>
               <span class="stat-mono text-lg font-bold text-white" x-text="waterOz + ' / ' + activeTargetOz + ' oz'">0 / 128 oz</span>
             </div>
+          </div>
+          <KanjiSeal kanji="日課・規律" seal="日" subtitle="Daily Ledger" />
           </div>
         </div>
 

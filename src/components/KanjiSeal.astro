@@ -1,0 +1,26 @@
+---
+interface Props {
+  kanji: string;
+  seal: string;
+  subtitle?: string;
+}
+
+const { kanji, seal, subtitle } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class="kanji-seal pointer-events-none hidden select-none flex-col items-center gap-3 lg:flex"
+>
+  <span class="tategaki font-serif text-3xl tracking-[0.28em] text-[var(--kanji-ink)]">
+    {kanji}
+  </span>
+  <span class="hanko-stamp font-serif text-sm font-bold leading-none">
+    {seal}
+  </span>
+  {subtitle && (
+    <span class="stat-mono text-[9px] uppercase tracking-[0.26em] text-[var(--text-muted)]">
+      {subtitle}
+    </span>
+  )}
+</div>

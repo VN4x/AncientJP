@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import KanjiSeal from '../components/KanjiSeal.astro';
 import { COMPOSITION_TABLE } from '../data/vitalityData';
 ---
 
@@ -39,8 +40,8 @@ import { COMPOSITION_TABLE } from '../data/vitalityData';
   >
     <!-- Adaptive Header -->
     <section
-      class="relative overflow-hidden border-b border-[var(--border-subtle)] transition-colors duration-500"
-      :style="mode === 'obesity' ? 'background: radial-gradient(circle at 80% 20%, rgba(56,189,248,0.18), transparent 55%), #090d16;' : 'background: radial-gradient(circle at 20% 20%, rgba(255,140,59,0.2), transparent 55%), #0d090a;'"
+      class="composition-hero relative overflow-hidden border-b border-[var(--border-subtle)] transition-colors duration-500"
+      :data-mode="mode"
     >
       <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
