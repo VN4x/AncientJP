@@ -43,6 +43,8 @@ export interface MovementProtocol {
   limit?: string;
   /** Same muscular argument with no second person. Throat work is never included. */
   alone?: {
+    /** Shown instead of `name` when the reader is training alone. */
+    name?: string;
     /** Shown instead of `focus` when the reader is training alone. */
     focus?: string;
     flow: string;
@@ -635,6 +637,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     limit:
       'Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light.',
     alone: {
+      name: 'Chest opening and upper-back extension',
       focus: 'Spine extension and chest opening, neck unloaded',
       flow: 'The chin-press and the throat counter are not practised alone. What you can train is the chest opening and the upper-back extension, with the neck unloaded. Open for five counts, return to tall standing for five, and let the two arms alternate which jamb they load. Stop if the neck, jaw, or low back complains.',
       implements: [

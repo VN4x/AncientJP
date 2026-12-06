@@ -25,6 +25,19 @@ test('drill 06 alone does not train the throat or jaw', () => {
   assert.match(copy, /never pressed/i);
 });
 
+test('drill 06 alone title is the chest opening, not the chin-press', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.number === 6);
+  assert.ok(drill?.alone?.name);
+  assert.match(drill.name, /Chin-Press/);
+  assert.match(drill.name, /Back-Breaker/);
+  assert.match(drill.alone.name, /chest opening/i);
+  assert.equal(/chin-press|back-breaker|throat|jaw/i.test(drill.alone.name), false);
+  const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
+  const nameAt = page.indexOf('drill.alone.name');
+  assert.ok(nameAt > 0);
+  assert.match(page.slice(nameAt - 120, nameAt), /company === 'alone'/);
+});
+
 test('drill 06 alone focus is the chest opening, not the throat counter', () => {
   const drill = MOVEMENT_MATRIX.find((item) => item.number === 6);
   assert.ok(drill?.alone?.focus);

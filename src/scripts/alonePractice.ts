@@ -8,7 +8,7 @@ export const ALONE_DAY_LIMIT =
 
 export function alonePracticeText(drill: MovementProtocol): string {
   if (!drill.alone) return '';
-  return [drill.alone.focus, drill.alone.flow, ...drill.alone.implements.map((tool) => `${tool.name}. ${tool.how}`)]
+  return [drill.alone.name, drill.alone.focus, drill.alone.flow, ...drill.alone.implements.map((tool) => `${tool.name}. ${tool.how}`)]
     .filter((part) => part)
     .join(' ');
 }
