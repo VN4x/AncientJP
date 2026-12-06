@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { MOVEMENT_MATRIX } from '../data/vitalityData.ts';
+import {
+  ALONE_DAY_LIMIT,
+  ALONE_DAY_ORDER,
+  alonePracticeText,
+  sentenceTrainsThroatOrJaw,
+} from './alonePractice.ts';
+
+const PARTNER_ONLY_STEPS = [/adam['’]s apple/i, /jaw-?bones?/i, /dig(?:ging)? thumbs/i, /shov(?:e|ing) back/i];
+
+test('drill 06 alone does not train the throat or jaw', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.number === 6);
+  assert.ok(drill?.alone);
+  const copy = alonePracticeText(drill);
+  assert.equal(copy.includes(drill.extraText ?? '___missing_extra___'), false);
+  for (const pattern of PARTNER_ONLY_STEPS) {
+    assert.equal(pattern.test(copy), false, pattern.source);
+  }
+  const training = copy.split(/(?<=[.!?])\s+/).filter(sentenceTrainsThroatOrJaw);
+  assert.deepEqual(training, []);
+  assert.match(copy, /throat counter are not practised alone/i);
+  assert.match(copy, /never pressed/i);
+});
+
+test('the alone day order shows the throat and jaw limit', () => {
+  assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
+  const limitTraining = ALONE_DAY_LIMIT.split(/(?<=[.!?])\s+/).filter(sentenceTrainsThroatOrJaw);
+  assert.deepEqual(limitTraining, []);
+  assert.equal(/\bthroat\b|\bjaw\b/i.test(ALONE_DAY_ORDER), false);
+  const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
+  const orderAt = page.indexOf('{ALONE_DAY_ORDER}');
+  const limitAt = page.indexOf('{ALONE_DAY_LIMIT}');
+  assert.ok(orderAt > 0);
+  assert.ok(limitAt > orderAt);
+  assert.match(page.slice(orderAt, limitAt + 40), /company === 'alone'/);
+});

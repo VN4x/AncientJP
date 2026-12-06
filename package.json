@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test src/scripts/plannerRules.test.ts src/scripts/kukanState.test.ts src/scripts/plannerModel.test.ts"
+    "test": "node --test src/scripts/plannerRules.test.ts src/scripts/kukanState.test.ts src/scripts/plannerModel.test.ts src/scripts/alonePractice.test.ts"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^0.4.5",

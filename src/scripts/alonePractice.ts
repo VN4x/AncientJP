@@ -1,0 +1,18 @@
+import type { MovementProtocol } from '../data/vitalityData.ts';
+
+export const ALONE_DAY_ORDER =
+  'Order for a day without a partner: breath at the window, then the corner struggle, the two-arm arcs, the stick hinge, the feet against each other, a doorway chest opening with the neck unloaded, and the stick twist plus a side fall. Morning about fifteen to twenty minutes. Later, twenty to thirty.';
+
+export const ALONE_DAY_LIMIT =
+  'Training limit: do not press the throat or jaw. Drill 06’s chin-press and throat counter are not practised alone.';
+
+export function alonePracticeText(drill: MovementProtocol): string {
+  if (!drill.alone) return '';
+  return [drill.alone.flow, ...drill.alone.implements.map((tool) => `${tool.name}. ${tool.how}`)].join(' ');
+}
+
+/** A sentence trains the throat or jaw when it names that target and does not refuse it. */
+export function sentenceTrainsThroatOrJaw(sentence: string): boolean {
+  if (!/\b(throat|jaw|adam['’]s apple|chin-press)\b/i.test(sentence)) return false;
+  return !/(?:\bnot\b|\bnever\b|\bdo not\b|\bdoes not\b|\bstops? if\b)/i.test(sentence);
+}

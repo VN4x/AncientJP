@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import KanjiSeal from '../components/KanjiSeal.astro';
 import { INTEGRATION_PHASES, MOVEMENT_MATRIX } from '../data/vitalityData';
+import { ALONE_DAY_LIMIT, ALONE_DAY_ORDER } from '../scripts/alonePractice';
 ---
 
 <BaseLayout
@@ -274,7 +275,10 @@ import { INTEGRATION_PHASES, MOVEMENT_MATRIX } from '../data/vitalityData';
     </div>
 
     <p x-show="company === 'alone'" x-cloak class="mt-4 max-w-3xl border-l-2 border-orange-500/60 pl-4 text-sm leading-relaxed text-[var(--text-primary)]">
-      Order for a day without a partner: breath at the window, then the corner struggle, the two-arm arcs, the stick hinge, the feet against each other, a doorway chest opening with the neck unloaded, and the stick twist plus a side fall. Morning about fifteen to twenty minutes. Later, twenty to thirty. The throat and jaw counter stays off this list.
+      {ALONE_DAY_ORDER}
+    </p>
+    <p x-show="company === 'alone'" x-cloak class="mt-2 max-w-3xl text-xs leading-relaxed text-emerald-200/90">
+      {ALONE_DAY_LIMIT}
     </p>
 
     <div class="mt-8 space-y-4">
