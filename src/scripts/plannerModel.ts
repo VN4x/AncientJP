@@ -16,7 +16,7 @@ const HYDRATION_NOTES = [
   'cool water before lunch',
   'cool water afternoon',
   'cool water pre-bath',
-  'cool water post-plunge',
+  'cool water after the cold rinse',
   'cool water early evening',
   'final flush (90m pre-sleep)',
 ];

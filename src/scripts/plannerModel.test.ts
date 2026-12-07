@@ -45,7 +45,9 @@ test('a historical gallon from 06:30 is eight 16 oz doses at the book times', ()
   assert.deepEqual(slots.map((slot) => slot.time), ['06:40', '08:30', '11:00', '13:30', '16:00', '17:30', '19:30', '21:00']);
   assert.equal(slots.reduce((sum, slot) => sum + slot.oz, 0), 128);
   assert.equal(slots[0].dose, '16 oz cool spring water (first flush)');
+  assert.equal(slots[5].dose, '16 oz cool water after the cold rinse');
   assert.equal(slots[7].dose, '16 oz final flush (90m pre-sleep)');
+  assert.equal(slots.some((slot) => slot.dose.includes('plunge')), false);
   assert.equal(hydrationSchedule('06:30', 103).reduce((sum, slot) => sum + slot.oz, 0), 103);
 });
 
