@@ -17,6 +17,13 @@ test('the obesity bathing cell keeps the near-boiling soak before the cold', () 
   assert.match(page, /\{row\.obesity\}/);
 });
 
+test('the composition table keeps an inactive column readable without opacity-40', () => {
+  const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
+  assert.equal(page.includes('opacity-40'), false);
+  assert.match(page, /mode === 'obesity' \? 'text-slate-500'/);
+  assert.match(page, /mode === 'leanness' \? 'text-slate-500'/);
+});
+
 test('the composition opening names a near-boiling soak then a cold rinse', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   assert.match(page, /gradual digestive workload shifts, and a near-boiling soak then a cold rinse or shower/);

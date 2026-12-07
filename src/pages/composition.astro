@@ -124,13 +124,13 @@ import { COMPOSITION_TABLE } from '../data/vitalityData';
                 <tr>
                   <td class="px-5 py-4 font-semibold text-white">{row.variable}</td>
                   <td
-                    :class="mode === 'leanness' ? 'bg-amber-500/10 text-amber-50 font-medium' : (mode === 'obesity' ? 'opacity-40 text-slate-400' : 'text-slate-200')"
+                    :class="mode === 'leanness' ? 'bg-amber-500/10 text-amber-50 font-medium' : (mode === 'obesity' ? 'text-slate-500' : 'text-slate-200')"
                     class="px-5 py-4 transition-all"
                   >
                     {row.leanness}
                   </td>
                   <td
-                    :class="mode === 'obesity' ? 'bg-cyan-500/10 text-cyan-50 font-medium' : (mode === 'leanness' ? 'opacity-40 text-slate-400' : 'text-slate-200')"
+                    :class="mode === 'obesity' ? 'bg-cyan-500/10 text-cyan-50 font-medium' : (mode === 'leanness' ? 'text-slate-500' : 'text-slate-200')"
                     class="px-5 py-4 transition-all"
                   >
                     {row.obesity}
