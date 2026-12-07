@@ -11,6 +11,13 @@ import {
 
 const PARTNER_ONLY_STEPS = [/adam['’]s apple/i, /jaw-?bones?/i, /dig(?:ging)? thumbs/i, /shov(?:e|ing) back/i];
 
+test('drill 06 training limit says to stop if the edge bruises', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.number === 6);
+  assert.match(drill?.limit || '', /no neck compression/);
+  assert.match(drill?.limit || '', /hand-edge strikes stay light/);
+  assert.match(drill?.limit || '', /Stop if the edge bruises or a joint complains/);
+});
+
 test('drill 06 alone does not train the throat or jaw', () => {
   const drill = MOVEMENT_MATRIX.find((item) => item.number === 6);
   assert.ok(drill?.alone);

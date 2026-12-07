@@ -635,7 +635,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     extraText:
       'The defender counters immediately by crossing thumbs over the assailant’s "Adam’s apple" and shoving back, or digging thumbs into the angles of the assailant’s jaw-bones to break the waist grip instantly.',
     limit:
-      'Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light.',
+      'Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light. Stop if the edge bruises or a joint complains.',
     alone: {
       name: 'Chest opening and upper-back extension',
       focus: 'Spine extension and chest opening, neck unloaded',
