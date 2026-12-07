@@ -482,7 +482,7 @@ export const INTEGRATION_PHASES: IntegrationPhase[] = [
     tasks: [
       { id: 'p1-1', text: 'Practice morning & evening deep abdominal breathing for 10–15 minutes upon waking and before retiring.' },
       { id: 'p1-2', text: 'Increase daily fluid intake to 1 gallon of pure spring or distilled water; eliminate ice-cold drinks and fruit syrups.' },
-      { id: 'p1-3', text: 'Initiate hand toughening: strike outer edge of hand and little finger against wooden chair arms/desks using light, springy recoil blows (3–4× daily).' },
+      { id: 'p1-3', text: 'Light hand-edge strikes: strike the outer edge of the hand and little finger against wooden chair arms or desks using light, springy recoil blows, 3 to 4 times daily. Stop if the edge bruises or a joint complains.' },
       { id: 'p1-4', text: 'Transition breakfast exclusively to fresh fruit, steamed rice, cooked fresh fish, and plain weak green tea.' },
     ],
   },

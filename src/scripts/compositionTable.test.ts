@@ -90,6 +90,15 @@ test('the obesity sleep line uses Hancock’s ceiling', () => {
   assert.equal(/restricts sleep to/.test(slice), false);
 });
 
+test('roadmap task p1-3 keeps hand-edge strikes light and says to stop', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p1-3');
+  assert.ok(task);
+  assert.match(task.text, /Light hand-edge strikes/);
+  assert.match(task.text, /light, springy recoil blows/);
+  assert.match(task.text, /Stop if the edge bruises or a joint complains/);
+  assert.equal(/toughening/i.test(task.text), false);
+});
+
 test('roadmap task p3-3 uses Hancock’s three sleep figures', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-3');
   assert.ok(task);
