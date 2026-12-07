@@ -152,6 +152,12 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the home tier indexes use muted ink', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.equal(page.includes('text-white/40'), false);
+  assert.match(page, /stat-mono text-xs text-\[var\(--text-muted\)\]">0\{idx \+ 1\}/);
+});
+
 test('the header water readout divider uses muted ink', () => {
   const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('text-white/25'), false);
