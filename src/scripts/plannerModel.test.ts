@@ -101,6 +101,8 @@ test('the daily rotator does not schedule drill 06 as a throat counter', () => {
   const detail = day('maintain', false, 5).find((item) => item.id === 't-drill')?.detail || '';
   assert.match(detail, /^Chest opening and upper-back extension \+ evening hand-edge set/);
   assert.match(detail, /no neck compression/);
+  assert.match(detail, /hand-edge strikes stay light/);
+  assert.match(detail, /Stop if the edge bruises or a joint complains/);
   assert.equal(/Throat Counters/.test(detail), false);
 });
 

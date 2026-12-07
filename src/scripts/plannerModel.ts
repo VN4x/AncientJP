@@ -168,7 +168,7 @@ export function timelineItems(input: {
       id: 't-drill',
       time: addMinutes(wake, 540),
       title: 'Daily Resistant Movement Drill',
-      detail: `${drill} + evening hand-edge set.${input.drillIndex === 5 ? ' Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light.' : ''}`,
+      detail: `${drill} + evening hand-edge set.${input.drillIndex === 5 ? ' Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light. Stop if the edge bruises or a joint complains.' : ''}`,
     },
     {
       id: 't-bath',
