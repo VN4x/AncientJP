@@ -463,7 +463,7 @@ export const COMPOSITION_TABLE = [
   {
     variable: 'Bathing Protocol',
     leanness: 'Warm soak followed by mild, brief cool rinse',
-    obesity: 'Cold water immersion; winter ice-breaking baths',
+    obesity: 'Near-boiling soak, then a cold rinse or shower; winter ice-breaking baths',
   },
   {
     variable: 'Activity Level',
