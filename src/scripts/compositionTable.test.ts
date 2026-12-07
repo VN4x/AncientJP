@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { COMPOSITION_TABLE } from '../data/vitalityData.ts';
+import { COMPOSITION_TABLE, INTEGRATION_PHASES } from '../data/vitalityData.ts';
 
 test('the obesity bathing cell keeps the near-boiling soak before the cold', () => {
   const row = COMPOSITION_TABLE.find((item) => item.variable === 'Bathing Protocol');
@@ -48,6 +48,15 @@ test('the obesity sleep line uses Hancock’s ceiling', () => {
   assert.match(slice, /not more than 5 or 6 hours/);
   assert.match(slice, /not a standing bedtime/);
   assert.equal(/restricts sleep to/.test(slice), false);
+});
+
+test('roadmap task p3-3 uses Hancock’s three sleep figures', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-3');
+  assert.ok(task);
+  assert.match(task.text, /at least 10 hours/);
+  assert.match(task.text, /not more than 5 or 6 hours/);
+  assert.match(task.text, /7 or 8 hours/);
+  assert.equal(/10\+|5–6 hrs|7–8 hrs/.test(task.text), false);
 });
 
 test('the composition safety note keeps Hancock’s ceiling', () => {
