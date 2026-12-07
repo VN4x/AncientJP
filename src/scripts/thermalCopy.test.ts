@@ -66,6 +66,12 @@ test('the hydropathy pillar follows the soak with a cold rinse or shower', () =>
   assert.equal(page.includes('cold shock plunge'), false);
 });
 
+test('the hydropathy pillar’s daily practice follows the soak with a cold rinse', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /take a 20-minute near-boiling soak, then a cold rinse or shower/);
+  assert.equal(page.includes('crisp cold water exposure'), false);
+});
+
 test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   const page = readFileSync(new URL('../pages/hydropathy.astro', import.meta.url), 'utf8');
   assert.match(page, /title="Hydropathy, Thermal Bath & Atmosphere — KŪKAN & KAEN"/);

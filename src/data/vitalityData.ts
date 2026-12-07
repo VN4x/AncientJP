@@ -141,7 +141,7 @@ export const FOUR_PILLARS: Pillar[] = [
     historicalPrinciple:
       'Treats the intestinal tract like a drainage system requiring heavy daily flushing (one gallon of pure water), paired with a 20-minute near-boiling soak followed at once by a cold rinse or shower to contract surface vasculature and lock in vital heat.',
     operationalPractice:
-      'Drink 1 gallon (128 oz) cool spring or distilled water daily without syrups or ice; alternate deep hot immersion with crisp cold water exposure.',
+      'Drink 1 gallon (128 oz) cool spring or distilled water daily without syrups or ice; take a 20-minute near-boiling soak, then a cold rinse or shower.',
     contemporaryLens:
       'Contrast hydrotherapy acts as a mechanical vascular pump (vasodilation <-> vasoconstriction), stimulating baroreflex sensitivity and a measurable post-stress parasympathetic vagal rebound.',
     accent: 'water',
