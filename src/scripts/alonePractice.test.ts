@@ -53,6 +53,7 @@ test('drill 06 alone focus is the chest opening, not the throat counter', () => 
 
 test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
+  assert.match(ALONE_DAY_LIMIT, /Hand-edge strikes stay light/);
   const limitTraining = ALONE_DAY_LIMIT.split(/(?<=[.!?])\s+/).filter(sentenceTrainsThroatOrJaw);
   assert.deepEqual(limitTraining, []);
   assert.equal(/\bthroat\b|\bjaw\b/i.test(ALONE_DAY_ORDER), false);
