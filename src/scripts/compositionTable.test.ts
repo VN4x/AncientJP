@@ -155,7 +155,14 @@ test('the header section numbers stay at full opacity', () => {
 test('the home tier indexes use muted ink', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('text-white/40'), false);
-  assert.match(page, /stat-mono text-xs text-\[var\(--text-muted\)\]">0\{idx \+ 1\}/);
+  assert.match(page, /text-\[var\(--text-muted\)\]">0\{idx \+ 1\}/);
+});
+
+test('the home tier label wraps beside its index', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(page, /flex items-start justify-between gap-3/);
+  assert.match(page, /min-w-0 text-xs uppercase tracking-\[0\.18em\]/);
+  assert.match(page, /shrink-0 text-xs text-\[var\(--text-muted\)\]">0\{idx \+ 1\}/);
 });
 
 test('the header water readout divider uses muted ink', () => {

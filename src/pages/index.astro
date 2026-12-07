@@ -157,9 +157,9 @@ const portalCards = [
     <div class="mt-10 grid gap-5 md:grid-cols-3">
       {SAMURAI_TIERS.map((item, idx) => (
         <div class="glass-card rounded-2xl p-6">
-          <div class="flex items-center justify-between">
-            <span class="stat-mono text-xs uppercase tracking-[0.18em] text-cyan-300">{item.element}</span>
-            <span class="stat-mono text-xs text-[var(--text-muted)]">0{idx + 1}</span>
+          <div class="flex items-start justify-between gap-3">
+            <span class="stat-mono min-w-0 text-xs uppercase tracking-[0.18em] text-cyan-300">{item.element}</span>
+            <span class="stat-mono shrink-0 text-xs text-[var(--text-muted)]">0{idx + 1}</span>
           </div>
           <h3 class="font-editorial mt-3 text-xl font-semibold text-white">{item.tier}</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">{item.description}</p>
