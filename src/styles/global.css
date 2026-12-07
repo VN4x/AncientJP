@@ -550,6 +550,10 @@ input[type="range"] {
   background-color: rgba(31, 92, 64, 0.08) !important;
 }
 
+[data-style="washi"] .bg-red-950\/20 {
+  background-color: rgba(179, 46, 36, 0.08) !important;
+}
+
 [data-style="washi"] .bg-white\/5,
 [data-style="washi"] .bg-white\/10 {
   background-color: rgba(28, 25, 23, 0.065) !important;
