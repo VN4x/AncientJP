@@ -16,12 +16,11 @@ test('the metabolism card rises stomach, heart and lungs, skin, then legs', () =
     assert.equal(level.role, 'Makes the level');
   }
   assert.equal(METABOLISM_LEVELS[3].role, 'Carries it');
+  assert.equal(METABOLISM_LEVELS[0].note, 'Light food, chiefly rice and vegetables, and a daily flush of cool pure water approaching a gallon.');
   assert.equal(METABOLISM_LEVELS[1].note, 'Deep diaphragmatic breathing that moves the lowest muscles of the abdomen.');
   assert.equal(METABOLISM_LEVELS[2].note, 'Near-boiling soak, then a cold rinse or shower.');
-  assert.deepEqual(
-    [METABOLISM_LEVELS[0].note, METABOLISM_LEVELS[3].note],
-    ['', ''],
-  );
+  assert.equal(METABOLISM_LEVELS[3].note, '');
+  assert.equal(METABOLISM_LEVELS[0].note.includes('polished'), false);
   assert.match(METABOLISM_PRINCIPLE, /near the edge, without exhaustion/);
   assert.match(METABOLISM_PRINCIPLE, /Hold that level\. Then let it rise a little/);
   assert.match(METABOLISM_COURSE_NOTE, /four-year course/);
