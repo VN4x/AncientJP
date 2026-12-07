@@ -33,3 +33,9 @@ test('the daily sheet points at the near-boiling soak and cold rinse', () => {
   assert.match(page, /20-min near-boiling soak, then cold rinse or shower/);
   assert.equal(page.includes('Cold Plunge'), false);
 });
+
+test('the home hydropathy card names a near-boiling soak then a cold rinse', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(page, /live 20-min near-boiling soak then cold rinse or shower/);
+  assert.equal(page.includes('cold plunge'), false);
+});
