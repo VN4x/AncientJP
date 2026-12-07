@@ -141,7 +141,7 @@ export function timelineItems(input: {
     { id: 't-breath-am', time: addMinutes(wake, 15), title: 'Morning Deep Abdominal Breathing', detail: '10–15 min open-window diaphragmatic expansion & contraction.' },
     { id: 't-walk', time: addMinutes(wake, 30), title: `Morning Dew Walk (${input.walkMinutes} min)`, detail: `${input.walkDistanceKm} km (${input.walkSteps} steps). Barefoot in morning dew if outdoors.` },
     { id: 't-breakfast', time: addMinutes(wake, 85), title: meals.breakfast?.label || '', detail: mealText(meals.breakfast) },
-    { id: 't-hands', time: addMinutes(wake, 180), title: 'Light Hand-Edge Strikes (Set 1–2)', detail: 'Light springy recoil blows against wooden desk/chair arm (outer hand edge).' },
+    { id: 't-hands', time: addMinutes(wake, 180), title: 'Light Hand-Edge Strikes (Set 1–2)', detail: 'Light springy recoil blows against wooden desk/chair arm (outer hand edge). Stop if the edge bruises or a joint complains.' },
   ];
 
   if (meals.luncheon) {
