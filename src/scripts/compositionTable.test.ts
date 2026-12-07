@@ -96,6 +96,13 @@ test('the composition safety note keeps Hancock’s ceiling', () => {
   assert.equal(slice.includes('5–6 hr'), false);
 });
 
+test('washi lightens the historical water-basis control', () => {
+  const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
+  assert.match(css, /\[data-style="washi"\] \.bg-cyan-950\\\/40/);
+  const page = readFileSync(new URL('../pages/planner.astro', import.meta.url), 'utf8');
+  assert.match(page, /bg-cyan-950\/40/);
+});
+
 test('washi lightens an open nutrition exclusion card', () => {
   const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
   assert.match(css, /\[data-style="washi"\] \.bg-red-950\\\/20/);

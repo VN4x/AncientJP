@@ -541,6 +541,7 @@ input[type="range"] {
 }
 
 [data-style="washi"] .bg-cyan-950\/50,
+[data-style="washi"] .bg-cyan-950\/40,
 [data-style="washi"] .bg-cyan-500\/15 {
   background-color: rgba(27, 94, 117, 0.1) !important;
 }
