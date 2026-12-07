@@ -56,6 +56,8 @@ test('the alone day order shows the throat and jaw limit', () => {
   const limitTraining = ALONE_DAY_LIMIT.split(/(?<=[.!?])\s+/).filter(sentenceTrainsThroatOrJaw);
   assert.deepEqual(limitTraining, []);
   assert.equal(/\bthroat\b|\bjaw\b/i.test(ALONE_DAY_ORDER), false);
+  assert.match(ALONE_DAY_ORDER, /deep diaphragmatic breath at the window/);
+  assert.match(ALONE_DAY_ORDER, /lowest muscles of the abdomen/);
   const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
   const orderAt = page.indexOf('{ALONE_DAY_ORDER}');
   const limitAt = page.indexOf('{ALONE_DAY_LIMIT}');
