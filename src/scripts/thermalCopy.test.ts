@@ -17,4 +17,7 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.match(page, /:aria-pressed="isPreset\(20, 90\)"/);
   assert.match(page, /:aria-pressed="isPreset\(12, 60\)"/);
   assert.match(page, /:aria-pressed="isPreset\(1, 15\)"/);
+  assert.match(page, /READY: 20-MINUTE NEAR-BOILING SOAK \(THE BOOK\)/);
+  assert.match(page, /READY: 12-MINUTE SOAK \(NOT THE BOOK\)/);
+  assert.match(page, /READY: 1-MINUTE DEMO \(NOT THE BOOK\)/);
 });

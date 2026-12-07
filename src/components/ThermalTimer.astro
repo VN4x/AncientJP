@@ -63,6 +63,15 @@
       },
       isPreset(hotMin, coldSec) {
         return this.hotMinutes === hotMin && this.coldSeconds === coldSec;
+      },
+      statusLine() {
+        if (this.phase === 'hot') return 'PHASE 1: NEAR-BOILING HOT SOAK (OPEN PORES)';
+        if (this.phase === 'cold') return 'PHASE 2: COLD SHOCK PLUNGE (CONTRACT VASCULATURE)';
+        if (this.phase === 'complete') return 'CONTRAST CYCLE COMPLETE — BODY HEAT LOCKED';
+        if (this.isPreset(20, 90)) return 'READY: 20-MINUTE NEAR-BOILING SOAK (THE BOOK)';
+        if (this.isPreset(12, 60)) return 'READY: 12-MINUTE SOAK (NOT THE BOOK)';
+        if (this.isPreset(1, 15)) return 'READY: 1-MINUTE DEMO (NOT THE BOOK)';
+        return 'READY TO BEGIN THERMAL CYCLE';
       }
     }"
     class="grid gap-8 lg:grid-cols-12"
@@ -117,8 +126,8 @@
         <p
           class="stat-mono text-xs font-bold uppercase tracking-[0.24em]"
           :class="phase === 'hot' ? 'text-orange-400' : (phase === 'cold' ? 'text-cyan-300' : (phase === 'complete' ? 'text-emerald-300' : 'text-slate-400'))"
-          x-text="phase === 'hot' ? 'PHASE 1: NEAR-BOILING HOT SOAK (OPEN PORES)' : (phase === 'cold' ? 'PHASE 2: COLD SHOCK PLUNGE (CONTRACT VASCULATURE)' : (phase === 'complete' ? 'CONTRAST CYCLE COMPLETE — BODY HEAT LOCKED' : 'READY TO BEGIN THERMAL CYCLE'))"
-        ></p>
+          x-text="statusLine()"
+        >READY: 20-MINUTE NEAR-BOILING SOAK (THE BOOK)</p>
         <p class="stat-mono mt-3 text-5xl font-bold tracking-tight text-white sm:text-6xl" x-text="formatTime(remainingSec)">
           20:00
         </p>
