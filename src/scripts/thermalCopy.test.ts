@@ -113,6 +113,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.equal(page.includes('forbidden: they shock delicate'), false);
   assert.match(page, /Water must be cool enough to be palatable, but never frigid/);
   assert.match(page, /in favor of plain water/);
+  assert.match(page, /approximately one gallon of cool, pure water every 24 hours to ensure continuous physiological flushing/);
+  assert.equal(page.includes('alimentary canal'), false);
   assert.equal(page.includes('pure, unflavored water'), false);
   assert.equal(page.includes('Cool enough to be palatable, never frigid'), false);
   assert.equal(page.includes('induce visceral spasms'), false);
