@@ -20,4 +20,6 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.match(page, /READY: 20-MINUTE NEAR-BOILING SOAK \(THE BOOK\)/);
   assert.match(page, /READY: 12-MINUTE SOAK \(NOT THE BOOK\)/);
   assert.match(page, /READY: 1-MINUTE DEMO \(NOT THE BOOK\)/);
+  assert.match(page, /PHASE 2: COLD RINSE OR SHOWER/);
+  assert.equal(page.includes('COLD SHOCK PLUNGE'), false);
 });

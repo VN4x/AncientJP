@@ -66,7 +66,7 @@
       },
       statusLine() {
         if (this.phase === 'hot') return 'PHASE 1: NEAR-BOILING HOT SOAK (OPEN PORES)';
-        if (this.phase === 'cold') return 'PHASE 2: COLD SHOCK PLUNGE (CONTRACT VASCULATURE)';
+        if (this.phase === 'cold') return 'PHASE 2: COLD RINSE OR SHOWER';
         if (this.phase === 'complete') return 'CONTRAST CYCLE COMPLETE — BODY HEAT LOCKED';
         if (this.isPreset(20, 90)) return 'READY: 20-MINUTE NEAR-BOILING SOAK (THE BOOK)';
         if (this.isPreset(12, 60)) return 'READY: 12-MINUTE SOAK (NOT THE BOOK)';
