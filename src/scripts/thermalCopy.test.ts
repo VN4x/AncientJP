@@ -48,6 +48,12 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the home bathhouse stat follows each soak with a cold rinse or shower', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /multi-daily near-boiling soaks, each followed by a cold rinse or shower/);
+  assert.equal(page.includes('hot-to-cold thermal contrast bathing'), false);
+});
+
 test('the hydropathy pillar follows the soak with a cold rinse or shower', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /20-minute near-boiling soak followed at once by a cold rinse or shower/);
