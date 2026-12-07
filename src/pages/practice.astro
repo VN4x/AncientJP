@@ -293,11 +293,11 @@ import { ALONE_DAY_LIMIT, ALONE_DAY_ORDER } from '../scripts/alonePractice';
             @click={`expanded = expanded === '${drill.id}' ? '' : '${drill.id}'`}
             class="flex w-full items-center justify-between gap-4 p-6 text-left cursor-pointer hover:bg-white/[0.03]"
           >
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-4">
               <span class="stat-mono flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-500/35 bg-orange-500/15 text-sm font-bold text-orange-300">
                 0{drill.number}
               </span>
-              <div>
+              <div class="min-w-0">
                 <h3 class="font-editorial text-lg font-bold text-white sm:text-xl">
                   <span x-show={drill.alone?.name ? "company !== 'alone'" : 'true'}>{drill.name}</span>
                   {drill.alone?.name && (
@@ -318,7 +318,7 @@ import { ALONE_DAY_LIMIT, ALONE_DAY_ORDER } from '../scripts/alonePractice';
                 {drill.limit && <p class="mt-1 max-w-xl text-[11px] leading-relaxed text-emerald-200/90">{drill.limit}</p>}
               </div>
             </div>
-            <span class="stat-mono text-xl text-slate-300" x-text={`expanded === '${drill.id}' ? '−' : '+'`}>+</span>
+            <span class="stat-mono shrink-0 text-xl text-slate-300" x-text={`expanded === '${drill.id}' ? '−' : '+'`}>+</span>
           </button>
 
           <div

@@ -63,3 +63,10 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.ok(limitAt > orderAt);
   assert.match(page.slice(orderAt, limitAt + 40), /company === 'alone'/);
 });
+
+test('the drill row keeps the plus from being pushed by a long title', () => {
+  const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
+  assert.match(page, /flex min-w-0 flex-1 flex-wrap items-center gap-4/);
+  assert.match(page, /<div class="min-w-0">/);
+  assert.match(page, /stat-mono shrink-0 text-xl text-slate-300/);
+});
