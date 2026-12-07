@@ -26,6 +26,8 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.equal(page.includes('Immediate Cold Shock Plunge'), false);
   assert.match(page, /Near-Boiling Soak → Cold Rinse or Shower/);
   assert.equal(page.includes('Immediate Cold Plunge'), false);
+  assert.match(page, /Skip the near-boiling soak and the cold rinse or shower if you have a heart condition/);
+  assert.equal(page.includes('the cold shock'), false);
 });
 
 test('the daily sheet points at the near-boiling soak and cold rinse', () => {
