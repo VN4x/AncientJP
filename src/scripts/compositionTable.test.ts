@@ -17,6 +17,12 @@ test('the obesity bathing cell keeps the near-boiling soak before the cold', () 
   assert.match(page, /\{row\.obesity\}/);
 });
 
+test('the composition opening names a near-boiling soak then a cold rinse', () => {
+  const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
+  assert.match(page, /gradual digestive workload shifts, and a near-boiling soak then a cold rinse or shower/);
+  assert.equal(page.includes('thermal contrast'), false);
+});
+
 test('the obesity protocol paragraph keeps the soak before the cold', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   const start = page.indexOf('Near-boiling soak, then cold');
