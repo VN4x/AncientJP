@@ -534,6 +534,7 @@ input[type="range"] {
 }
 
 [data-style="washi"] .bg-orange-950\/50,
+[data-style="washi"] .bg-orange-950\/25,
 [data-style="washi"] .bg-orange-950\/20,
 [data-style="washi"] .bg-amber-950\/25,
 [data-style="washi"] .bg-amber-950\/20 {
