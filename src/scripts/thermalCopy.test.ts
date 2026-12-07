@@ -66,6 +66,13 @@ test('the hydropathy pillar follows the soak with a cold rinse or shower', () =>
   assert.equal(page.includes('cold shock plunge'), false);
 });
 
+test('the hydropathy pillar’s contemporary lens names the soak before the cold rinse', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /A near-boiling soak followed at once by a cold rinse or shower acts as a mechanical vascular pump/);
+  assert.equal(page.includes('Contrast hydrotherapy'), false);
+  assert.equal(/42|45/.test(page), false);
+});
+
 test('the hydropathy pillar’s daily practice follows the soak with a cold rinse', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /take a 20-minute near-boiling soak, then a cold rinse or shower/);

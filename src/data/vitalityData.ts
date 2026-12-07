@@ -143,7 +143,7 @@ export const FOUR_PILLARS: Pillar[] = [
     operationalPractice:
       'Drink 1 gallon (128 oz) cool spring or distilled water daily without syrups or ice; take a 20-minute near-boiling soak, then a cold rinse or shower.',
     contemporaryLens:
-      'Contrast hydrotherapy acts as a mechanical vascular pump (vasodilation <-> vasoconstriction), stimulating baroreflex sensitivity and a measurable post-stress parasympathetic vagal rebound.',
+      'A near-boiling soak followed at once by a cold rinse or shower acts as a mechanical vascular pump (vasodilation <-> vasoconstriction), stimulating baroreflex sensitivity and a measurable post-stress parasympathetic vagal rebound.',
     accent: 'water',
   },
   {
