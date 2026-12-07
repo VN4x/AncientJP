@@ -56,6 +56,11 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the stomach pillar keeps water cool enough to drink and never frigid', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /never shock the stomach mucosa with ice-cold liquids\. Water must be cool enough to drink, but never frigid/);
+});
+
 test('the home water stat follows the book’s continuous flush', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /cool sand-filtered spring or distilled water per 24 hours, for continuous flushing/);
