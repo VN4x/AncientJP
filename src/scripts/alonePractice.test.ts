@@ -85,6 +85,8 @@ test('the practice callout titles hand-edge work as light strikes', () => {
   assert.equal(/description="[^"]*Hand-Edge Toughening/.test(page), false);
   assert.equal(page.includes('Shuto Conditioning'), false);
   assert.match(page, /light, springy recoil blows/);
+  assert.match(page, /Stop if the edge bruises or a joint complains/);
+  assert.equal(page.includes('desensitizing'), false);
 });
 
 test('the drill row keeps the plus from being pushed by a long title', () => {
