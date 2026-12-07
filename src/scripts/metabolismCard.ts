@@ -3,7 +3,7 @@ export const METABOLISM_PRINCIPLE =
 
 export const METABOLISM_LEVELS = [
   { n: '01', title: 'Stomach', role: 'Makes the level', note: '' },
-  { n: '02', title: 'Heart and lungs', role: 'Makes the level', note: '' },
+  { n: '02', title: 'Heart and lungs', role: 'Makes the level', note: 'Deep diaphragmatic breathing that moves the lowest muscles of the abdomen.' },
   { n: '03', title: 'Skin', role: 'Makes the level', note: 'Near-boiling soak, then a cold rinse or shower.' },
   { n: '04', title: 'Legs', role: 'Carries it', note: '' },
 ] as const;
