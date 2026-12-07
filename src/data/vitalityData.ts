@@ -97,7 +97,7 @@ export const SAMURAI_TIERS = [
   {
     tier: 'External Conditioning',
     element: 'Kūkan · Atmospheric & Thermal',
-    description: 'Continuous atmospheric ventilation, hot-to-cold thermal bath protocols, and daily resistant gymnastics.',
+    description: 'Continuous atmospheric ventilation, a near-boiling soak then a cold rinse or shower, and daily resistant gymnastics.',
   },
   {
     tier: 'Psychological Governance',
