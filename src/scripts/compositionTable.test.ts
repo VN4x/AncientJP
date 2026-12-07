@@ -49,3 +49,13 @@ test('the obesity sleep line uses Hancock’s ceiling', () => {
   assert.match(slice, /not a standing bedtime/);
   assert.equal(/restricts sleep to/.test(slice), false);
 });
+
+test('the composition safety note keeps Hancock’s ceiling', () => {
+  const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
+  const start = page.indexOf('Sleep Restriction Caution');
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 500);
+  assert.match(slice, /not more than 5 or 6 hours/);
+  assert.match(slice, /not as a standing bedtime/);
+  assert.equal(slice.includes('5–6 hr'), false);
+});
