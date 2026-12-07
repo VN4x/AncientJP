@@ -59,6 +59,8 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_ORDER, /deep diaphragmatic breath at the window/);
   assert.match(ALONE_DAY_ORDER, /lowest muscles of the abdomen/);
   assert.match(ALONE_DAY_ORDER, /After the practice, a near-boiling soak, then a cold rinse or shower/);
+  assert.match(ALONE_DAY_ORDER, /light food, chiefly rice and vegetables, and a daily flush of cool pure water approaching a gallon/);
+  assert.equal(ALONE_DAY_ORDER.includes('polished'), false);
   assert.equal(/42|45/.test(ALONE_DAY_ORDER), false);
   const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
   const orderAt = page.indexOf('{ALONE_DAY_ORDER}');
