@@ -68,3 +68,10 @@ test('the composition safety note keeps Hancock’s ceiling', () => {
   assert.match(slice, /not as a standing bedtime/);
   assert.equal(slice.includes('5–6 hr'), false);
 });
+
+test('the footer keeps Hancock’s ceiling on the obesity sleep figure', () => {
+  const page = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
+  assert.match(page, /not more than 5 or 6 hours/);
+  assert.match(page, /near-boiling bathing/);
+  assert.equal(page.includes('5–6 hour sleep restriction'), false);
+});
