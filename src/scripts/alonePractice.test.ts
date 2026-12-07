@@ -61,6 +61,10 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_ORDER, /After the practice, a near-boiling soak, then a cold rinse or shower/);
   assert.match(ALONE_DAY_ORDER, /light food, chiefly rice and vegetables, and a daily flush of cool pure water approaching a gallon/);
   assert.match(ALONE_DAY_ORDER, /The legs carry the march\. They are not the wellspring of stamina/);
+  assert.match(ALONE_DAY_ORDER, /at least 10 hours for leanness/);
+  assert.match(ALONE_DAY_ORDER, /not more than 5 or 6 hours for a short reduction/);
+  assert.match(ALONE_DAY_ORDER, /7 or 8 hours for ordinary maintenance/);
+  assert.match(ALONE_DAY_ORDER, /The short figure is not a standing bedtime/);
   assert.equal(ALONE_DAY_ORDER.includes('polished'), false);
   assert.equal(/42|45/.test(ALONE_DAY_ORDER), false);
   const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
