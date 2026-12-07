@@ -31,6 +31,15 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.equal(page.includes('Cold Thermogenesis'), false);
 });
 
+test('the leanness protocol uses Hancock’s floor of at least 10 hours', () => {
+  const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
+  const start = page.indexOf('Rest &amp; Skin Respiration');
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 400);
+  assert.match(slice, /at least 10 hours/);
+  assert.equal(/minimum of/.test(slice), false);
+});
+
 test('the obesity sleep line uses Hancock’s ceiling', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   const start = page.indexOf('Sleep &amp; Exertion Shift');
