@@ -30,3 +30,13 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.equal(/42|45/.test(slice), false);
   assert.equal(page.includes('Cold Thermogenesis'), false);
 });
+
+test('the obesity sleep line uses Hancock’s ceiling', () => {
+  const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
+  const start = page.indexOf('Sleep &amp; Exertion Shift');
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 500);
+  assert.match(slice, /not more than 5 or 6 hours/);
+  assert.match(slice, /not a standing bedtime/);
+  assert.equal(/restricts sleep to/.test(slice), false);
+});
