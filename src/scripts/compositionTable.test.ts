@@ -152,6 +152,12 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the mobile menu section numbers stay at full opacity', () => {
+  const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
+  assert.equal(page.includes('opacity-60'), false);
+  assert.match(page, /stat-mono text-\[10px\]">\{link\.tag\}/);
+});
+
 test('the footer section numbers stay at full opacity', () => {
   const page = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('opacity-50'), false);
