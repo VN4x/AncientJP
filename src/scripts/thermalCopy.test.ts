@@ -10,4 +10,8 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.equal(page.includes('42–45'), false);
   assert.equal(page.includes('108–113'), false);
   assert.equal(/42\s*°|45\s*°/.test(page), false);
+  assert.match(page, /20m near-boiling soak \/ 90s cold \(the book\)/);
+  assert.match(page, /12m \/ 60s cold \(not the book\)/);
+  assert.equal(page.includes('(Traditional)'), false);
+  assert.equal(page.includes('(Modern)'), false);
 });
