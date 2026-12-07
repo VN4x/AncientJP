@@ -58,6 +58,8 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
 
 test('the home bathhouse stat follows each soak with a cold rinse or shower', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /value: 'NEARLY 900'/);
+  assert.equal(page.includes("'~900'"), false);
   assert.match(page, /multi-daily near-boiling soaks, each followed by a cold rinse or shower/);
   assert.equal(page.includes('hot-to-cold thermal contrast bathing'), false);
 });

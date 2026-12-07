@@ -75,7 +75,7 @@ export const HERO_STATS: HeroStat[] = [
     accent: 'water',
   },
   {
-    value: '~900',
+    value: 'NEARLY 900',
     label: 'Public Bathhouses in Meiji Tokio',
     detail: 'Urban infrastructure for multi-daily near-boiling soaks, each followed by a cold rinse or shower, for pore cleansing and vascular toning.',
     accent: 'water',
