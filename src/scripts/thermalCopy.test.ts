@@ -56,7 +56,9 @@ test('the hydropathy pillar follows the soak with a cold rinse or shower', () =>
 
 test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   const page = readFileSync(new URL('../pages/hydropathy.astro', import.meta.url), 'utf8');
+  assert.match(page, /title="Hydropathy, Thermal Bath & Atmosphere — KŪKAN & KAEN"/);
   assert.match(page, /near-boiling soak followed by a cold rinse or shower/);
+  assert.equal(page.includes('Thermal Shock'), false);
   assert.equal(page.includes('cold shock bathing'), false);
 });
 
