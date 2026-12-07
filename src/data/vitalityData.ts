@@ -442,7 +442,7 @@ export const NAGASAKI_PROFILES = [
 export const COMPOSITION_TABLE = [
   {
     variable: 'Sleep Duration',
-    leanness: 'Extended (Minimum 10 hours per day)',
+    leanness: 'At least 10 hours',
     obesity: 'Not more than 5 or 6 hours',
   },
   {
