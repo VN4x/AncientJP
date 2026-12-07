@@ -60,6 +60,9 @@
         const m = String(Math.floor(sec / 60)).padStart(2, '0');
         const s = String(sec % 60).padStart(2, '0');
         return m + ':' + s;
+      },
+      isPreset(hotMin, coldSec) {
+        return this.hotMinutes === hotMin && this.coldSeconds === coldSec;
       }
     }"
     class="grid gap-8 lg:grid-cols-12"
@@ -80,14 +83,32 @@
         Stop if you feel dizzy, short of breath, or overheated, and leave the water. Skip the near-boiling soak and the cold shock if you have a heart condition.
       </p>
 
-      <div class="mt-4 flex flex-wrap gap-2">
-        <button type="button" @click="setPreset(20, 90)" class="btn-ghost stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer">
+      <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Soak length">
+        <button
+          type="button"
+          @click="setPreset(20, 90)"
+          :aria-pressed="isPreset(20, 90)"
+          :style="isPreset(20, 90) ? 'border-color: var(--accent-primary); background: var(--bg-surface-elevated);' : ''"
+          class="btn-ghost stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer"
+        >
           20m near-boiling soak / 90s cold (the book)
         </button>
-        <button type="button" @click="setPreset(12, 60)" class="btn-ghost stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer">
+        <button
+          type="button"
+          @click="setPreset(12, 60)"
+          :aria-pressed="isPreset(12, 60)"
+          :style="isPreset(12, 60) ? 'border-color: var(--accent-primary); background: var(--bg-surface-elevated);' : ''"
+          class="btn-ghost stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer"
+        >
           12m / 60s cold (not the book)
         </button>
-        <button type="button" @click="setPreset(1, 15)" class="btn-ghost stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer">
+        <button
+          type="button"
+          @click="setPreset(1, 15)"
+          :aria-pressed="isPreset(1, 15)"
+          :style="isPreset(1, 15) ? 'border-color: var(--accent-primary); background: var(--bg-surface-elevated);' : ''"
+          class="btn-ghost stat-mono rounded-lg px-3 py-1.5 text-[11px] cursor-pointer"
+        >
           1m / 15s quick demo
         </button>
       </div>
