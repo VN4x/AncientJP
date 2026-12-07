@@ -11,8 +11,8 @@ test('the obesity bathing cell keeps the near-boiling soak before the cold', () 
   assert.equal(/42|45/.test(row.obesity), false);
   assert.equal(row.obesity.startsWith('Cold water immersion'), false);
   const sleep = COMPOSITION_TABLE.find((item) => item.variable === 'Sleep Duration');
-  assert.match(sleep?.leanness || '', /10 hours/);
-  assert.match(sleep?.obesity || '', /5 to 6 hours/);
+  assert.equal(sleep?.leanness, 'Extended (Minimum 10 hours per day)');
+  assert.equal(sleep?.obesity, 'Not more than 5 or 6 hours');
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   assert.match(page, /\{row\.obesity\}/);
 });

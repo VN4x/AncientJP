@@ -443,7 +443,7 @@ export const COMPOSITION_TABLE = [
   {
     variable: 'Sleep Duration',
     leanness: 'Extended (Minimum 10 hours per day)',
-    obesity: 'Restricted (5 to 6 hours per day)',
+    obesity: 'Not more than 5 or 6 hours',
   },
   {
     variable: 'Meal Frequency',
