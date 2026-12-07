@@ -71,6 +71,9 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.equal(targetSleepHours('leanness'), 'at least 10 hours');
 
   const maintain = day('maintain');
+  assert.equal(maintain.find((item) => item.id === 't-hands')?.title, 'Light Hand-Edge Strikes (Set 1–2)');
+  assert.match(maintain.find((item) => item.id === 't-hands')?.detail || '', /^Light springy recoil blows/);
+  assert.equal((maintain.find((item) => item.id === 't-hands')?.title || '').includes('Toughening'), false);
   assert.equal(maintain.find((item) => item.id === 't-sleep')?.time, '22:30');
   assert.equal(maintain.find((item) => item.id === 't-sleep')?.detail, 'Target: 7 or 8 hours. Loose attire, open window airflow.');
   assert.equal(maintain.find((item) => item.id === 't-drill')?.detail.startsWith('"The Struggle"'), true);
