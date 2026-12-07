@@ -2,10 +2,10 @@ export const METABOLISM_PRINCIPLE =
   'Stamina comes from letting the body do its ordinary functions actively, near the edge, without exhaustion. Hold that level. Then let it rise a little, and hold the new one. Improvement comes from that gradual rise: the same work, repeated at a height the metabolism can restore by the next day.';
 
 export const METABOLISM_LEVELS = [
-  { n: '01', title: 'Stomach', role: 'Makes the level' },
-  { n: '02', title: 'Heart and lungs', role: 'Makes the level' },
-  { n: '03', title: 'Skin', role: 'Makes the level' },
-  { n: '04', title: 'Legs', role: 'Carries it' },
+  { n: '01', title: 'Stomach', role: 'Makes the level', note: '' },
+  { n: '02', title: 'Heart and lungs', role: 'Makes the level', note: '' },
+  { n: '03', title: 'Skin', role: 'Makes the level', note: 'Near-boiling soak, then a cold rinse or shower.' },
+  { n: '04', title: 'Legs', role: 'Carries it', note: '' },
 ] as const;
 
 export const METABOLISM_COURSE_NOTE =

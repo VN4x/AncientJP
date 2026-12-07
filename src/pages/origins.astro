@@ -118,6 +118,7 @@ const contrast = [
                 <span class="min-w-0">
                   <span class="stat-mono mr-2 text-[10px] text-cyan-300">{level.n}</span>
                   <span class="font-semibold text-white">{level.title}</span>
+                  {level.note && <span class="mt-1 block text-xs leading-relaxed text-[var(--text-muted)]">{level.note}</span>}
                 </span>
                 <span class="stat-mono shrink-0 text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{level.role}</span>
               </li>
