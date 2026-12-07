@@ -56,6 +56,12 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the home water stat follows the book’s continuous flush', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /cool sand-filtered spring or distilled water per 24 hours, for continuous flushing/);
+  assert.equal(page.includes('without shocking stomach mucosa'), false);
+});
+
 test('the home bathhouse stat follows each soak with a cold rinse or shower', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /value: 'NEARLY 900'/);

@@ -71,7 +71,7 @@ export const HERO_STATS: HeroStat[] = [
   {
     value: '1 GAL',
     label: 'Daily Pure Water Flush',
-    detail: '128 oz (3.78 L) of cool sand-filtered spring or distilled water per 24 hours to clear cellular waste without shocking stomach mucosa.',
+    detail: '128 oz (3.78 L) of cool sand-filtered spring or distilled water per 24 hours, for continuous flushing.',
     accent: 'water',
   },
   {
