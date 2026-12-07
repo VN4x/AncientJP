@@ -108,6 +108,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.equal(page.includes('hot-to-cold thermal contrast timer'), false);
   assert.equal(page.includes('Thermal Shock'), false);
   assert.equal(page.includes('cold shock bathing'), false);
+  assert.match(page, /and cause visceral spasms/);
+  assert.equal(page.includes('induce visceral spasms'), false);
 });
 
 test('the origins water note follows the soak with a cold rinse or shower', () => {
