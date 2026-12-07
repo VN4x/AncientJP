@@ -76,6 +76,13 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(page.slice(orderAt, limitAt + 40), /company === 'alone'/);
 });
 
+test('the practice callout titles hand-edge work as light strikes', () => {
+  const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
+  assert.match(page, /<h3[^>]*>Light Hand-Edge Strikes<\/h3>/);
+  assert.equal(page.includes('Shuto Conditioning'), false);
+  assert.match(page, /light, springy recoil blows/);
+});
+
 test('the drill row keeps the plus from being pushed by a long title', () => {
   const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
   assert.match(page, /flex min-w-0 flex-1 flex-wrap items-center gap-4/);
