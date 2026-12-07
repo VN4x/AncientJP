@@ -96,6 +96,15 @@ test('the composition safety note keeps Hancock’s ceiling', () => {
   assert.equal(slice.includes('5–6 hr'), false);
 });
 
+test('washi lightens the alone flow panels', () => {
+  const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
+  assert.match(css, /\[data-style="washi"\] \.bg-orange-950\\\/20/);
+  assert.match(css, /\[data-style="washi"\] \.bg-amber-950\\\/20/);
+  const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
+  assert.match(page, /bg-orange-950\/20/);
+  assert.match(page, /bg-amber-950\/20/);
+});
+
 test('the footer keeps Hancock’s ceiling on the obesity sleep figure', () => {
   const page = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
   assert.match(page, /not more than 5 or 6 hours/);

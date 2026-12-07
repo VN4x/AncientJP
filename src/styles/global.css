@@ -534,7 +534,9 @@ input[type="range"] {
 }
 
 [data-style="washi"] .bg-orange-950\/50,
-[data-style="washi"] .bg-amber-950\/25 {
+[data-style="washi"] .bg-orange-950\/20,
+[data-style="washi"] .bg-amber-950\/25,
+[data-style="washi"] .bg-amber-950\/20 {
   background-color: rgba(179, 46, 36, 0.08) !important;
 }
 
