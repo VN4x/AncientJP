@@ -31,6 +31,14 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.equal(page.includes('Cold Thermogenesis'), false);
 });
 
+test('the leanness foods cell names olive oil and refuses cottonseed', () => {
+  const row = COMPOSITION_TABLE.find((item) => item.variable === 'Primary Foods');
+  assert.ok(row);
+  assert.equal(row.leanness, 'Rice, milk, eggs, masticated nuts, olive oil (1 oz 3–4×/day; not cottonseed)');
+  assert.equal(row.obesity, 'Dried fish, raw/boiled green vegetables, dried/fresh fruits');
+  assert.equal(row.leanness.includes('vegetable oils'), false);
+});
+
 test('the leanness oil line keeps olive oil and does not recommend cottonseed', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   const start = page.indexOf('Nutritional Augmentation');
