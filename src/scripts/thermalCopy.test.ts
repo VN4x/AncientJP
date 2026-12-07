@@ -69,3 +69,11 @@ test('the origins skin card follows the soak with a cold rinse or shower', () =>
   assert.match(page, /The cold rinse or shower that follows/);
   assert.equal(page.includes('cold shock that follows'), false);
 });
+
+test('the origins closing note follows the soak with a cold rinse or shower', () => {
+  const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
+  assert.match(page, /near-boiling, about twenty minutes, then a cold rinse or shower/);
+  assert.equal(page.includes('cold application'), false);
+  assert.match(page, /at least ten hours/);
+  assert.match(page, /not more than five or six hours/);
+});
