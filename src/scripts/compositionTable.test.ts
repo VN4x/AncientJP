@@ -174,6 +174,14 @@ test('the home tier label wraps beside its index', () => {
   assert.match(page, /shrink-0 text-xs text-\[var\(--text-muted\)\]">0\{idx \+ 1\}/);
 });
 
+test('the header nav waits until the water pill fits beside it', () => {
+  const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
+  assert.match(page, /aria-label="Primary" class="hidden items-center gap-0\.5 min-\[1360px\]:flex"/);
+  assert.match(page, /Toggle menu/);
+  assert.match(page, /min-\[1360px\]:hidden"/);
+  assert.equal(page.includes('gap-0.5 lg:flex'), false);
+});
+
 test('the header water readout divider uses muted ink', () => {
   const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('text-white/25'), false);

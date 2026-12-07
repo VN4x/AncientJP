@@ -56,7 +56,7 @@ const { activePath = '/', navLinks } = Astro.props;
       </div>
     </a>
 
-    <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
+    <nav aria-label="Primary" class="hidden items-center gap-0.5 min-[1360px]:flex">
       {navLinks.map((link) => {
         const isActive = activePath === link.href;
         return (
@@ -112,7 +112,7 @@ const { activePath = '/', navLinks } = Astro.props;
         @click="mobileOpen = !mobileOpen"
         :aria-expanded="mobileOpen"
         aria-label="Toggle menu"
-        class="inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-[var(--text-primary)] lg:hidden"
+        class="inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-[var(--text-primary)] min-[1360px]:hidden"
       >
         <svg x-show="!mobileOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
@@ -128,7 +128,7 @@ const { activePath = '/', navLinks } = Astro.props;
     x-show="mobileOpen"
     x-transition.opacity.duration.150ms
     x-cloak
-    class="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 px-4 py-4 lg:hidden"
+    class="border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 px-4 py-4 min-[1360px]:hidden"
   >
     <div class="grid grid-cols-2 gap-2">
       {navLinks.map((link) => {
