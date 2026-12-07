@@ -129,6 +129,31 @@ test('breath presets and the markdown export keep their labels', () => {
   assert.match(text, /Sleep Target: 7 or 8 hours/);
   assert.match(text, /- \[x\] \*\*06:30\*\* — Wake & Open Windows/);
   assert.match(text, /- \[ \] \*\*22:30\*\*/);
+  assert.equal(text.includes('Olive oil'), false);
+  assert.equal(text.includes('Cottonseed'), false);
+
+  const lean = markdownPlan({
+    date: '2026-12-05',
+    displayWeight: 72,
+    unit: 'kg',
+    season: 'summer',
+    goal: 'leanness',
+    activeTargetOz: 128,
+    waterBasis: 'historical',
+    calibratedWaterOz: 103,
+    calibratedLiters: '3.05',
+    walkMinutes: 45,
+    walkDistanceKm: '4.13',
+    walkSteps: 5410,
+    alliedEnduranceKm: '6.20',
+    targetSleepHours: 'at least 10 hours',
+    oilDosesToday: 2,
+    items,
+    checks: {},
+  });
+  assert.match(lean, /Olive oil: 2 of 4 one-ounce doses logged/);
+  assert.match(lean, /Cottonseed oil is not recommended/);
+  assert.match(lean, /Sleep Target: at least 10 hours/);
   assert.equal(weightKgFromDisplay('nope', 'kg'), null);
   assert.equal(weightKgFromDisplay(159, 'lb'), 72.1);
 });

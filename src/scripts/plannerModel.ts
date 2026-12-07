@@ -224,16 +224,21 @@ export function markdownPlan(input: {
   walkSteps: number;
   alliedEnduranceKm: string;
   targetSleepHours: string;
+  oilDosesToday?: number;
   items: TimelineItem[];
   checks: Record<string, boolean | undefined>;
 }): string {
   const basis = input.waterBasis === 'calibrated' ? 'today’s target' : 'historical gallon';
+  const oilDoses = Math.max(0, Math.min(4, Math.round(Number(input.oilDosesToday) || 0)));
   const lines = [
     `# KŪKAN & KAEN — Daily Vitality Plan (${input.date})`,
     `- Profile: ${input.displayWeight} ${input.unit} | Season: ${input.season.toUpperCase()} | Goal: ${input.goal.toUpperCase()}`,
     `- Hydration Target: ${input.activeTargetOz} oz active (${basis}) / 128 oz historical / ${input.calibratedWaterOz} oz (${input.calibratedLiters} L) calibrated`,
     `- Daily Walk: ${input.walkMinutes} min (${input.walkDistanceKm} km / ~${input.walkSteps} steps) | +50% Allied Benchmark: ${input.alliedEnduranceKm} km`,
     `- Sleep Target: ${input.targetSleepHours}`,
+    ...(input.goal === 'leanness'
+      ? [`- Olive oil: ${oilDoses} of 4 one-ounce doses logged. Target 3 to 4 times a day, two with the meals. Cottonseed oil is not recommended.`]
+      : []),
     '',
     '## Chronological Schedule',
   ];
