@@ -51,3 +51,9 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /near-boiling soak followed by a cold rinse or shower/);
   assert.equal(page.includes('cold shock bathing'), false);
 });
+
+test('the origins water note follows the soak with a cold rinse or shower', () => {
+  const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
+  assert.match(page, /Near-boiling soak, then a cold rinse or shower/);
+  assert.equal(page.includes('then cold shock'), false);
+});
