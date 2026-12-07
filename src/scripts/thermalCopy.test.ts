@@ -33,6 +33,8 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
 test('the daily sheet points at the near-boiling soak and cold rinse', () => {
   const page = readFileSync(new URL('../components/ProtocolTimeline.astro', import.meta.url), 'utf8');
   assert.match(page, /20-min near-boiling soak, then cold rinse or shower/);
+  assert.match(page, /Open Thermal Timer →/);
+  assert.equal(page.includes('Thermal Shock Timer'), false);
   assert.equal(page.includes('Cold Plunge'), false);
 });
 
