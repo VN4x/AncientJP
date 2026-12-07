@@ -146,6 +146,12 @@ test('washi lightens the alone flow panels', () => {
   assert.match(page, /bg-amber-950\/20/);
 });
 
+test('the header section numbers stay at full opacity', () => {
+  const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
+  assert.equal(page.includes('opacity-55'), false);
+  assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
+});
+
 test('the footer section numbers stay at full opacity', () => {
   const page = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('opacity-50'), false);

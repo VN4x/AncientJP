@@ -69,7 +69,7 @@ const { activePath = '/', navLinks } = Astro.props;
                 : 'text-[var(--text-muted)] hover:bg-white/5 hover:text-[var(--text-primary)]',
             ]}
           >
-            <span class="stat-mono mr-1 text-[10px] opacity-55">{link.tag}</span>
+            <span class="stat-mono mr-1 text-[10px]">{link.tag}</span>
             {link.label}
             {isActive && (
               <span
