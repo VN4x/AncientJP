@@ -174,9 +174,7 @@ export function timelineItems(input: {
       id: 't-bath',
       time: addMinutes(wake, 615),
       title: 'Contrast Hydropathy Bath',
-      detail: input.goal === 'obesity'
-        ? '20-min near-boiling soak followed immediately by a cold rinse or shower.'
-        : '20-min hot soak followed immediately by cold shock plunge.',
+      detail: '20-min near-boiling soak followed immediately by a cold rinse or shower.',
     },
     { id: 't-dinner', time: addMinutes(wake, 690), title: meals.dinner?.label || '', detail: mealText(meals.dinner) },
     { id: 't-breath-pm', time: addMinutes(wake, bedDelta - 35), title: 'Evening Breath & Even Temper Review', detail: '10–15 min diaphragmatic breathing + release daily tension.' },

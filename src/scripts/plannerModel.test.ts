@@ -80,7 +80,8 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
 
   const lean = day('leanness');
   assert.equal(lean.some((item) => item.id === 't-lunch'), false);
-  assert.equal(lean.find((item) => item.id === 't-bath')?.detail, '20-min hot soak followed immediately by cold shock plunge.');
+  assert.equal(lean.find((item) => item.id === 't-bath')?.detail, '20-min near-boiling soak followed immediately by a cold rinse or shower.');
+  assert.equal(day('maintain').find((item) => item.id === 't-bath')?.detail, '20-min near-boiling soak followed immediately by a cold rinse or shower.');
   const obesityBath = day('obesity').find((item) => item.id === 't-bath')?.detail || '';
   assert.equal(obesityBath, '20-min near-boiling soak followed immediately by a cold rinse or shower.');
   assert.equal(/42|45/.test(obesityBath), false);
