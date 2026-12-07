@@ -123,6 +123,13 @@ test('washi lightens the historical water-basis control', () => {
   assert.match(page, /bg-cyan-950\/40/);
 });
 
+test('the nutrition season table keeps an inactive column readable without opacity-65', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.equal(page.includes('opacity-65'), false);
+  assert.match(page, /season === 'summer' \? 'bg-cyan-500\/10 text-cyan-50 font-medium' : 'text-slate-400'/);
+  assert.match(page, /season === 'winter' \? 'bg-orange-500\/10 text-orange-50 font-medium' : 'text-slate-400'/);
+});
+
 test('washi lightens an open nutrition exclusion card', () => {
   const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
   assert.match(css, /\[data-style="washi"\] \.bg-red-950\\\/20/);
