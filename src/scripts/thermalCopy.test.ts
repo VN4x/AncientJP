@@ -23,6 +23,8 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.match(page, /PHASE 2: COLD RINSE OR SHOWER/);
   assert.equal(page.includes('COLD SHOCK PLUNGE'), false);
   assert.match(page, /Immediate Cold Rinse or Shower/);
+  assert.match(page, /STEP 02 · COLD RINSE/);
+  assert.equal(page.includes('MIZU SHOCK'), false);
   assert.equal(page.includes('Immediate Cold Shock Plunge'), false);
   assert.match(page, /Near-Boiling Soak → Cold Rinse or Shower/);
   assert.equal(page.includes('Immediate Cold Plunge'), false);
