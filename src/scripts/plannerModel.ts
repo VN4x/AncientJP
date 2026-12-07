@@ -173,7 +173,7 @@ export function timelineItems(input: {
     {
       id: 't-bath',
       time: addMinutes(wake, 615),
-      title: 'Contrast Hydropathy Bath',
+      title: 'Near-Boiling Soak, then Cold Rinse or Shower',
       detail: '20-min near-boiling soak followed immediately by a cold rinse or shower.',
     },
     { id: 't-dinner', time: addMinutes(wake, 690), title: meals.dinner?.label || '', detail: mealText(meals.dinner) },
