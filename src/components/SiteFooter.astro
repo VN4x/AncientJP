@@ -35,7 +35,7 @@ const { navLinks } = Astro.props;
           {navLinks.map((link) => (
             <li>
               <a href={link.href} class="text-[var(--text-muted)] transition hover:text-[var(--text-primary)]">
-                <span class="stat-mono mr-1.5 text-xs opacity-50">{link.tag}</span>
+                <span class="stat-mono mr-1.5 text-xs">{link.tag}</span>
                 {link.label}
               </a>
             </li>

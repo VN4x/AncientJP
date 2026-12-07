@@ -146,6 +146,12 @@ test('washi lightens the alone flow panels', () => {
   assert.match(page, /bg-amber-950\/20/);
 });
 
+test('the footer section numbers stay at full opacity', () => {
+  const page = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
+  assert.equal(page.includes('opacity-50'), false);
+  assert.match(page, /stat-mono mr-1.5 text-xs">\{link\.tag\}/);
+});
+
 test('the footer keeps Hancock’s ceiling on the obesity sleep figure', () => {
   const page = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
   assert.match(page, /not more than 5 or 6 hours/);
