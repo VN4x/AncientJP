@@ -118,6 +118,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /to prevent cardiovascular strain and maintain nervous equilibrium/);
   assert.match(page, /a few light whiffs from a tiny pipe bowl \(10 to 15 small smokes daily, totaling less than the tobacco of two standard cigars\)/);
   assert.equal(page.includes('Pipe use is limited to tiny bowls'), false);
+  assert.match(page, /Cardiovascular &amp; Nervous Restraint/);
+  assert.equal(page.includes('Arterial &amp; Nervous Restraint'), false);
   assert.equal(page.includes('arterial elasticity'), false);
   assert.equal(page.includes('pure, unflavored water'), false);
   assert.equal(page.includes('Cool enough to be palatable, never frigid'), false);
