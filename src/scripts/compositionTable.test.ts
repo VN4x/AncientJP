@@ -152,6 +152,12 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the header water readout divider uses muted ink', () => {
+  const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
+  assert.equal(page.includes('text-white/25'), false);
+  assert.match(page, /text-\[var\(--text-muted\)\]" aria-hidden="true">\|/);
+});
+
 test('the mobile menu section numbers stay at full opacity', () => {
   const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('opacity-60'), false);
