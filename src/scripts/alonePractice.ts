@@ -4,7 +4,7 @@ export const ALONE_DAY_ORDER =
   'Order for a day without a partner: a deep diaphragmatic breath at the window, moving the lowest muscles of the abdomen, then the corner struggle, the two-arm arcs, the stick hinge, the feet against each other, a doorway chest opening with the neck unloaded, and the stick twist plus a side fall. Morning about fifteen to twenty minutes. Later, twenty to thirty. After the practice, a near-boiling soak, then a cold rinse or shower. The day keeps light food, chiefly rice and vegetables, and a daily flush of cool pure water approaching a gallon. The legs carry the march. They are not the wellspring of stamina. Sleep follows the goal: at least 10 hours for leanness, not more than 5 or 6 hours for a short reduction, and 7 or 8 hours for ordinary maintenance. The short figure is not a standing bedtime.';
 
 export const ALONE_DAY_LIMIT =
-  'Training limit: do not press the throat or jaw. Drill 06’s chin-press and throat counter are not practised alone. Hand-edge strikes stay light.';
+  'Training limit: do not press the throat or jaw. Drill 06’s chin-press and throat counter are not practised alone. Hand-edge strikes stay light. Stop if the edge bruises or a joint complains.';
 
 export function alonePracticeText(drill: MovementProtocol): string {
   if (!drill.alone) return '';
