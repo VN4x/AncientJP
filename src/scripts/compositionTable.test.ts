@@ -31,6 +31,15 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.equal(page.includes('Cold Thermogenesis'), false);
 });
 
+test('the planner oil counter refuses cottonseed', () => {
+  const page = readFileSync(new URL('../pages/planner.astro', import.meta.url), 'utf8');
+  const start = page.indexOf('1-oz Olive Oil Doses');
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 400);
+  assert.match(slice, /Cottonseed oil is not recommended/);
+  assert.match(slice, /Take 2 doses directly with your 2 meals/);
+});
+
 test('the leanness foods cell names olive oil and refuses cottonseed', () => {
   const row = COMPOSITION_TABLE.find((item) => item.variable === 'Primary Foods');
   assert.ok(row);
