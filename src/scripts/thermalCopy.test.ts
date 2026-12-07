@@ -39,3 +39,9 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.match(page, /live 20-min near-boiling soak then cold rinse or shower/);
   assert.equal(page.includes('cold plunge'), false);
 });
+
+test('the hydropathy pillar follows the soak with a cold rinse or shower', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /20-minute near-boiling soak followed at once by a cold rinse or shower/);
+  assert.equal(page.includes('cold shock plunge'), false);
+});
