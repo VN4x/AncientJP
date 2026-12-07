@@ -225,15 +225,18 @@ export function markdownPlan(input: {
   alliedEnduranceKm: string;
   targetSleepHours: string;
   oilDosesToday?: number;
+  waterOz?: number;
   items: TimelineItem[];
   checks: Record<string, boolean | undefined>;
 }): string {
   const basis = input.waterBasis === 'calibrated' ? 'today’s target' : 'historical gallon';
   const oilDoses = Math.max(0, Math.min(4, Math.round(Number(input.oilDosesToday) || 0)));
+  const waterLogged = Math.max(0, Math.round(Number(input.waterOz) || 0));
   const lines = [
     `# KŪKAN & KAEN — Daily Vitality Plan (${input.date})`,
     `- Profile: ${input.displayWeight} ${input.unit} | Season: ${input.season.toUpperCase()} | Goal: ${input.goal.toUpperCase()}`,
     `- Hydration Target: ${input.activeTargetOz} oz active (${basis}) / 128 oz historical / ${input.calibratedWaterOz} oz (${input.calibratedLiters} L) calibrated`,
+    `- Water logged today: ${waterLogged} oz of ${input.activeTargetOz} oz`,
     `- Daily Walk: ${input.walkMinutes} min (${input.walkDistanceKm} km / ~${input.walkSteps} steps) | +50% Allied Benchmark: ${input.alliedEnduranceKm} km`,
     `- Sleep Target: ${input.targetSleepHours}`,
     ...(input.goal === 'leanness'

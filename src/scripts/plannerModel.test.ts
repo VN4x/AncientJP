@@ -122,10 +122,12 @@ test('breath presets and the markdown export keep their labels', () => {
     walkSteps: 5410,
     alliedEnduranceKm: '6.20',
     targetSleepHours: '7 or 8 hours',
+    waterOz: 16,
     items,
     checks: { 't-wake': true },
   });
   assert.match(text, /historical gallon/);
+  assert.match(text, /Water logged today: 16 oz of 128 oz/);
   assert.match(text, /Sleep Target: 7 or 8 hours/);
   assert.match(text, /- \[x\] \*\*06:30\*\* — Wake & Open Windows/);
   assert.match(text, /- \[ \] \*\*22:30\*\*/);
@@ -154,6 +156,7 @@ test('breath presets and the markdown export keep their labels', () => {
   assert.match(lean, /Olive oil: 2 of 4 one-ounce doses logged/);
   assert.match(lean, /Cottonseed oil is not recommended/);
   assert.match(lean, /Sleep Target: at least 10 hours/);
+  assert.match(lean, /Water logged today: 0 oz of 128 oz/);
   assert.equal(weightKgFromDisplay('nope', 'kg'), null);
   assert.equal(weightKgFromDisplay(159, 'lb'), 72.1);
 });
