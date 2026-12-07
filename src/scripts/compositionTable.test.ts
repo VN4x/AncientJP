@@ -129,6 +129,7 @@ test('washi lightens the alone flow panels', () => {
 test('the footer keeps Hancock’s ceiling on the obesity sleep figure', () => {
   const page = readFileSync(new URL('../components/SiteFooter.astro', import.meta.url), 'utf8');
   assert.match(page, /not more than 5 or 6 hours/);
-  assert.match(page, /near-boiling bathing/);
+  assert.match(page, /near-boiling bathing followed by a cold rinse or shower/);
+  assert.equal(page.includes('cold plunges'), false);
   assert.equal(page.includes('5–6 hour sleep restriction'), false);
 });
