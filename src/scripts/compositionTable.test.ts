@@ -31,6 +31,16 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.equal(page.includes('Cold Thermogenesis'), false);
 });
 
+test('the leanness oil line keeps olive oil and does not recommend cottonseed', () => {
+  const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
+  const start = page.indexOf('Nutritional Augmentation');
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 700);
+  assert.match(slice, /1-ounce doses of olive oil/);
+  assert.match(slice, /does not recommend it/);
+  assert.equal(slice.includes('cotton-seed or olive oil'), false);
+});
+
 test('the leanness protocol uses Hancock’s floor of at least 10 hours', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   const start = page.indexOf('Rest &amp; Skin Respiration');
