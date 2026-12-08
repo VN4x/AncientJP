@@ -121,6 +121,7 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /Cardiovascular &amp; Nervous Restraint/);
   assert.match(page, /minimal quantities of weak rice wine/);
   assert.match(page, /build robust immunity against sudden draughts/);
+  assert.match(page, /wear loose, flowing attire to permit uninhibited air currents across the skin/);
   assert.equal(page.includes('minimal weak rice wine'), false);
   assert.equal(page.includes('Arterial &amp; Nervous Restraint'), false);
   assert.equal(page.includes('arterial elasticity'), false);
