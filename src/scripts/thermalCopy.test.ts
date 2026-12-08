@@ -123,6 +123,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /build robust immunity against sudden draughts/);
   assert.match(page, /wear loose, flowing attire to permit uninhibited air currents across the skin/);
   assert.match(page, /allowing free air circulation year-round/);
+  assert.match(page, /light bamboo structures/);
+  assert.equal(page.includes('frail bamboo'), false);
   assert.equal(page.includes('coldest nights'), false);
   assert.equal(page.includes('minimal weak rice wine'), false);
   assert.equal(page.includes('Arterial &amp; Nervous Restraint'), false);
