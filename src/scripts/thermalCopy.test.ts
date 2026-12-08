@@ -124,7 +124,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /wear loose, flowing attire to permit uninhibited air currents across the skin/);
   assert.match(page, /allowing free air circulation year-round/);
   assert.match(page, /light bamboo structures/);
-  assert.match(page, /and oiled-paper windows, allowing free air circulation year-round/);
+  assert.match(page, /light bamboo structures with sliding paper partitions and oiled-paper windows/);
+  assert.equal(page.includes('rooms divided by sliding paper partitions'), false);
   assert.equal(page.includes('window panes of oiled paper instead of glass'), false);
   assert.equal(page.includes('frail bamboo'), false);
   assert.equal(page.includes('coldest nights'), false);
