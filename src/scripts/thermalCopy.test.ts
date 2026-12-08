@@ -127,9 +127,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /Traditional Japanese housing relies on light bamboo structures with sliding paper partitions and oiled-paper windows/);
   assert.equal(page.includes('Hancock describes light bamboo'), false);
   assert.equal(page.includes('rooms divided by sliding paper partitions'), false);
-  assert.match(page, /Exposure to night air is actively practiced/);
-  assert.match(page, /walk barefoot through morning dew/);
-  assert.match(page, /sleep in thoroughly ventilated spaces/);
+  assert.match(page, /Exposure to night air, walking barefoot through morning dew, and sleeping in thoroughly ventilated spaces are actively practiced/);
+  assert.equal(page.includes('Exposure to night air is actively practiced'), false);
   assert.equal(page.includes('ventilated rooms'), false);
   assert.equal(page.includes('pass through the grass'), false);
   assert.equal(page.includes('not treated as injurious'), false);
