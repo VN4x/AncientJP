@@ -28,6 +28,7 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.match(page, /Tokio alone housed nearly <strong class="text-white">900 public bathhouses<\/strong>, where citizens cleansed themselves multiple times daily/);
   assert.match(page, /large outdoor hogsheads set in backyards/);
   assert.equal(page.includes('Meiji Tokio maintained nearly'), false);
+  assert.match(page, /bathers remain immersed for approximately twenty minutes/);
   assert.match(page, /A near-boiling soak rapidly opens skin pores/);
   assert.match(page, /contracts the surface vasculature, tones the nervous system, closes the pores/);
   assert.equal(page.includes('contracts surface vasculature'), false);
