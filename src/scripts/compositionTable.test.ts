@@ -30,7 +30,8 @@ test('the composition opening names a near-boiling soak then a cold rinse', () =
   assert.match(page, /Rather than sudden fasting or synthetic compounds/);
   assert.match(page, /the <em>jiu-jitsu<\/em> life system/);
   assert.equal(page.includes('the traditional life system'), false);
-  assert.match(page, /functional fats/);
+  assert.match(page, /targeted rest, functional fats, sleep modification/);
+  assert.equal(page.includes('sleep architecture'), false);
   assert.equal(page.includes('functional lipids'), false);
   assert.equal(page.includes('synthetic stimulants'), false);
   assert.match(page, /gradual digestive workload shifts, and a near-boiling soak then a cold rinse or shower/);
