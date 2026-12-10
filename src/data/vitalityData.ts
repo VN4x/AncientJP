@@ -139,7 +139,7 @@ export const FOUR_PILLARS: Pillar[] = [
     title: 'Internal & External Hydropathy',
     subtitle: 'Cellular Flushing & Vascular Tempering',
     historicalPrinciple:
-      'Treats the intestinal tract like a drainage system requiring heavy daily flushing (one gallon of pure water), paired with a 20-minute near-boiling soak followed at once by a cold rinse or shower to contract surface vasculature and lock in vital heat.',
+      'Treats the intestinal tract like a drainage system requiring heavy daily flushing (one gallon of pure water) to eliminate cellular waste, metabolic exudate, and systemic impurities, paired with a 20-minute near-boiling soak followed at once by a cold rinse or shower to contract surface vasculature and lock in vital heat.',
     operationalPractice:
       'Drink 1 gallon (128 oz) cool spring or distilled water daily without syrups or ice; take a 20-minute near-boiling soak, then a cold rinse or shower.',
     contemporaryLens:
