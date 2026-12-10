@@ -76,8 +76,8 @@ export const HERO_STATS: HeroStat[] = [
   },
   {
     value: 'NEARLY 900',
-    label: 'Public Bathhouses in Meiji Tokio',
-    detail: 'Urban infrastructure for multi-daily near-boiling soaks, each followed by a cold rinse or shower, for pore cleansing and vascular toning.',
+    label: 'Public Bathhouses in Tokio Alone',
+    detail: 'Tokio alone housed nearly 900, where citizens cleansed themselves multiple times daily. Each visit was a near-boiling soak followed by a cold rinse or shower.',
     accent: 'water',
   },
   {

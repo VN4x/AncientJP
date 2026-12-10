@@ -74,7 +74,11 @@ test('the home bathhouse stat follows each soak with a cold rinse or shower', ()
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /value: 'NEARLY 900'/);
   assert.equal(page.includes("'~900'"), false);
-  assert.match(page, /multi-daily near-boiling soaks, each followed by a cold rinse or shower/);
+  assert.match(page, /Public Bathhouses in Tokio Alone/);
+  assert.match(page, /citizens cleansed themselves multiple times daily/);
+  assert.match(page, /Each visit was a near-boiling soak followed by a cold rinse or shower/);
+  assert.equal(page.includes('Public Bathhouses in Meiji Tokio'), false);
+  assert.equal(page.includes('multi-daily near-boiling soaks'), false);
   assert.equal(page.includes('hot-to-cold thermal contrast bathing'), false);
 });
 
