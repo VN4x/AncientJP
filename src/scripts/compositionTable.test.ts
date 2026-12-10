@@ -28,6 +28,8 @@ test('the composition opening names a near-boiling soak then a cold rinse', () =
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   assert.match(page, /The human frame naturally adjusts its weight when physiological extremes—such as severe leanness or obesity—are addressed using natural, non-pharmacological methods/);
   assert.match(page, /Rather than sudden fasting or synthetic compounds/);
+  assert.match(page, /the <em>jiu-jitsu<\/em> life system/);
+  assert.equal(page.includes('the traditional life system'), false);
   assert.match(page, /functional fats/);
   assert.equal(page.includes('functional lipids'), false);
   assert.equal(page.includes('synthetic stimulants'), false);
