@@ -25,6 +25,9 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.match(page, /Immediate Cold Rinse or Shower/);
   assert.match(page, /STEP 01 · NEAR-BOILING SOAK/);
   assert.equal(page.includes('KAEN IMMERSION'), false);
+  assert.match(page, /Tokio alone housed nearly <strong class="text-white">900 public bathhouses<\/strong>, where citizens cleansed themselves multiple times daily/);
+  assert.match(page, /large outdoor hogsheads set in backyards/);
+  assert.equal(page.includes('Meiji Tokio maintained nearly'), false);
   assert.match(page, /A near-boiling soak rapidly opens skin pores/);
   assert.equal(page.includes('very hot water'), false);
   assert.match(page, /STEP 02 · COLD RINSE/);
