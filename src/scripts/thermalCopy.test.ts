@@ -116,6 +116,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /approximately one gallon of cool, pure water every 24 hours to ensure continuous physiological flushing/);
   assert.match(page, /About one gallon of cool, pure water every 24 hours/);
   assert.equal(page.includes('waking to evening'), false);
+  assert.match(page, /long beds of clean sand or distilled water is strictly required/);
+  assert.equal(page.includes('sand—or distilled water—'), false);
   assert.equal(page.includes('alimentary canal'), false);
   assert.match(page, /to prevent cardiovascular strain and maintain nervous equilibrium/);
   assert.match(page, /a few light whiffs from a tiny pipe bowl \(10 to 15 small smokes daily, totaling less than the tobacco of two standard cigars\)/);
