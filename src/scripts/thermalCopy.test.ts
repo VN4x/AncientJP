@@ -170,6 +170,7 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.equal(page.includes('pure, unflavored water'), false);
   assert.equal(page.includes('Cool enough to be palatable, never frigid'), false);
   assert.equal(page.includes('induce visceral spasms'), false);
+  assert.match(page, /These rigorous hydration and environmental practices establish the necessary physiological leverage to actively sculpt and manipulate target body composition/);
 });
 
 test('the origins water note follows the soak with a cold rinse or shower', () => {
