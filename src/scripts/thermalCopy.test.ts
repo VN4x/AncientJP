@@ -186,6 +186,8 @@ test('the origins skin card follows the soak with a cold rinse or shower', () =>
   const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
   assert.match(page, /A near-boiling soak opens the pores/);
   assert.match(page, /The cold rinse or shower that follows/);
+  assert.match(page, /prevents post-bath enervation/);
+  assert.equal(page.includes('enervation of prolonged heat'), false);
   assert.equal(page.includes('A hot soak opens'), false);
   assert.equal(page.includes('cold shock that follows'), false);
 });
