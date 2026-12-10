@@ -27,6 +27,8 @@ test('the composition table keeps an inactive column readable without opacity-40
 test('the composition opening names a near-boiling soak then a cold rinse', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   assert.match(page, /The human frame naturally adjusts its weight when physiological extremes—such as severe leanness or obesity—are addressed using natural, non-pharmacological methods/);
+  assert.match(page, /Rather than sudden fasting or synthetic compounds/);
+  assert.equal(page.includes('synthetic stimulants'), false);
   assert.match(page, /gradual digestive workload shifts, and a near-boiling soak then a cold rinse or shower/);
   assert.equal(page.includes('thermal contrast'), false);
 });
