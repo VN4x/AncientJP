@@ -84,7 +84,8 @@ test('the external conditioning tier names a near-boiling soak then a cold rinse
 test('the hydropathy pillar follows the soak with a cold rinse or shower', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /20-minute near-boiling soak followed at once by a cold rinse or shower/);
-  assert.match(page, /The jiu-jitsu philosophy treats the internal intestinal tract like a drainage system/);
+  assert.match(page, /The jiu-jitsu philosophy treats the internal intestinal tract like a drainage system that requires heavy daily flushing/);
+  assert.equal(page.includes('drainage system requiring heavy daily flushing'), false);
   assert.equal(page.includes('Treats the internal intestinal tract'), false);
   assert.match(page, /heavy daily flushing \(one gallon of pure water\) to eliminate cellular waste, metabolic exudate, and systemic impurities/);
   assert.equal(page.includes('cold shock plunge'), false);
