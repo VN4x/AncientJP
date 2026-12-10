@@ -166,7 +166,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
 test('the origins water note follows the soak with a cold rinse or shower', () => {
   const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
   assert.match(page, /Near-boiling soak, then a cold rinse or shower/);
-  assert.match(page, /Nearly 900 public bathhouses in Tokio/);
+  assert.match(page, /Tokio alone housed nearly 900 public bathhouses, where citizens cleansed themselves multiple times daily/);
+  assert.equal(page.includes('Nearly 900 public bathhouses in Tokio'), false);
   assert.equal(page.includes('More than 900'), false);
   assert.equal(page.includes('then cold shock'), false);
 });
