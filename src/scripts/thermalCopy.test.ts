@@ -123,7 +123,8 @@ test('the hydropathy page follows the soak with a cold rinse or shower', () => {
   assert.match(page, /long beds of clean sand or distilled water is strictly required/);
   assert.match(page, /heavy daily flushing to eliminate cellular waste, metabolic exudate, and systemic impurities/);
   assert.match(page, /True cellular health and systemic detoxification require pure fluid intake paired with active exposure to natural atmospheric elements/);
-  assert.match(page, /The <em>jiu-jitsu<\/em> philosophy treats the internal intestinal tract like a drainage system/);
+  assert.match(page, /The <em>jiu-jitsu<\/em> philosophy treats the internal intestinal tract like a drainage system that requires heavy daily flushing/);
+  assert.equal(page.includes('drainage system requiring heavy daily flushing'), false);
   assert.equal(page.includes('Treating the internal intestinal tract'), false);
   assert.equal(page.includes('sand—or distilled water—'), false);
   assert.equal(page.includes('alimentary canal'), false);
