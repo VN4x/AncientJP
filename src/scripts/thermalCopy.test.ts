@@ -29,7 +29,8 @@ test('the thermal timer does not replace the near-boiling soak with 42–45 °C'
   assert.match(page, /large outdoor hogsheads set in backyards/);
   assert.equal(page.includes('Meiji Tokio maintained nearly'), false);
   assert.match(page, /A near-boiling soak rapidly opens skin pores/);
-  assert.match(page, /locks in body heat/);
+  assert.match(page, /closes the pores, prevents post-bath enervation, and locks in body heat/);
+  assert.equal(page.includes('closes pores,'), false);
   assert.equal(page.includes('locks in core body heat'), false);
   assert.equal(page.includes('very hot water'), false);
   assert.match(page, /STEP 02 · COLD RINSE/);
