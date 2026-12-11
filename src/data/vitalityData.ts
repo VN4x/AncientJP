@@ -375,7 +375,7 @@ export function mealsFor(season: string, goal: string): DayMeals {
       luncheon: null,
       dinner: {
         label: 'Meal 2 of 2 (Night-time Sedatives + Oil)',
-        shortLabel: 'MEAL 2 OF 2 (EVENING)',
+        shortLabel: 'NIGHT-TIME SEDATIVES',
         eyebrow: `${name} · MEAL 2 OF 2`,
         items: base.dinner,
       },

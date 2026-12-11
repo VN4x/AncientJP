@@ -275,7 +275,9 @@ test('the header section numbers stay at full opacity', () => {
 test('the leanness dinner row names the night-time sedative', () => {
   const meals = mealsFor('summer', 'leanness');
   assert.equal(meals.dinner.label, 'Meal 2 of 2 (Night-time Sedatives + Oil)');
+  assert.equal(meals.dinner.shortLabel, 'NIGHT-TIME SEDATIVES');
   assert.equal(meals.dinner.label.includes('Evening Sedative'), false);
+  assert.equal(meals.dinner.shortLabel.includes('EVENING'), false);
 });
 
 test('the maintain dinner row names the night-time sedative', () => {
