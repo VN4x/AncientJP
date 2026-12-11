@@ -325,6 +325,17 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the Nagasaki line names 30-to-40-pound baskets and three tablespoons of rice', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /carrying <strong class="text-white">30-to-40-pound baskets<\/strong> up ship gangways, maintained incredible physical output on minimal food volume/,
+  );
+  assert.match(page, /One woman completed her shift on just three heaping tablespoons of cooked rice/);
+  assert.equal(page.includes('30-to-40-pound coal baskets'), false);
+  assert.equal(page.includes('astonishingly compact food allocations'), false);
+});
+
 test('the seasonal intro matches seasonal dynamics rather than artificial indoor heating', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(
