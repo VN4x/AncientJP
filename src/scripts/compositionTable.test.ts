@@ -156,6 +156,13 @@ test('roadmap task p1-3 keeps hand-edge strikes light and says to stop', () => {
   assert.equal(/toughening/i.test(task.text), false);
 });
 
+test('roadmap task p2-1 stops at refined sugars', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p2-1');
+  assert.ok(task);
+  assert.match(task.text, /Eliminate land-animal meats, fluid milk mixed with tea, and refined sugars\./);
+  assert.equal(task.text.includes('completely'), false);
+});
+
 test('roadmap task p2-2 calls evening lettuce a sedative', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p2-2');
   assert.ok(task);
