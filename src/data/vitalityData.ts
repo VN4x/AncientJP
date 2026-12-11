@@ -311,7 +311,7 @@ export const SEASONAL_MENUS = {
     dinner: [
       'Steamed rice + fresh ocean fish',
       '2–3 vegetables: tomatoes, onions, carrots, radishes, celery, lettuce, turnips (uncooked or boiled), raw cabbage, or spinach',
-      'Finish with plain weak green tea',
+      'Ending with plain green tea',
     ],
   },
   winter: {
