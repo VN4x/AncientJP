@@ -172,7 +172,7 @@ export const NUTRITIONAL_PILLARS = {
     ],
   },
   aquatic: {
-    title: 'Aquatic Protein & Essential Marine Lipids',
+    title: 'Protein & Essential Fats (Aquatic Sources)',
     summary: 'Marine proteins provide essential amino acids and vital lipids without the metabolic strain associated with red meat.',
     preparations: [
       { name: 'Raw Fish', detail: 'Served clean or in a very mild pickle solution, preserving delicate natural enzymes.' },
