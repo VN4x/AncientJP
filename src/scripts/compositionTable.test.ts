@@ -331,6 +331,11 @@ test('the endurance line says Japanese troops outmarched Western regiments', () 
     page,
     /Japanese troops repeatedly outmarched Western regiments—including elite American forces—by fifty percent/,
   );
+  assert.match(
+    page,
+    /This superior stamina was accomplished despite the Japanese soldier’s smaller physical frame and reliance on simple commissary rations/,
+  );
+  assert.equal(page.includes('fifty percent on simple commissary rations'), false);
   assert.equal(page.includes('Japanese regiments repeatedly outmarched Western forces'), false);
   assert.equal(page.includes('elite American troops'), false);
 });
