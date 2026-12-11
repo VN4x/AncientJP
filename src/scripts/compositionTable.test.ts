@@ -272,6 +272,13 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the nutrition plate calls evening lettuce a sedative', () => {
+  const page = readFileSync(new URL('../components/NutritionVisuals.astro', import.meta.url), 'utf8');
+  assert.match(page, /evening lettuce as a sedative/);
+  assert.equal(page.includes('gentle sedative'), false);
+  assert.equal(page.includes('raw evening lettuce'), false);
+});
+
 test('the home nutrition card calls evening lettuce a sedative', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.match(page, /evening lettuce as a sedative/);
