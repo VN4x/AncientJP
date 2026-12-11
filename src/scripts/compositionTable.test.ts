@@ -325,6 +325,15 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the summer luncheon is a light intake of fruit, a little rice, or light fresh vegetables', () => {
+  const meals = mealsFor('summer', 'maintain');
+  assert.ok(meals.luncheon);
+  assert.deepEqual(meals.luncheon.items, [
+    'Light intake consisting of fresh fruit alone (or with a small quantity of rice), or light fresh vegetables',
+  ]);
+  assert.equal(meals.luncheon.items.includes('Or light fresh seasonal vegetables'), false);
+});
+
 test('the summer dinner vegetable list follows the book’s raw and boiled choices', () => {
   const meals = mealsFor('summer', 'maintain');
   const veg = meals.dinner.items.find((item) => item.startsWith('2 to 3 vegetables'));
