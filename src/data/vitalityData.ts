@@ -241,7 +241,7 @@ export const EXCLUSION_MATRIX: ExclusionItem[] = [
     tag: 'PROHIBITED COMBINATION',
     severity: 'Gastric Irritant',
     historicalRationale:
-      'Combining tea with milk is strictly prohibited. When tannic acid in tea interacts with the casein protein in milk, it forms a tough, leather-like chemical compound that irritates the stomach lining and impairs nutrient absorption.',
+      'Combining tea with milk is strictly prohibited. When tannic acid in tea interacts with the casein protein in milk, it forms a tough, leather-like chemical compound that severely irritates the stomach lining and impairs nutrient absorption.',
     modernBiochemistry:
       'Tea polyphenols (catechins such as EGCG and tannins) bind directly to milk casein micelles via hydrophobic and hydrogen bonding, altering polyphenol release kinetics—keeping weak green tea plain preserves crisp unbuffered catechin activity.',
   },

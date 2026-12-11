@@ -325,6 +325,15 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the tea-and-milk rationale says the compound severely irritates the stomach lining', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /it forms a tough, leather-like chemical compound that severely irritates the stomach lining and impairs nutrient absorption/,
+  );
+  assert.equal(page.includes('compound that irritates the stomach lining'), false);
+});
+
 test('the fluid-milk rationale says milk leaves inflammatory waste products in the system', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(
