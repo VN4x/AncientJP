@@ -274,8 +274,9 @@ test('the header section numbers stay at full opacity', () => {
 
 test('the botanical section heading says Night-time Sedatives', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
-  assert.match(page, /Raw Vegetables, Night-time Sedatives &amp; Boiled Fibers/);
+  assert.match(page, /Raw Vegetables, Night-time Sedatives &amp; Boiled Delicacies/);
   assert.equal(page.includes('Raw Enzymes'), false);
+  assert.equal(page.includes('Boiled Fibers'), false);
   assert.equal(page.includes('Evening Sedatives'), false);
 });
 
