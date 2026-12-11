@@ -193,6 +193,13 @@ test('roadmap task p3-2 opens the windows to establish night air', () => {
   assert.equal(task.text.includes('windows for full night-air'), false);
 });
 
+test('roadmap task p4-1 names Summer vs. Winter adjustments', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p4-1');
+  assert.ok(task);
+  assert.match(task.text, /Fully adopt seasonal menu schedules \(Summer vs\. Winter adjustments\)/);
+  assert.equal(/light hydration|thermogenic/.test(task.text), false);
+});
+
 test('roadmap task p3-3 uses Hancock’s three sleep figures', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-3');
   assert.ok(task);
