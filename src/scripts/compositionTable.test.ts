@@ -135,7 +135,8 @@ test('roadmap task p1-3 keeps hand-edge strikes light and says to stop', () => {
 test('roadmap task p2-2 calls evening lettuce a sedative', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p2-2');
   assert.ok(task);
-  assert.match(task.text, /evening lettuce as a sedative/);
+  assert.match(task.text, /Rice-and-Fish framework, incorporating raw onions, raw tomatoes, and evening lettuce as a sedative/);
+  assert.equal(task.text.includes('framework with raw onions'), false);
   assert.equal(task.text.includes('evening lettuce sedative'), false);
 });
 
