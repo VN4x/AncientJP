@@ -280,9 +280,11 @@ test('the commission note names athletic prowess beyond Western meat-eating popu
   );
   assert.match(page, /no material advantage would result from increasing physical size/);
   assert.match(page, /evaluated whether introducing meat would increase the height and weight of the population/);
+  assert.match(page, /After extensive investigation, it reported that no material advantage would result from increasing physical size, noting that meat was unnecessary/);
   assert.equal(page.includes('produced superior endurance'), false);
   assert.equal(page.includes('no material advantage would follow'), false);
   assert.equal(page.includes('raise height and weight'), false);
+  assert.equal(page.includes('confirming meat was unnecessary'), false);
 });
 
 test('the dried-fish line names highly concentrated protein for physical tasks', () => {
