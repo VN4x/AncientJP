@@ -132,6 +132,13 @@ test('roadmap task p1-3 keeps hand-edge strikes light and says to stop', () => {
   assert.equal(/toughening/i.test(task.text), false);
 });
 
+test('roadmap task p2-2 calls evening lettuce a sedative', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p2-2');
+  assert.ok(task);
+  assert.match(task.text, /evening lettuce as a sedative/);
+  assert.equal(task.text.includes('evening lettuce sedative'), false);
+});
+
 test('roadmap task p2-3 keeps the near-boiling immersion before the cold rinse', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p2-3');
   assert.ok(task);
