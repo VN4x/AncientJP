@@ -89,6 +89,7 @@ test('the practice callout titles hand-edge work as light strikes', () => {
   assert.match(page, /Light strikes · Phase 1/);
   assert.match(page, /Translating an ancient, discipline-heavy life framework into modern daily life requires a structured, phased approach/);
   assert.match(page, /Sudden, radical shifts in lifestyle can induce systemic shock/);
+  assert.match(page, /A systematic implementation schedule ensures a safe, highly effective transition toward maximum physical vitality/);
   assert.equal(page.includes('Sudden lifestyle overhauls trigger systemic shock'), false);
   assert.equal(page.includes('Supplemental Conditioning'), false);
   assert.match(page, /<h3[^>]*>Light Hand-Edge Strikes<\/h3>/);
