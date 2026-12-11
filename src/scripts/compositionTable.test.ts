@@ -34,7 +34,8 @@ test('the composition opening names a near-boiling soak then a cold rinse', () =
   assert.equal(page.includes('sleep architecture'), false);
   assert.equal(page.includes('functional lipids'), false);
   assert.equal(page.includes('synthetic stimulants'), false);
-  assert.match(page, /gradual digestive workload shifts, and a near-boiling soak then a cold rinse or shower/);
+  assert.match(page, /resistant physical work, and a near-boiling soak then a cold rinse or shower/);
+  assert.equal(page.includes('gradual digestive workload shifts'), false);
   assert.equal(page.includes('thermal contrast'), false);
 });
 
