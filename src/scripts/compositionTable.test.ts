@@ -289,6 +289,15 @@ test('the commission note names athletic prowess beyond Western meat-eating popu
   assert.equal(page.includes('confirming meat was unnecessary'), false);
 });
 
+test('the grain line names dense gluten complexes in wheat flour', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Unlike wheat flour, which contains dense gluten complexes, or heavy potatoes, rice digests smoothly without generating intestinal fermentation, gas, or visceral lethargy/,
+  );
+  assert.equal(page.includes('gluten-dense wheat flour'), false);
+});
+
 test('the dried-fish line names highly concentrated protein for physical tasks', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /offering highly concentrated protein for sustained physical tasks/);

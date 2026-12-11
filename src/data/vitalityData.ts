@@ -167,7 +167,7 @@ export const NUTRITIONAL_PILLARS = {
     summary: 'Boiled/steamed rice (prepared cleanly without sodden stirring) and toasted rice-flour pats/cakes.',
     points: [
       'Delivers clean, high-yield glycogen replenishment with minimal digestive expenditure.',
-      'Unlike gluten-dense wheat flour or heavy potatoes, rice digests smoothly without intestinal fermentation, gas, or visceral lethargy.',
+      'Unlike wheat flour, which contains dense gluten complexes, or heavy potatoes, rice digests smoothly without generating intestinal fermentation, gas, or visceral lethargy.',
       'Served as the sole march ration for elite samurai forces carrying small bags of rice on extended campaigns.',
     ],
   },
