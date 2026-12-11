@@ -272,6 +272,16 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the hot-boiled delicacies card keeps the fibers gentle on digestion', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  const start = page.indexOf("name: 'Hot-Boiled Delicacies'");
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 500);
+  assert.match(slice, /Reversing typical Western culinary habits, the hot boil or very mild pickle renders their fibrous structures gentle on the digestive tract/);
+  assert.equal(slice.includes('soft and effortless'), false);
+  assert.equal(slice.includes('raw-salad habits'), false);
+});
+
 test('the nutrition plate calls evening lettuce a sedative', () => {
   const page = readFileSync(new URL('../components/NutritionVisuals.astro', import.meta.url), 'utf8');
   assert.match(page, /evening lettuce as a sedative/);

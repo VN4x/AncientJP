@@ -206,7 +206,7 @@ export const NUTRITIONAL_PILLARS = {
         name: 'Hot-Boiled Delicacies',
         items: 'Cucumbers, radishes, and celery boiled hot or mildly pickled.',
         mechanism:
-          'Reversing Western raw-salad habits, boiling renders dense fibrous structures soft and effortless for the digestive tract.',
+          'Reversing typical Western culinary habits, the hot boil or very mild pickle renders their fibrous structures gentle on the digestive tract.',
         modernNote:
           'Gentle thermal softening hydrolyzes tough plant hemicellulose and pectin matrices, lowering mechanical work in sensitive stomachs.',
       },
