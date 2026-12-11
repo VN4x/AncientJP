@@ -332,6 +332,8 @@ test('the Nagasaki line names 30-to-40-pound baskets and three tablespoons of ri
     /carrying <strong class="text-white">30-to-40-pound baskets<\/strong> up ship gangways, maintained incredible physical output on minimal food volume/,
   );
   assert.match(page, /One woman completed her shift on just three heaping tablespoons of cooked rice/);
+  assert.match(page, /another worked on two raw tomatoes and a single thin rice cake/);
+  assert.match(page, /a working child sustained energy on two small rice cakes and an apple/);
   assert.equal(page.includes('30-to-40-pound coal baskets'), false);
   assert.equal(page.includes('astonishingly compact food allocations'), false);
 });
