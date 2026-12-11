@@ -123,6 +123,13 @@ test('the obesity sleep line uses Hancock’s ceiling', () => {
   assert.equal(/restricts sleep to/.test(slice), false);
 });
 
+test('roadmap task p1-2 eliminates ice-cold beverages', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p1-2');
+  assert.ok(task);
+  assert.match(task.text, /eliminate ice-cold beverages and fruit syrups/);
+  assert.equal(task.text.includes('ice-cold drinks'), false);
+});
+
 test('roadmap task p1-3 keeps hand-edge strikes light and says to stop', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p1-3');
   assert.ok(task);
