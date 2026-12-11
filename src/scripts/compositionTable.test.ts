@@ -325,6 +325,13 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the refined-sugar rationale says weak green tea is consistently consumed plain', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /Weak green tea is consistently consumed plain/);
+  assert.equal(page.includes('always consumed completely plain'), false);
+  assert.equal(page.includes('Weak green tea and pure spring water'), false);
+});
+
 test('the tea-and-milk rationale says the compound severely irritates the stomach lining', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(
