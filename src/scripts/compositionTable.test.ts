@@ -325,6 +325,13 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the winter dinner lists fish and hard-boiled eggs separately', () => {
+  const meals = mealsFor('winter', 'maintain');
+  assert.ok(meals.dinner.items.includes('Fish'));
+  assert.ok(meals.dinner.items.includes('Hard-boiled eggs'));
+  assert.equal(meals.dinner.items.includes('Ocean fish + hard-boiled eggs'), false);
+});
+
 test('the winter breakfast lists stewed fruit and hot weak green tea separately', () => {
   const meals = mealsFor('winter', 'maintain');
   assert.ok(meals.breakfast.items.includes('Stewed or dried fruit'));
