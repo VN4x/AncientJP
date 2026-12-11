@@ -203,7 +203,7 @@ export const NUTRITIONAL_PILLARS = {
           'Garden lettuce (Lactuca sativa) contains trace sesquiterpene lactones (lactucin and lactucopicrin) in its latex sap (lactucarium), studied for mild CNS-calming properties.',
       },
       {
-        name: 'Hot-Boiled Delicacies',
+        name: 'Boiled Delicacies',
         items: 'Cucumbers, radishes, and celery boiled hot or mildly pickled.',
         mechanism:
           'Reversing typical Western culinary habits, the hot boil or very mild pickle renders their fibrous structures gentle on the digestive tract.',

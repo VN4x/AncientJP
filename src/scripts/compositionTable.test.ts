@@ -305,12 +305,13 @@ test('the raw-enzyme card keeps the onion’s functional medicinal value', () =>
 
 test('the hot-boiled delicacies card keeps the fibers gentle on digestion', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
-  const start = page.indexOf("name: 'Hot-Boiled Delicacies'");
+  const start = page.indexOf("name: 'Boiled Delicacies'");
   assert.ok(start > 0);
   const slice = page.slice(start, start + 500);
   assert.match(slice, /Reversing typical Western culinary habits, the hot boil or very mild pickle renders their fibrous structures gentle on the digestive tract/);
   assert.equal(slice.includes('soft and effortless'), false);
   assert.equal(slice.includes('raw-salad habits'), false);
+  assert.equal(slice.includes('Hot-Boiled'), false);
 });
 
 test('the nutrition plate calls evening lettuce a sedative', () => {
