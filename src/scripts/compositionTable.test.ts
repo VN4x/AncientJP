@@ -327,7 +327,9 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
 
 test('the refined-sugar rationale says weak green tea is consistently consumed plain', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /Refined sugar is excluded because it masks the natural flavor profile of whole foods and disturbs blood glucose balance/);
   assert.match(page, /Weak green tea is consistently consumed plain/);
+  assert.equal(page.includes('Refined sugars and sweetened syrups'), false);
   assert.equal(page.includes('always consumed completely plain'), false);
   assert.equal(page.includes('Weak green tea and pure spring water'), false);
 });

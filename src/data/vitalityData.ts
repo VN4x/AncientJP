@@ -251,7 +251,7 @@ export const EXCLUSION_MATRIX: ExclusionItem[] = [
     tag: 'ZERO TOLERANCE',
     severity: 'Glycemic Instability',
     historicalRationale:
-      'Refined sugars and sweetened syrups mask the natural flavor profile of whole foods and disturb blood glucose balance. Weak green tea is consistently consumed plain.',
+      'Refined sugar is excluded because it masks the natural flavor profile of whole foods and disturbs blood glucose balance. Weak green tea is consistently consumed plain.',
     modernBiochemistry:
       'Eliminating liquid fructose/sucrose prevents sharp glycemic spikes, reactive hypoglycemia, and oxidative metabolic stress—keeping energy flat and steady.',
   },
