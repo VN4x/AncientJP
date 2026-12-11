@@ -137,6 +137,16 @@ test('roadmap task p1-2 eliminates ice-cold beverages', () => {
   assert.equal(task.text.includes('ice-cold drinks'), false);
 });
 
+test('roadmap task p1-4 makes breakfast consist exclusively of the morning foods', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p1-4');
+  assert.ok(task);
+  assert.match(
+    task.text,
+    /Transition breakfast to consist exclusively of fresh fruit, steamed rice, cooked fresh fish, and plain weak green tea/,
+  );
+  assert.equal(task.text.includes('breakfast exclusively to'), false);
+});
+
 test('roadmap task p1-3 keeps hand-edge strikes light and says to stop', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p1-3');
   assert.ok(task);
