@@ -325,6 +325,16 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the endurance line says Japanese troops outmarched Western regiments', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Japanese troops repeatedly outmarched Western regiments—including elite American forces—by fifty percent/,
+  );
+  assert.equal(page.includes('Japanese regiments repeatedly outmarched Western forces'), false);
+  assert.equal(page.includes('elite American troops'), false);
+});
+
 test('the winter luncheon ends with green tea', () => {
   const meals = mealsFor('winter', 'maintain');
   assert.ok(meals.luncheon);
