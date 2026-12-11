@@ -193,6 +193,16 @@ test('roadmap task p3-2 opens the windows to establish night air', () => {
   assert.equal(task.text.includes('windows for full night-air'), false);
 });
 
+test('roadmap task p4-3 keeps composure and mental temperance', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p4-3');
+  assert.ok(task);
+  assert.match(
+    task.text,
+    /Maintain complete emotional composure and mental temperance under all physical and environmental stresses/,
+  );
+  assert.equal(/Uphold the "Even Temper" rule/.test(task.text), false);
+});
+
 test('roadmap task p4-1 names Summer vs. Winter adjustments', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p4-1');
   assert.ok(task);

@@ -519,7 +519,7 @@ export const INTEGRATION_PHASES: IntegrationPhase[] = [
     tasks: [
       { id: 'p4-1', text: 'Fully adopt seasonal menu schedules (Summer vs. Winter adjustments).' },
       { id: 'p4-2', text: 'Practice agility, safe falling, and rapid rising drills (mule kicks, pole catching, side-rolling).' },
-      { id: 'p4-3', text: 'Uphold the "Even Temper" rule—complete emotional composure under all physical and environmental stresses.' },
+      { id: 'p4-3', text: 'Maintain complete emotional composure and mental temperance under all physical and environmental stresses.' },
     ],
   },
 ];
