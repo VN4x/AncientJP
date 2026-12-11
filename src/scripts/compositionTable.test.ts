@@ -278,7 +278,9 @@ test('the commission note names athletic prowess beyond Western meat-eating popu
     page,
     /the traditional rice-and-fish diet produced athletic prowess and physical endurance far exceeding that of Western meat-eating populations/,
   );
+  assert.match(page, /no material advantage would result from increasing physical size/);
   assert.equal(page.includes('produced superior endurance'), false);
+  assert.equal(page.includes('no material advantage would follow'), false);
 });
 
 test('the dried-fish line names highly concentrated protein for physical tasks', () => {
