@@ -43,6 +43,7 @@ test('the composition opening names a near-boiling soak then a cold rinse', () =
 test('the obesity protocol paragraph keeps the soak before the cold', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   assert.match(page, /To reduce excess adipose tissue without causing systemic shock/);
+  assert.match(page, /Establishing an optimal, well-balanced body composition lays the operational groundwork for seamlessly integrating these ancient disciplines into modern daily routines/);
   assert.match(page, /Gradual Workload Reduction/);
   assert.equal(page.includes('Gradual Workload Taper'), false);
   assert.match(page, /The <em>jiu-jitsu<\/em> system treats the stomach as an organ requiring balanced exercise like a skeletal muscle/);
