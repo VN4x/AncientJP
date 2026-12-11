@@ -281,7 +281,7 @@ test('the raw-enzyme card keeps the onion’s functional medicinal value', () =>
     slice,
     /Japanese physical culture contends that heat destroys their functional medicinal value and active enzymes/,
   );
-  assert.match(slice, /Tomatoes, carrots, raw cabbage, and raw onions/);
+  assert.match(slice, /Tomatoes, carrots, raw cabbage, and raw onions, consumed regularly throughout the week/);
   assert.equal(/destroys their medicinal value/.test(slice), false);
   assert.equal(slice.includes('strictly uncooked onions'), false);
 });

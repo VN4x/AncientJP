@@ -188,7 +188,7 @@ export const NUTRITIONAL_PILLARS = {
     cards: [
       {
         name: 'Raw Enzyme Vegetables',
-        items: 'Tomatoes, carrots, raw cabbage, and raw onions.',
+        items: 'Tomatoes, carrots, raw cabbage, and raw onions, consumed regularly throughout the week.',
         mechanism:
           'Onions are never cooked: Japanese physical culture contends that heat destroys their functional medicinal value and active enzymes.',
         modernNote:
