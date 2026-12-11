@@ -166,7 +166,7 @@ export const NUTRITIONAL_PILLARS = {
     title: 'Grain Engine: Rice as Clean Fuel',
     summary: 'Boiled/steamed rice (prepared cleanly without sodden stirring) and toasted rice-flour pats/cakes.',
     points: [
-      'Delivers clean, high-yield glycogen replenishment with minimal digestive expenditure.',
+      'Rice provides an exceptionally clean, high-yield carbohydrate.',
       'Unlike wheat flour, which contains dense gluten complexes, or heavy potatoes, rice digests smoothly without generating intestinal fermentation, gas, or visceral lethargy.',
       'It served as the sole march ration for elite samurai forces, who carried small bags of rice on long campaigns to deliver sustained glycogen replenishment with minimal digestive expenditure.',
     ],

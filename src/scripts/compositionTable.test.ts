@@ -307,6 +307,12 @@ test('the march-ration line names long campaigns and sustained glycogen replenis
   assert.equal(page.includes('extended campaigns'), false);
 });
 
+test('the opening grain point names an exceptionally clean, high-yield carbohydrate', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /Rice provides an exceptionally clean, high-yield carbohydrate/);
+  assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
+});
+
 test('the dried-fish line names highly concentrated protein for physical tasks', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /offering highly concentrated protein for sustained physical tasks/);
