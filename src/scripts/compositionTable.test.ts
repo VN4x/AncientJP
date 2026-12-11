@@ -325,6 +325,12 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the aquatic card kicker uses the book heading', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(page, /02 \/\/ Protein &amp; Essential Fats \(Aquatic Sources\)/);
+  assert.equal(page.includes('Aquatic Protein &amp; Lipids'), false);
+});
+
 test('the aquatic title uses the book heading for essential fats', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /Protein & Essential Fats \(Aquatic Sources\)/);
