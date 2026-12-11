@@ -272,6 +272,15 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the night-time sedative card uses the book heading', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  const start = page.indexOf('botanical:');
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 1200);
+  assert.match(slice, /name: 'Night-time Sedatives'/);
+  assert.equal(slice.includes("name: 'Evening Lettuce Sedative'"), false);
+});
+
 test('the raw-enzyme card keeps the onion’s functional medicinal value', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   const start = page.indexOf("name: 'Raw Enzyme Vegetables'");

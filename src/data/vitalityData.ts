@@ -195,7 +195,7 @@ export const NUTRITIONAL_PILLARS = {
           'Modern food chemistry confirms slicing raw onions activates heat-labile alliinase-family enzymes that rapidly generate bioactive sulfur thiosulfinates—compounds halted by cooking.',
       },
       {
-        name: 'Evening Lettuce Sedative',
+        name: 'Night-time Sedatives',
         items: 'Raw lettuce consumed specifically during evening meals.',
         mechanism:
           'Acts as a natural sedative to calm the nervous system and promote deep, restorative sleep.',
