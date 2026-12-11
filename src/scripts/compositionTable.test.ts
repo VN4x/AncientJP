@@ -272,6 +272,12 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the dried-fish line names highly concentrated protein for physical tasks', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /offering highly concentrated protein for sustained physical tasks/);
+  assert.equal(page.includes('concentrated protein for sustained physical work'), false);
+});
+
 test('the leanness dinner row names the night-time sedative', () => {
   const meals = mealsFor('summer', 'leanness');
   assert.equal(meals.dinner.label, 'Meal 2 of 2 (Night-time Sedatives + Oil)');

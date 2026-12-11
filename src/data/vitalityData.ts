@@ -177,7 +177,7 @@ export const NUTRITIONAL_PILLARS = {
     preparations: [
       { name: 'Raw Fish', detail: 'Served clean or in a very mild pickle solution, preserving delicate natural enzymes.' },
       { name: 'Boiled Fish', detail: 'Prepared simply with salt, preserving organic mineral ratios and structural integrity.' },
-      { name: 'Dried Fish', detail: 'Served over rice or eaten directly, offering concentrated protein for sustained physical work.' },
+      { name: 'Dried Fish', detail: 'Served over rice or eaten directly, offering highly concentrated protein for sustained physical tasks.' },
       { name: 'Broiled Fish', detail: 'Accompanied occasionally by melted butter in wealthier households.' },
     ],
     commissionNote:
