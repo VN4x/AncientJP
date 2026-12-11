@@ -85,8 +85,9 @@ test('the leanness protocol uses Hancock’s floor of at least 10 hours', () => 
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   const start = page.indexOf('Rest &amp; Skin Respiration');
   assert.ok(start > 0);
-  const slice = page.slice(start, start + 400);
+  const slice = page.slice(start, start + 500);
   assert.match(slice, /at least 10 hours/);
+  assert.match(slice, /allowing skin respiration/);
   assert.equal(/minimum of/.test(slice), false);
 });
 
