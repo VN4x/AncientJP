@@ -309,7 +309,7 @@ export const SEASONAL_MENUS = {
     breakfast: ['Fresh seasonal fruit', 'Small bowl of steamed rice', 'A modest portion of cooked fresh fish', 'A bowl of weak green tea'],
     luncheon: ['Fresh fruit alone (or small quantity of rice)', 'Or light fresh seasonal vegetables'],
     dinner: [
-      'Steamed rice + fresh ocean fish',
+      'Steamed rice paired with fresh fish',
       '2–3 vegetables: tomatoes, onions, carrots, radishes, celery, lettuce, turnips (uncooked or boiled), raw cabbage, or spinach',
       'Ending with plain green tea',
     ],
