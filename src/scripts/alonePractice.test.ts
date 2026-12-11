@@ -90,6 +90,12 @@ test('the Even Temper account has the prince call and the troop follow at once',
   assert.match(page, /Instantly, his entire troop followed him over the edge without a moment of hesitation, fear, or panic/);
   assert.equal(page.includes('shouted “Follow me!”'), false);
   assert.equal(page.includes('without stopping to question the order'), false);
+  assert.match(
+    page,
+    /This supreme composure—instilled through <em>jiu-jitsu<\/em> training—protects the cardiovascular system, preserves nervous force, and maintains absolute clarity during physical exertion/,
+  );
+  assert.equal(page.includes('Autonomic Shield'), false);
+  assert.equal(page.includes('catecholamine'), false);
 });
 
 test('the practice callout titles hand-edge work as light strikes', () => {
