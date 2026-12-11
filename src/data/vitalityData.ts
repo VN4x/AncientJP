@@ -181,7 +181,7 @@ export const NUTRITIONAL_PILLARS = {
       { name: 'Broiled Fish', detail: 'Accompanied occasionally by melted butter in wealthier households.' },
     ],
     commissionNote:
-      '1899 Imperial Commission: Appointed by the Emperor, the commission evaluated whether introducing meat would increase the height and weight of the population. After extensive investigation, it reported that no material advantage would result from increasing physical size, noting that meat was unnecessary and that the traditional rice-and-fish diet produced athletic prowess and physical endurance far exceeding that of Western meat-eating populations.',
+      'The physiological rationale for prioritizing marine protein over land animals was confirmed in 1899, when an Imperial Commission appointed by the Emperor evaluated whether introducing meat would increase the height and weight of the population. After extensive investigation, the commission reported that no material advantage would result from increasing physical size, noting that meat was unnecessary and that the traditional rice-and-fish diet produced athletic prowess and physical endurance far exceeding that of Western meat-eating populations.',
   },
   botanical: {
     title: 'Vegetable & Botanical Dynamics',

@@ -279,8 +279,10 @@ test('the commission note names athletic prowess beyond Western meat-eating popu
     /the traditional rice-and-fish diet produced athletic prowess and physical endurance far exceeding that of Western meat-eating populations/,
   );
   assert.match(page, /no material advantage would result from increasing physical size/);
+  assert.match(page, /The physiological rationale for prioritizing marine protein over land animals was confirmed in 1899/);
   assert.match(page, /evaluated whether introducing meat would increase the height and weight of the population/);
-  assert.match(page, /After extensive investigation, it reported that no material advantage would result from increasing physical size, noting that meat was unnecessary/);
+  assert.match(page, /After extensive investigation, the commission reported that no material advantage would result from increasing physical size, noting that meat was unnecessary/);
+  assert.equal(page.includes('it reported that no material advantage'), false);
   assert.equal(page.includes('produced superior endurance'), false);
   assert.equal(page.includes('no material advantage would follow'), false);
   assert.equal(page.includes('raise height and weight'), false);
