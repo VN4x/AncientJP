@@ -272,6 +272,12 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the leanness dinner row names the night-time sedative', () => {
+  const meals = mealsFor('summer', 'leanness');
+  assert.equal(meals.dinner.label, 'Meal 2 of 2 (Night-time Sedatives + Oil)');
+  assert.equal(meals.dinner.label.includes('Evening Sedative'), false);
+});
+
 test('the maintain dinner row names the night-time sedative', () => {
   const maintain = mealsFor('summer', 'maintain');
   const obesity = mealsFor('summer', 'obesity');
