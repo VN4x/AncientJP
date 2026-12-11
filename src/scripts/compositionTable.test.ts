@@ -336,6 +336,10 @@ test('the Nagasaki line names 30-to-40-pound baskets and three tablespoons of ri
   assert.match(page, /a working child sustained energy on two small rice cakes and an apple/);
   assert.match(
     page,
+    /The operational viability of this low-volume, high-yield nutritional system is clearly illustrated by historical manual laborer profiles observed by H\. Irving Hancock in Japanese ports/,
+  );
+  assert.match(
+    page,
     /High physical output is achieved not by overeating, but by eating unburdening, highly digestible foods that minimize energy spent on visceral processing/,
   );
   assert.equal(page.includes('30-to-40-pound coal baskets'), false);
