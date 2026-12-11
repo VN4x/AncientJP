@@ -505,7 +505,7 @@ export const INTEGRATION_PHASES: IntegrationPhase[] = [
     title: 'Physical Resistance & Environmental Integration',
     themeColor: 'amber',
     tasks: [
-      { id: 'p3-1', text: 'Introduce daily resistant exercises ("The Struggle", wrist-to-wrist, back-to-back, leg resistance, spine-clasp) with a partner or self-resistance.' },
+      { id: 'p3-1', text: 'Introduce daily resistant exercises ("The Struggle", wrist-to-wrist, back-to-back, leg resistance, spine-clasp) with a practice partner or through self-resisting tension movements.' },
       { id: 'p3-2', text: 'Open bedroom windows for full night-air ventilation; wear loose-fitting attire to promote skin aeration.' },
       { id: 'p3-3', text: 'Adjust sleep to the composition goal: at least 10 hours for leanness, not more than 5 or 6 hours for obesity reduction, and 7 or 8 hours for ordinary maintenance.' },
     ],

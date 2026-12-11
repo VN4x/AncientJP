@@ -179,6 +179,13 @@ test('roadmap task p2-3 keeps the near-boiling immersion before the cold rinse',
   assert.equal(/near-boiling hot soak|about 20 minutes|42–45/.test(task.text), false);
 });
 
+test('roadmap task p3-1 names a practice partner or self-resisting tension', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-1');
+  assert.ok(task);
+  assert.match(task.text, /with a practice partner or through self-resisting tension movements/);
+  assert.equal(/with a partner or self-resistance/.test(task.text), false);
+});
+
 test('roadmap task p3-3 uses Hancock’s three sleep figures', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-3');
   assert.ok(task);
