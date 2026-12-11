@@ -322,7 +322,7 @@ export const SEASONAL_MENUS = {
       'Stewed or dried fruit',
       'Hot weak green tea',
     ],
-    luncheon: ['Browned rice cakes or boiled rice', 'Stewed dried fruit', 'Hot plain green tea'],
+    luncheon: ['Browned rice cakes or boiled rice', 'Stewed dried fruit', 'Green tea'],
     dinner: [
       'Generous portion of boiled rice',
       'Fish',
