@@ -283,7 +283,10 @@ test('the maintain dinner row names the night-time sedative', () => {
   const obesity = mealsFor('summer', 'obesity');
   assert.equal(maintain.dinner.label, 'Dinner & Night-time Sedatives');
   assert.equal(obesity.dinner.label, 'Dinner & Night-time Sedatives');
+  assert.equal(maintain.dinner.shortLabel, 'NIGHT-TIME SEDATIVES');
+  assert.equal(obesity.dinner.shortLabel, 'NIGHT-TIME SEDATIVES');
   assert.equal(maintain.dinner.label.includes('Evening Lettuce Sedative'), false);
+  assert.equal(maintain.dinner.shortLabel.includes('DINNER + SEDATIVE'), false);
 });
 
 test('the botanical section heading says Night-time Sedatives', () => {
