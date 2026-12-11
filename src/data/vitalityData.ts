@@ -190,7 +190,7 @@ export const NUTRITIONAL_PILLARS = {
         name: 'Raw Enzyme Vegetables',
         items: 'Tomatoes, carrots, raw cabbage, and strictly uncooked onions.',
         mechanism:
-          'Onions are never cooked: Japanese physical culture holds that heat destroys their medicinal value and active enzymes.',
+          'Onions are never cooked: Japanese physical culture contends that heat destroys their functional medicinal value and active enzymes.',
         modernNote:
           'Modern food chemistry confirms slicing raw onions activates heat-labile alliinase-family enzymes that rapidly generate bioactive sulfur thiosulfinates—compounds halted by cooking.',
       },

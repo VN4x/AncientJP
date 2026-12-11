@@ -272,6 +272,18 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the raw-enzyme card keeps the onion’s functional medicinal value', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  const start = page.indexOf("name: 'Raw Enzyme Vegetables'");
+  assert.ok(start > 0);
+  const slice = page.slice(start, start + 450);
+  assert.match(
+    slice,
+    /Japanese physical culture contends that heat destroys their functional medicinal value and active enzymes/,
+  );
+  assert.equal(/destroys their medicinal value/.test(slice), false);
+});
+
 test('the hot-boiled delicacies card keeps the fibers gentle on digestion', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   const start = page.indexOf("name: 'Hot-Boiled Delicacies'");
