@@ -96,6 +96,7 @@ test('the Even Temper account has the prince call and the troop follow at once',
   );
   assert.equal(page.includes('Autonomic Shield'), false);
   assert.equal(page.includes('catecholamine'), false);
+  assert.match(page, /The historical <em>samurai<\/em> code demanded absolute emotional governance under extreme stress/);
 });
 
 test('the practice callout titles hand-edge work as light strikes', () => {
