@@ -325,6 +325,15 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the seasonal intro matches seasonal dynamics rather than artificial indoor heating', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /adjusting dietary volume, food composition, and thermal management strategies to match seasonal dynamics rather than relying on artificial indoor heating/,
+  );
+  assert.equal(page.includes('heavy artificial indoor heating'), false);
+});
+
 test('the refined-sugar rationale says weak green tea is consistently consumed plain', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /Refined sugar is excluded because it masks the natural flavor profile of whole foods and disturbs blood glucose balance/);
