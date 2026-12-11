@@ -90,6 +90,7 @@ test('the leanness protocol uses Hancock’s floor of at least 10 hours', () => 
   assert.match(slice, /allowing skin respiration/);
   assert.match(slice, /fully ventilated room/);
   assert.equal(slice.includes('thoroughly ventilated'), false);
+  assert.match(page, /To correct systemic under-weight conditions and build robust tissue mass/);
   assert.match(page, /Structured Two-Meal Schedule/);
   assert.equal(page.includes('Strict Two-Meal Schedule'), false);
   assert.match(page, /Nutritional augmentation operates on a strict two-meal-per-day schedule/);
