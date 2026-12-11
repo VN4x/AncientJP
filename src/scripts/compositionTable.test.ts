@@ -325,6 +325,12 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the land-meat rationale says meat leaves inflammatory waste products in the system', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /leave inflammatory waste products in the system/);
+  assert.equal(page.includes('generate inflammatory waste exudate'), false);
+});
+
 test('the aquatic card kicker uses the book heading', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(page, /02 \/\/ Protein &amp; Essential Fats \(Aquatic Sources\)/);

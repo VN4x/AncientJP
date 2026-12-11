@@ -221,7 +221,7 @@ export const EXCLUSION_MATRIX: ExclusionItem[] = [
     tag: 'STRICT EXCLUSION',
     severity: 'High Visceral Burden',
     historicalRationale:
-      'Excluded because heavy animal flesh and fats overload the digestive organs, slow visceral transit time, generate inflammatory waste exudate, and divert oxygenated blood away from active neuromuscular tissue.',
+      'Excluded because heavy animal flesh and fats overload the digestive organs, slow visceral transit time, leave inflammatory waste products in the system, and divert oxygenated blood away from active neuromuscular tissue.',
     modernBiochemistry:
       'High-fat red meats delay gastric emptying and increase post-prandial lipemia; shifting protein toward lean marine fish provides omega-3 EPA/DHA and complete amino acids with lighter gastric demand.',
   },
