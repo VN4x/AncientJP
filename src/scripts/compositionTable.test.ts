@@ -313,6 +313,12 @@ test('the grain summary says the rice is prepared carefully without sodden stirr
   assert.equal(page.includes('prepared cleanly without sodden stirring'), false);
 });
 
+test('the grain summary says the rice is compressed into toasted rice-flour pats and cakes', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /or compressed into toasted rice-flour pats and cakes/);
+  assert.equal(page.includes('toasted rice-flour pats/cakes'), false);
+});
+
 test('the opening grain point names an exceptionally clean, high-yield carbohydrate', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /Rice provides an exceptionally clean, high-yield carbohydrate/);
