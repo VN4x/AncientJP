@@ -45,6 +45,8 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.match(page, /To reduce excess adipose tissue without causing systemic shock/);
   assert.match(page, /Gradual Workload Reduction/);
   assert.equal(page.includes('Gradual Workload Taper'), false);
+  assert.match(page, /The <em>jiu-jitsu<\/em> system treats the stomach as an organ requiring balanced exercise like a skeletal muscle/);
+  assert.equal(page.includes('Because the stomach is treated'), false);
   const start = page.indexOf('Near-boiling soak, then cold');
   assert.ok(start > 0);
   const slice = page.slice(start, start + 800);
