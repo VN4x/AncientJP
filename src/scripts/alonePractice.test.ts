@@ -87,6 +87,7 @@ test('the alone day order shows the throat and jaw limit', () => {
 test('the practice callout titles hand-edge work as light strikes', () => {
   const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
   assert.match(page, /Light strikes · Phase 1/);
+  assert.match(page, /Translating an ancient, discipline-heavy life framework into modern daily life requires a structured, phased approach/);
   assert.equal(page.includes('Supplemental Conditioning'), false);
   assert.match(page, /<h3[^>]*>Light Hand-Edge Strikes<\/h3>/);
   assert.match(page, /description="[^"]*light hand-edge strikes, and all 7 Foundational Movement protocols\."/);
