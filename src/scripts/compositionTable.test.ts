@@ -136,7 +136,7 @@ test('roadmap task p2-3 keeps the near-boiling immersion before the cold rinse',
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p2-3');
   assert.ok(task);
   assert.match(task.text, /bathers remain immersed in near-boiling water for approximately twenty minutes/);
-  assert.match(task.text, /followed immediately by a cold rinse or shower/);
+  assert.match(task.text, /followed immediately by a cold rinse or shower to tone the vascular system/);
   assert.equal(/near-boiling hot soak|about 20 minutes|42–45/.test(task.text), false);
 });
 
