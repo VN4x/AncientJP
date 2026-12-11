@@ -356,7 +356,7 @@ export function mealsFor(season: string, goal: string): DayMeals {
         items: OBESITY_MEALS.luncheon,
       },
       dinner: {
-        label: 'Dinner & Evening Lettuce Sedative',
+        label: 'Dinner & Night-time Sedatives',
         shortLabel: 'DINNER + SEDATIVE',
         eyebrow: `${name} · DINNER`,
         items: OBESITY_MEALS.dinner,
@@ -396,7 +396,7 @@ export function mealsFor(season: string, goal: string): DayMeals {
       items: base.luncheon,
     },
     dinner: {
-      label: dinnerIsSedative ? 'Dinner & Evening Lettuce Sedative' : 'Dinner',
+      label: dinnerIsSedative ? 'Dinner & Night-time Sedatives' : 'Dinner',
       shortLabel: dinnerIsSedative ? 'DINNER + SEDATIVE' : 'DINNER',
       eyebrow: `${name} · DINNER`,
       items: base.dinner,

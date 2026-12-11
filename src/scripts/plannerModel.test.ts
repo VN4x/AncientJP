@@ -22,7 +22,7 @@ import {
 const meals = {
   breakfast: { label: 'Breakfast (SUMMER)', items: ['Fresh seasonal fruit'] },
   luncheon: { label: 'Luncheon (Light Digestive Load)', items: ['Fresh fruit alone'] },
-  dinner: { label: 'Dinner & Evening Lettuce Sedative', items: ['Steamed rice'] },
+  dinner: { label: 'Dinner & Night-time Sedatives', items: ['Steamed rice'] },
 };
 
 function day(goal: string, includeDevBlock = false, drillIndex = 1) {

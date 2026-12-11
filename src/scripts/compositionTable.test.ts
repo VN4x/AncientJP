@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { COMPOSITION_TABLE, INTEGRATION_PHASES } from '../data/vitalityData.ts';
+import { COMPOSITION_TABLE, INTEGRATION_PHASES, mealsFor } from '../data/vitalityData.ts';
 
 test('the obesity bathing cell keeps the near-boiling soak before the cold', () => {
   const row = COMPOSITION_TABLE.find((item) => item.variable === 'Bathing Protocol');
@@ -270,6 +270,14 @@ test('the header section numbers stay at full opacity', () => {
   const page = readFileSync(new URL('../components/SiteHeader.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('opacity-55'), false);
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
+});
+
+test('the maintain dinner row names the night-time sedative', () => {
+  const maintain = mealsFor('summer', 'maintain');
+  const obesity = mealsFor('summer', 'obesity');
+  assert.equal(maintain.dinner.label, 'Dinner & Night-time Sedatives');
+  assert.equal(obesity.dinner.label, 'Dinner & Night-time Sedatives');
+  assert.equal(maintain.dinner.label.includes('Evening Lettuce Sedative'), false);
 });
 
 test('the botanical section heading says Night-time Sedatives', () => {
