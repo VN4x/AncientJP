@@ -325,6 +325,16 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the fluid-milk rationale says milk leaves inflammatory waste products in the system', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Excluded from the general maintenance diet due to its tendency to overload the digestive organs, slow visceral transit time, and leave inflammatory waste products in the system/,
+  );
+  assert.equal(page.includes('sluggish metabolic residue'), false);
+  assert.equal(page.includes('congest digestion'), false);
+});
+
 test('the land-meat rationale says meat leaves inflammatory waste products in the system', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /leave inflammatory waste products in the system/);

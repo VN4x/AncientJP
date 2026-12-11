@@ -231,7 +231,7 @@ export const EXCLUSION_MATRIX: ExclusionItem[] = [
     tag: 'CONTEXTUAL EXCLUSION',
     severity: 'Mucosa & Transit Slowdown',
     historicalRationale:
-      'Excluded from the general maintenance diet due to its tendency to congest digestion and leave sluggish metabolic residue—except as a targeted, temporary tissue-building intervention in severe Leanness Correction (where tolerated).',
+      'Excluded from the general maintenance diet due to its tendency to overload the digestive organs, slow visceral transit time, and leave inflammatory waste products in the system—except as a targeted, temporary tissue-building intervention in severe Leanness Correction (where tolerated).',
     modernBiochemistry:
       'Adult lactase non-persistence is historically widespread across East Asia, making fluid dairy a common trigger for fermentation and bloating unless specifically tolerated.',
   },
