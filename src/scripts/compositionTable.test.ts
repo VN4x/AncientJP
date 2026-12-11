@@ -335,6 +335,10 @@ test('the endurance line says Japanese troops outmarched Western regiments', () 
     page,
     /This superior stamina was accomplished despite the Japanese soldier’s smaller physical frame and reliance on simple commissary rations/,
   );
+  assert.match(
+    page,
+    /In the jiu-jitsu paradigm, dietary frugality directly drives physical stamina and structural strength/,
+  );
   assert.equal(page.includes('fifty percent on simple commissary rations'), false);
   assert.equal(page.includes('Japanese regiments repeatedly outmarched Western forces'), false);
   assert.equal(page.includes('elite American troops'), false);

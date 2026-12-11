@@ -65,7 +65,7 @@ export const HERO_STATS: HeroStat[] = [
   {
     value: '+50%',
     label: '1900 Allied Campaign Endurance',
-    detail: 'Japanese troops repeatedly outmarched Western regiments—including elite American forces—by fifty percent. This superior stamina was accomplished despite the Japanese soldier’s smaller physical frame and reliance on simple commissary rations.',
+    detail: 'Japanese troops repeatedly outmarched Western regiments—including elite American forces—by fifty percent. This superior stamina was accomplished despite the Japanese soldier’s smaller physical frame and reliance on simple commissary rations. In the jiu-jitsu paradigm, dietary frugality directly drives physical stamina and structural strength.',
     accent: 'fire',
   },
   {
