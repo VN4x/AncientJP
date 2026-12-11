@@ -325,6 +325,14 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the nutrition close says vitalization blends diet with fluid and environmental exposure', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /While proper nutritional balance maintains internal metabolic efficiency, complete physical vitalization requires blending these solid dietary habits with systemic fluid intake and elemental environmental exposures/,
+  );
+});
+
 test('the Nagasaki line names 30-to-40-pound baskets and three tablespoons of rice', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(
