@@ -272,6 +272,15 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the commission note names athletic prowess beyond Western meat-eating populations', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /the traditional rice-and-fish diet produced athletic prowess and physical endurance far exceeding that of Western meat-eating populations/,
+  );
+  assert.equal(page.includes('produced superior endurance'), false);
+});
+
 test('the dried-fish line names highly concentrated protein for physical tasks', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /offering highly concentrated protein for sustained physical tasks/);

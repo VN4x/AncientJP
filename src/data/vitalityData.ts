@@ -181,7 +181,7 @@ export const NUTRITIONAL_PILLARS = {
       { name: 'Broiled Fish', detail: 'Accompanied occasionally by melted butter in wealthier households.' },
     ],
     commissionNote:
-      '1899 Imperial Commission: Appointed by the Emperor to test whether introducing meat would raise height and weight, the commission concluded no material advantage would follow—confirming meat was unnecessary and the rice-and-fish diet produced superior endurance.',
+      '1899 Imperial Commission: Appointed by the Emperor to test whether introducing meat would raise height and weight, the commission concluded no material advantage would follow—confirming meat was unnecessary and the traditional rice-and-fish diet produced athletic prowess and physical endurance far exceeding that of Western meat-eating populations.',
   },
   botanical: {
     title: 'Vegetable & Botanical Dynamics',
