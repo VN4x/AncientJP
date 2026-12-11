@@ -42,6 +42,7 @@ test('the composition opening names a near-boiling soak then a cold rinse', () =
 
 test('the obesity protocol paragraph keeps the soak before the cold', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
+  assert.match(page, /To reduce excess adipose tissue without causing systemic shock/);
   const start = page.indexOf('Near-boiling soak, then cold');
   assert.ok(start > 0);
   const slice = page.slice(start, start + 800);
