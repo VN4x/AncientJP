@@ -594,6 +594,16 @@ test('the nutrition plate calls evening lettuce a sedative', () => {
   assert.equal(page.includes('effortless digestion'), false);
 });
 
+test('the home contrast calls bulk without clean digestion an encumbrance', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Muscular bulk without clean digestion and efficient cellular respiration is viewed as an encumbrance rather than a functional asset/,
+  );
+  assert.equal(page.includes('Muscular mass without clean digestion'), false);
+  assert.equal(page.includes('becomes an encumbrance'), false);
+});
+
 test('the home nutrition card calls evening lettuce a sedative', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.match(page, /evening lettuce as a sedative/);
