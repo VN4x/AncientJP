@@ -306,7 +306,7 @@ const OBESITY_MEALS = {
 
 export const SEASONAL_MENUS = {
   summer: {
-    breakfast: ['Fresh seasonal fruit', 'Small bowl of steamed rice', 'A modest portion of cooked fresh fish', 'Plain weak green tea'],
+    breakfast: ['Fresh seasonal fruit', 'Small bowl of steamed rice', 'A modest portion of cooked fresh fish', 'A bowl of weak green tea'],
     luncheon: ['Fresh fruit alone (or small quantity of rice)', 'Or light fresh seasonal vegetables'],
     dinner: [
       'Steamed rice + fresh ocean fish',
