@@ -272,6 +272,12 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the botanical section heading says Night-time Sedatives', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(page, /Raw Enzymes, Night-time Sedatives &amp; Boiled Fibers/);
+  assert.equal(page.includes('Evening Sedatives'), false);
+});
+
 test('the night-time sedative card uses the book heading', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   const start = page.indexOf('botanical:');
