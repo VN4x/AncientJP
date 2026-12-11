@@ -325,6 +325,15 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the aquatic summary names marine proteins and vital lipids', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Marine proteins provide essential amino acids and vital lipids without the metabolic strain associated with red meat/,
+  );
+  assert.equal(page.includes('Ocean fish supplies vital amino acids'), false);
+});
+
 test('the dried-fish line names highly concentrated protein for physical tasks', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /offering highly concentrated protein for sustained physical tasks/);
