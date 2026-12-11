@@ -291,7 +291,7 @@ test('the night-time sedative card uses the book heading', () => {
 
 test('the raw-enzyme card keeps the onion’s functional medicinal value', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
-  const start = page.indexOf("name: 'Raw Enzyme Vegetables'");
+  const start = page.indexOf("name: 'Raw Vegetables'");
   assert.ok(start > 0);
   const slice = page.slice(start, start + 450);
   assert.match(
@@ -301,6 +301,7 @@ test('the raw-enzyme card keeps the onion’s functional medicinal value', () =>
   assert.match(slice, /Tomatoes, carrots, raw cabbage, and raw onions, consumed regularly throughout the week/);
   assert.equal(/destroys their medicinal value/.test(slice), false);
   assert.equal(slice.includes('strictly uncooked onions'), false);
+  assert.equal(slice.includes('Raw Enzyme Vegetables'), false);
 });
 
 test('the hot-boiled delicacies card keeps the fibers gentle on digestion', () => {
