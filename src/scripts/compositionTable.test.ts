@@ -186,6 +186,13 @@ test('roadmap task p3-1 names a practice partner or self-resisting tension', () 
   assert.equal(/with a partner or self-resistance/.test(task.text), false);
 });
 
+test('roadmap task p3-2 opens the windows to establish night air', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-2');
+  assert.ok(task);
+  assert.match(task.text, /Open bedroom windows to establish full night-air ventilation/);
+  assert.equal(task.text.includes('windows for full night-air'), false);
+});
+
 test('roadmap task p3-3 uses Hancock’s three sleep figures', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-3');
   assert.ok(task);
