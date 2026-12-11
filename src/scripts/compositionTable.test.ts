@@ -112,9 +112,12 @@ test('the obesity sleep line uses Hancock’s ceiling', () => {
   const page = readFileSync(new URL('../pages/composition.astro', import.meta.url), 'utf8');
   const start = page.indexOf('Sleep &amp; Exertion Adjustment');
   assert.ok(start > 0);
-  const slice = page.slice(start, start + 500);
+  const slice = page.slice(start, start + 700);
   assert.match(slice, /not more than 5 or 6 hours/);
   assert.match(slice, /not a standing bedtime/);
+  assert.match(slice, /increase in waking hours naturally elevates metabolic expenditure/);
+  assert.match(slice, /escalated resistant physical exertion/);
+  assert.equal(slice.includes('added waking time goes to resistant physical work'), false);
   assert.equal(page.includes('Sleep &amp; Exertion Shift'), false);
   assert.equal(/restricts sleep to/.test(slice), false);
 });
