@@ -164,7 +164,7 @@ export const FOUR_PILLARS: Pillar[] = [
 export const NUTRITIONAL_PILLARS = {
   grain: {
     title: 'Grain Engine: Rice as Clean Fuel',
-    summary: 'Boiled/steamed rice (prepared cleanly without sodden stirring) and toasted rice-flour pats/cakes.',
+    summary: 'Boiled/steamed rice (prepared carefully without sodden stirring) and toasted rice-flour pats/cakes.',
     points: [
       'Rice provides an exceptionally clean, high-yield carbohydrate.',
       'Unlike wheat flour, which contains dense gluten complexes, or heavy potatoes, rice digests smoothly without generating intestinal fermentation, gas, or visceral lethargy.',
