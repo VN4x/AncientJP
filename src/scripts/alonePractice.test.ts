@@ -84,6 +84,14 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(page.slice(orderAt, limitAt + 40), /company === 'alone'/);
 });
 
+test('the Even Temper account has the prince call and the troop follow at once', () => {
+  const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
+  assert.match(page, /The prince calmly looked down the precipice, called “Follow me!”, and leaped to his death/);
+  assert.match(page, /Instantly, his entire troop followed him over the edge without a moment of hesitation, fear, or panic/);
+  assert.equal(page.includes('shouted “Follow me!”'), false);
+  assert.equal(page.includes('without stopping to question the order'), false);
+});
+
 test('the practice callout titles hand-edge work as light strikes', () => {
   const page = readFileSync(new URL('../pages/practice.astro', import.meta.url), 'utf8');
   assert.match(page, /Light strikes · Phase 1/);
