@@ -272,6 +272,12 @@ test('the header section numbers stay at full opacity', () => {
   assert.match(page, /stat-mono mr-1 text-\[10px\]">\{link\.tag\}/);
 });
 
+test('the home nutrition card calls evening lettuce a sedative', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(page, /evening lettuce as a sedative/);
+  assert.equal(page.includes('evening lettuce sedative'), false);
+});
+
 test('the home tier indexes use muted ink', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.equal(page.includes('text-white/40'), false);
