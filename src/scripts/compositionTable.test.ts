@@ -298,6 +298,15 @@ test('the grain line names dense gluten complexes in wheat flour', () => {
   assert.equal(page.includes('gluten-dense wheat flour'), false);
 });
 
+test('the march-ration line names long campaigns and sustained glycogen replenishment', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /It served as the sole march ration for elite samurai forces, who carried small bags of rice on long campaigns to deliver sustained glycogen replenishment with minimal digestive expenditure/,
+  );
+  assert.equal(page.includes('extended campaigns'), false);
+});
+
 test('the dried-fish line names highly concentrated protein for physical tasks', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /offering highly concentrated protein for sustained physical tasks/);

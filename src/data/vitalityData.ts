@@ -168,7 +168,7 @@ export const NUTRITIONAL_PILLARS = {
     points: [
       'Delivers clean, high-yield glycogen replenishment with minimal digestive expenditure.',
       'Unlike wheat flour, which contains dense gluten complexes, or heavy potatoes, rice digests smoothly without generating intestinal fermentation, gas, or visceral lethargy.',
-      'Served as the sole march ration for elite samurai forces carrying small bags of rice on extended campaigns.',
+      'It served as the sole march ration for elite samurai forces, who carried small bags of rice on long campaigns to deliver sustained glycogen replenishment with minimal digestive expenditure.',
     ],
   },
   aquatic: {
