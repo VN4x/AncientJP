@@ -329,7 +329,7 @@ export const SEASONAL_MENUS = {
       'Hard-boiled eggs',
       'Stewed dried fruit',
       'Additional rice cakes',
-      'Hot plain green tea',
+      'Hot green tea',
     ],
   },
 };
