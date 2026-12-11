@@ -495,7 +495,7 @@ export const INTEGRATION_PHASES: IntegrationPhase[] = [
     tasks: [
       { id: 'p2-1', text: 'Eliminate land-animal meats, fluid milk mixed with tea, and refined sugars completely.' },
       { id: 'p2-2', text: 'Transition lunch and dinner to the Rice-and-Fish framework with raw onions, raw tomatoes, and evening lettuce sedative.' },
-      { id: 'p2-3', text: 'Implement the dual-action bath protocol: a near-boiling hot soak (about 20 minutes) followed immediately by a cold rinse or shower.' },
+      { id: 'p2-3', text: 'Implement the dual-action bath protocol: bathers remain immersed in near-boiling water for approximately twenty minutes, followed immediately by a cold rinse or shower.' },
     ],
   },
   {

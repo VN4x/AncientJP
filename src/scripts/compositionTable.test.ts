@@ -132,6 +132,14 @@ test('roadmap task p1-3 keeps hand-edge strikes light and says to stop', () => {
   assert.equal(/toughening/i.test(task.text), false);
 });
 
+test('roadmap task p2-3 keeps the near-boiling immersion before the cold rinse', () => {
+  const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p2-3');
+  assert.ok(task);
+  assert.match(task.text, /bathers remain immersed in near-boiling water for approximately twenty minutes/);
+  assert.match(task.text, /followed immediately by a cold rinse or shower/);
+  assert.equal(/near-boiling hot soak|about 20 minutes|42–45/.test(task.text), false);
+});
+
 test('roadmap task p3-3 uses Hancock’s three sleep figures', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p3-3');
   assert.ok(task);
