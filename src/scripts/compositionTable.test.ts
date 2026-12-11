@@ -276,7 +276,7 @@ test('the nutrition plate calls evening lettuce a sedative', () => {
   const page = readFileSync(new URL('../components/NutritionVisuals.astro', import.meta.url), 'utf8');
   assert.match(page, /evening lettuce as a sedative/);
   assert.match(page, /Onions are never cooked because heat destroys their functional medicinal value and active enzymes/);
-  assert.match(page, /cucumbers, radishes, and celery boiled so their fibrous structures are gentle on the digestive tract/);
+  assert.match(page, /cucumbers, radishes, and celery boiled or prepared in a very mild pickle so their fibrous structures are gentle on the digestive tract/);
   assert.equal(page.includes('gentle sedative'), false);
   assert.equal(page.includes('raw evening lettuce'), false);
   assert.equal(page.includes('heat-labile enzymes'), false);
