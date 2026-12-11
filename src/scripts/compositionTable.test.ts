@@ -88,6 +88,8 @@ test('the leanness protocol uses Hancock’s floor of at least 10 hours', () => 
   const slice = page.slice(start, start + 500);
   assert.match(slice, /at least 10 hours/);
   assert.match(slice, /allowing skin respiration/);
+  assert.match(slice, /fully ventilated room/);
+  assert.equal(slice.includes('thoroughly ventilated'), false);
   assert.equal(/minimum of/.test(slice), false);
 });
 
