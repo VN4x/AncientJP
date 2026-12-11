@@ -113,7 +113,7 @@ export const FOUR_PILLARS: Pillar[] = [
     title: 'Stomach Health',
     subtitle: 'Primary Engine of Vital Energy',
     historicalPrinciple:
-      'All functional strength rests upon clean assimilation. Heavy animal fats, rich meats, and excessive protein burden the digestive organs, generating metabolic exudate and systemic sluggishness. A light, clean diet leaves vital energy unencumbered to drive maximum oxygenated blood flow to active neuromuscular tissues.',
+      'All functional strength rests upon clean assimilation. Heavy animal fats, rich meats, and excessive protein burden the digestive organs, generating metabolic exudate and systemic sluggishness. Conversely, a light, nutrient-dense diet leaves the body\'s vital energy unencumbered, directing maximum oxygenated blood flow to active neuromuscular tissues.',
     operationalPractice:
       'Anchor meals around clean steamed rice and ocean fish, keep vegetables simple (raw or mildly boiled), chew nuts thoroughly, and never shock the stomach mucosa with ice-cold liquids. Water must be cool enough to drink, but never frigid.',
     contemporaryLens:

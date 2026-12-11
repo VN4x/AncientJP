@@ -65,6 +65,15 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the stomach line says a nutrient-dense diet leaves vital energy unencumbered', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /a light, nutrient-dense diet leaves the body\\?'s vital energy unencumbered, directing maximum oxygenated blood flow to active neuromuscular tissues/,
+  );
+  assert.equal(page.includes('A light, clean diet leaves vital energy unencumbered'), false);
+});
+
 test('the stomach pillar keeps water cool enough to drink and never frigid', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /never shock the stomach mucosa with ice-cold liquids\. Water must be cool enough to drink, but never frigid/);
