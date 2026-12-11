@@ -325,6 +325,16 @@ test('the opening grain point names an exceptionally clean, high-yield carbohydr
   assert.equal(page.includes('Delivers clean, high-yield glycogen replenishment'), false);
 });
 
+test('the summer dinner vegetable list follows the book’s raw and boiled choices', () => {
+  const meals = mealsFor('summer', 'maintain');
+  const veg = meals.dinner.items.find((item) => item.startsWith('2 to 3 vegetables'));
+  assert.equal(
+    veg,
+    '2 to 3 vegetables: raw tomatoes, raw onions, carrots, boiled cucumbers, celery, raw lettuce, raw turnip, or raw cabbage/spinach',
+  );
+  assert.equal(veg.includes('radishes'), false);
+});
+
 test('the summer dinner pairs steamed rice with fresh fish', () => {
   const meals = mealsFor('summer', 'maintain');
   assert.ok(meals.dinner.items.includes('Steamed rice paired with fresh fish'));
