@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   alliedEnduranceKm,
@@ -179,4 +180,17 @@ test('breath presets and the markdown export keep their labels', () => {
   assert.match(lean, /Water logged today: 0 oz of 128 oz/);
   assert.equal(weightKgFromDisplay('nope', 'kg'), null);
   assert.equal(weightKgFromDisplay(159, 'lb'), 72.1);
+});
+
+test('the breath timer says the abdominal wall moves beside the circle', () => {
+  const page = readFileSync(new URL('../pages/planner.astro', import.meta.url), 'utf8');
+  const circle = page.indexOf('h-36 w-36');
+  const caption = page.indexOf('The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation.');
+  const circleEnd = page.indexOf('</div>', circle);
+  const between = page.slice(circleEnd, caption);
+  assert.ok(circle > 0);
+  assert.ok(caption > circleEnd);
+  assert.match(between, /breathPreset === 'traditional'/);
+  assert.equal(between.includes('x-text="breathPhase"'), false);
+  assert.equal(breathSequence('traditional')[0].label, 'Abdominal Inhale');
 });
