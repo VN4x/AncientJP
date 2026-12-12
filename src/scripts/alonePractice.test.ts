@@ -67,6 +67,8 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.equal(/\bthroat\b|\bjaw\b/i.test(ALONE_DAY_ORDER), false);
   assert.match(ALONE_DAY_ORDER, /deep diaphragmatic breath at the window/);
   assert.match(ALONE_DAY_ORDER, /the lowest abdominal wall extending outward prominently on inhalation and contracting firmly toward the spine on exhalation/);
+  assert.match(ALONE_DAY_ORDER, /The breath itself is drawn for 10 to 15 minutes, morning and evening/);
+  assert.match(ALONE_DAY_ORDER, /Morning about fifteen to twenty minutes\. Later, twenty to thirty/);
   assert.equal(ALONE_DAY_ORDER.includes('lowest muscles of the abdomen'), false);
   assert.match(ALONE_DAY_ORDER, /After the practice, a near-boiling soak, then a cold rinse or shower/);
   assert.match(ALONE_DAY_ORDER, /light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours/);
