@@ -665,7 +665,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     extraText:
       'Hop on one leg while delivering backward mule-kicks; practice cat-like forward bounds; fall safely onto the sides (never landing flat on the back) followed by lightning-fast recovery springs to the feet.',
     alone: {
-      flow: 'The stick is already the partner. One hand pushes along the shaft while the other pulls, for five counts, then they swap. Add a slow twist in each direction. Falls stay as Hancock has them: onto the side, never flat on the back, then straight up. A band or a doorway only changes the handle, not the rule.',
+      flow: 'The stick is already the partner. One hand pushes along the shaft while the other pulls, for five counts, then they swap. Add a slow twist in each direction. Falls stay as Hancock has them: onto the side, never flat on the back, then straight up. A band or a doorway only changes the handle, not the rule. Stop if a joint complains.',
       implements: [
         { name: 'Wooden stick', how: 'A short broom handle or dowel, held level. Push, pull, and twist with the hands in opposition. Keep it clear of the face and of glass. Stop if a joint complains.' },
         { name: 'Two limbs', how: 'No stick yet: clasp the hands and try to pull them apart while they refuse, then let one hand rise as the other holds the clasp down. Trade. Stop if a joint complains.' },
