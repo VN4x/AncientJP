@@ -307,6 +307,12 @@ test('the march-ration line names long campaigns and sustained glycogen replenis
   assert.equal(page.includes('extended campaigns'), false);
 });
 
+test('the grain card calls boiled or steamed rice and rice-flour cakes clean carbohydrate fuel', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(page, /Boiled\/steamed rice and rice-flour cakes \(clean carbohydrate fuel\)/);
+  assert.equal(page.includes('polished rice'), false);
+});
+
 test('the grain summary says the rice is prepared carefully without sodden stirring', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(page, /prepared carefully without sodden stirring/);
