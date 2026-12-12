@@ -668,7 +668,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
       flow: 'The stick is already the partner. One hand pushes along the shaft while the other pulls, for five counts, then they swap. Add a slow twist in each direction. Falls stay as Hancock has them: onto the side, never flat on the back, then straight up. A band or a doorway only changes the handle, not the rule.',
       implements: [
         { name: 'Wooden stick', how: 'A short broom handle or dowel, held level. Push, pull, and twist with the hands in opposition. Keep it clear of the face and of glass. Stop if a joint complains.' },
-        { name: 'Two limbs', how: 'No stick yet: clasp the hands and try to pull them apart while they refuse, then let one hand rise as the other holds the clasp down. Trade.' },
+        { name: 'Two limbs', how: 'No stick yet: clasp the hands and try to pull them apart while they refuse, then let one hand rise as the other holds the clasp down. Trade. Stop if a joint complains.' },
         { name: 'Rubber band', how: 'Stand on a light band and pull upward with one hand while the other hand stops the band at the hip. Swap hands. Do not aim the band at the eyes.' },
         { name: 'Doorway', how: 'One hand high on a jamb, one hand low. Twist as if turning a pole. Then change sides. Use the open floor beside the frame for the side-fall and the rise, not the threshold.' },
       ],
