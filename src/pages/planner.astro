@@ -311,8 +311,10 @@ import KanjiSeal from '../components/KanjiSeal.astro';
           this.breathTimer = setInterval(function () {
             self.breathElapsedSec += 1;
             if (self.breathElapsedSec >= self.breathSessionMin * 60) {
-              self.stopBreath();
+              self.pauseBreath();
               self.breathPhase = 'Complete';
+              self.breathScale = 1;
+              self.breathElapsedSec = 0;
               if (self.breathSound) window.KukanState.playTone(523, 550, 0.07);
               return;
             }
