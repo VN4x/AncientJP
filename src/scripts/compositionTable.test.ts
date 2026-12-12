@@ -421,6 +421,16 @@ test('the summer breakfast names a modest portion of cooked fresh fish', () => {
   assert.equal(meals.breakfast.items.includes('Modest cooked fresh fish'), false);
 });
 
+test('the nutrition opening avoids heavy culinary preparations for easily assimilated whole foods', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /The traditional Japanese diet avoids complex, heavy culinary preparations in favor of clean, easily assimilated whole foods that yield high energy without generating metabolic toxicity/,
+  );
+  assert.equal(page.includes('high athletic glycogen'), false);
+  assert.equal(page.includes('visceral sluggishness'), false);
+});
+
 test('the nutrition close says vitalization blends diet with fluid and environmental exposure', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(
