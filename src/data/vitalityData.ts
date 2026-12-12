@@ -620,7 +620,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
       flow: 'Sit as the book describes, but set one foot against the other, or one foot against the wall. For five counts the right leg drives and the left yields only a little. For five counts they reverse. Run the same trade at the soles, then the inner ankles, then the shins, then the knees. Hands stay on the floor behind you. Do not bounce. Stop if a joint complains.',
       implements: [
         { name: 'Two limbs', how: 'Soles together, or the sole of one foot against the inner ankle of the other. Lift both and let them push. Swap which leg is trying to topple you. Stop if a joint complains.' },
-        { name: 'Wall corner', how: 'Sit facing the wall, one foot flat on it. The other foot presses that ankle or shin. Trade feet. The wall is the partner who does not move.' },
+        { name: 'Wall corner', how: 'Sit facing the wall, one foot flat on it. The other foot presses that ankle or shin. Trade feet. The wall is the partner who does not move. Stop if a joint complains.' },
         { name: 'Rubber band', how: 'A light band around both thighs, just above the knees. Press the knees out against it, then let one knee yield inward while the other keeps pressing. Swap.' },
         { name: 'Doorway', how: 'Sit in the doorway with the outer knees near the jambs. Press the knees outward into the frame, then ease one side and load the other.' },
       ],
