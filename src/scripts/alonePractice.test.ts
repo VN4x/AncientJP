@@ -68,6 +68,10 @@ test('the deep-breathing alone flow draws the breath for 10 to 15 minutes, morni
   assert.match(hands?.how || '', /The lowest abdominal wall extends outward prominently on inhalation/);
   assert.match(hands?.how || '', /on exhalation it contracts firmly toward the spine/);
   assert.equal(/belly expands/i.test(hands?.how || ''), false);
+  const doorway = drill.alone.implements.find((tool) => tool.name === 'Doorway');
+  assert.match(doorway?.how || '', /The lowest abdominal wall extends outward prominently on inhalation/);
+  assert.match(doorway?.how || '', /contracts firmly toward the spine on exhalation/);
+  assert.match(doorway?.how || '', /chest opens into the doorway without the neck reaching/);
   assert.match(drill.execution, /Draw air deep into the lungs for 10 to 15 minutes/);
   assert.equal(/\bthroat\b|\bjaw\b/i.test(drill.alone.flow), false);
 });
