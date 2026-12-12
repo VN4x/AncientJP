@@ -36,6 +36,15 @@ test('the metabolism card rises stomach, heart and lungs, skin, then legs', () =
   assert.match(page, /\{level\.note\}/);
 });
 
+test('the origins heart card says the lowest abdominal wall moves on the breath', () => {
+  const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /deep diaphragmatic breathing, the lowest abdominal wall extending outward prominently on inhalation and contracting firmly toward the spine on exhalation/,
+  );
+  assert.equal(page.includes('lowest muscles of the abdomen'), false);
+});
+
 test('the origins hierarchy says approximately one gallon every 24 hours', () => {
   const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
   assert.match(
