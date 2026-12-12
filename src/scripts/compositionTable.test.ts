@@ -594,6 +594,16 @@ test('the nutrition plate calls evening lettuce a sedative', () => {
   assert.equal(page.includes('effortless digestion'), false);
 });
 
+test('the pillar footer calls digestive health the bedrock of physical power', () => {
+  const page = readFileSync(new URL('../components/PillarExplorer.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /internal digestive health acts as the absolute bedrock for all physical power, providing the essential metabolic foundation upon which the specific nutritional components of the system are constructed/,
+  );
+  assert.match(page, /min-w-0 flex-1/);
+  assert.equal(page.includes('fuels every system'), false);
+});
+
 test('the Japanese home line calls weakness an unnatural eccentricity, not an inevitable natural variance', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.match(
