@@ -65,6 +65,15 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the Mental Temperance pillar says anger accelerates physical fatigue', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Uncontrolled anger acts as a poisonous irritant to the heart, destabilizing nervous equilibrium and accelerating physical fatigue/,
+  );
+  assert.equal(page.includes('accelerating physical exhaustion'), false);
+});
+
 test('the Mental Temperance pillar calls weakness an unnatural eccentricity, not an inevitable natural variance', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(
