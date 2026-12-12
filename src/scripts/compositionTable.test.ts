@@ -603,6 +603,15 @@ test('the Japanese home line says digestive purity supersedes raw physical force
   assert.equal(page.includes('supersede raw muscular bulk'), false);
 });
 
+test('the Western home card names brute muscular exertion and heavy feeding', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Western physical culture attempts to build power through brute muscular exertion and heavy feeding/,
+  );
+  assert.equal(page.includes('heavy iron exertion'), false);
+});
+
 test('the Western home line celebrates massive muscular bulk and high-calorie consumption', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.match(page, /Frequently celebrates massive muscular bulk and high-calorie consumption/);
