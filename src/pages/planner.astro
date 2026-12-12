@@ -701,11 +701,18 @@ import KanjiSeal from '../components/KanjiSeal.astro';
                 <span class="stat-mono mt-1 text-3xl font-bold text-white" x-text="breathCountdown">5</span>
               </div>
               <p
-                x-show="breathPreset === 'traditional'"
+                x-show="breathPreset === 'traditional' && breathPhase !== 'Complete'"
                 x-cloak
                 class="min-w-0 max-w-xs text-center text-xs leading-relaxed text-[var(--text-muted)] sm:text-left"
               >
                 The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation.
+              </p>
+              <p
+                x-show="breathPreset === 'traditional' && breathPhase === 'Complete'"
+                x-cloak
+                class="min-w-0 max-w-xs text-center text-xs leading-relaxed text-[var(--text-muted)] sm:text-left"
+              >
+                Rest and repeat morning and evening.
               </p>
             </div>
 
