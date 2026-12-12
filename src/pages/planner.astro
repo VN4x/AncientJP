@@ -712,8 +712,10 @@ import KanjiSeal from '../components/KanjiSeal.astro';
             <div class="mt-5 flex items-center justify-center gap-6 text-xs text-[var(--text-muted)]">
               <span>Cycles: <strong class="stat-mono text-white" x-text="breathCycleCount">0</strong></span>
               <label for="planner-breath-minutes">Target:
-                <select id="planner-breath-minutes" x-model.number="breathSessionMin" class="rounded bg-white/10 px-2 py-0.5 text-white stat-mono">
-                  <option value="5">5 min</option>
+                <select id="planner-breath-minutes" x-model.number="breathSessionMin" x-effect="if (breathPreset === 'traditional' && breathSessionMin < 10) breathSessionMin = 10" class="rounded bg-white/10 px-2 py-0.5 text-white stat-mono">
+                  <template x-if="breathPreset !== 'traditional'">
+                    <option value="5">5 min</option>
+                  </template>
                   <option value="10">10 min</option>
                   <option value="15">15 min</option>
                 </select>
