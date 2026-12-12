@@ -577,7 +577,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
       'One partner attempts to swerve the opponent’s arms in an arc while the defender applies constant counter-resistance without stopping the movement. Repeat crossing midway to the elbow, at the elbows, at mid-bicep, and interlocking shoulders. Stop if a joint complains.',
     extraTitle: 'Self-Resistant Variation (Solo)',
     extraText:
-      'Stand erect, fists tightly clenched below the waist. Force arms upward while pressing downward with equal self-applied muscular resistance; then lower arms against upward self-resistance.',
+      'Stand erect, fists tightly clenched below the waist. Force arms upward while pressing downward with equal self-applied muscular resistance; then lower arms against upward self-resistance. Stop if a joint complains.',
     alone: {
       flow: 'This is the book’s own solo form, extended to an alternating current between the two arms. One arm arcs outward while the other resists that arc at the wrist, then at the forearm, then at the elbow. After five counts they swap roles. The moving arm never goes limp and the resisting arm never stops it dead. Stop if a joint complains.',
       implements: [

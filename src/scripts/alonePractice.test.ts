@@ -107,6 +107,8 @@ test('the wrist-and-arm lines stop if a joint complains', () => {
   assert.match(drill?.execution || '', /Stop if a joint complains/);
   assert.match(drill?.alone?.flow || '', /the resisting arm never stops it dead/);
   assert.match(drill?.alone?.flow || '', /Stop if a joint complains/);
+  assert.match(drill?.extraText || '', /equal self-applied muscular resistance/);
+  assert.match(drill?.extraText || '', /Stop if a joint complains/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
