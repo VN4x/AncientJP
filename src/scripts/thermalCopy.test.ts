@@ -65,6 +65,15 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the Mental Temperance pillar calls weakness an unnatural eccentricity, not an inevitable natural variance', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Physical weakness, chronic fatigue, or long illness is viewed not as an inevitable natural variance, but as an unnatural eccentricity or freak occurrence/,
+  );
+  assert.equal(page.includes('viewed not as natural variance'), false);
+});
+
 test('the stomach line says a nutrient-dense diet leaves vital energy unencumbered', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(

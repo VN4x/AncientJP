@@ -152,7 +152,7 @@ export const FOUR_PILLARS: Pillar[] = [
     title: 'Mental Temperance',
     subtitle: 'The "Even Temper" Cardiovascular Shield',
     historicalPrinciple:
-      'Weakness, chronic fatigue, or long illness is viewed not as natural variance, but as an unnatural eccentricity or freak occurrence. Hancock writes that the Japanese look upon lack of fitness as a freak or an eccentricity. Uncontrolled anger acts as a poisonous irritant to the heart, destabilizing nervous equilibrium and accelerating physical exhaustion.',
+      'Physical weakness, chronic fatigue, or long illness is viewed not as an inevitable natural variance, but as an unnatural eccentricity or freak occurrence. Hancock writes that the Japanese look upon lack of fitness as a freak or an eccentricity. Uncontrolled anger acts as a poisonous irritant to the heart, destabilizing nervous equilibrium and accelerating physical exhaustion.',
     operationalPractice:
       'Pair morning and evening deep abdominal breathing (10–15 minutes) with deliberate emotional composure under physical and environmental stress.',
     contemporaryLens:
