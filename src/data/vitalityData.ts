@@ -457,7 +457,7 @@ export const COMPOSITION_TABLE = [
   {
     variable: 'Primary Foods',
     leanness: 'Rice, milk, eggs, masticated nuts, olive oil (1 oz 3–4×/day; not cottonseed)',
-    obesity: 'Dried fish, raw/boiled green vegetables, dried/fresh fruits',
+    obesity: 'Dried fish, raw/boiled green vegetables, dried fruits',
   },
   {
     variable: 'Excluded Foods',

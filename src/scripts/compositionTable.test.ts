@@ -78,7 +78,7 @@ test('the leanness foods cell names olive oil and refuses cottonseed', () => {
   const row = COMPOSITION_TABLE.find((item) => item.variable === 'Primary Foods');
   assert.ok(row);
   assert.equal(row.leanness, 'Rice, milk, eggs, masticated nuts, olive oil (1 oz 3–4×/day; not cottonseed)');
-  assert.equal(row.obesity, 'Dried fish, raw/boiled green vegetables, dried/fresh fruits');
+  assert.equal(row.obesity, 'Dried fish, raw/boiled green vegetables, dried fruits');
   assert.equal(row.leanness.includes('vegetable oils'), false);
 });
 
