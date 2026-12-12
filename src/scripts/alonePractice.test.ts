@@ -93,6 +93,8 @@ test('the corner struggle wall line places the feet as far back and wide apart a
   assert.match(doorway?.how || '', /Hands on both jambs at shoulder height/);
   assert.match(doorway?.how || '', /Elbows stay soft/);
   assert.equal(/as in the partner stance/i.test(doorway?.how || ''), false);
+  assert.match(drill?.alone?.flow || '', /feet as far back and wide apart as possible/);
+  assert.match(drill?.alone?.flow || '', /Stop if you pant or the heart races/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {

@@ -557,7 +557,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     execution:
       'Both contestants push forcefully chest-to-chest, attempting to drive the opponent backward from a center line across a designated goal line. Maintain tense muscle engagement without overtaxing the heart.',
     alone: {
-      flow: 'The chest and the arms trade the role of the missing partner. For five slow counts the chest drives forward while the arms hold it back at equal force. For the next five the arms win a few centimetres and the chest yields without going slack. Then they trade again. Keep the breath low. Stop if you pant or the heart races.',
+      flow: 'The chest and the arms trade the role of the missing partner, feet as far back and wide apart as possible. For five slow counts the chest drives forward while the arms hold it back at equal force. For the next five the arms win a few centimetres and the chest yields without going slack. Then they trade again. Keep the breath low. Stop if you pant or the heart races.',
       implements: [
         { name: 'Wall corner', how: 'Face the corner, feet as far back and wide apart as possible, forearms on both walls. Press the chest toward the corner while the arms push the walls away. Alternate which side wins.' },
         { name: 'Doorway', how: 'Hands on both jambs at shoulder height, feet as far back and wide apart as possible, body slanted back. Lean through the frame, then let the arms push you back to the start. Elbows stay soft.' },
