@@ -582,7 +582,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
       flow: 'This is the book’s own solo form, extended to an alternating current between the two arms. One arm arcs outward while the other resists that arc at the wrist, then at the forearm, then at the elbow. After five counts they swap roles. The moving arm never goes limp and the resisting arm never stops it dead. Stop if a joint complains.',
       implements: [
         { name: 'Two limbs', how: 'Clasp your own wrists. The right arm tries to rise and sweep out while the left presses it down and in. Reverse. Repeat the same argument at the elbows and then with the arms crossed at the chest. Stop if a joint complains.' },
-        { name: 'Rubber band', how: 'Hold a light band in both hands at the waist. One hand draws the band up and out while the other hand keeps the near end from following. Trade hands each arc.' },
+        { name: 'Rubber band', how: 'Hold a light band in both hands at the waist. One hand draws the band up and out while the other hand keeps the near end from following. Trade hands each arc. Stop if a joint complains.' },
         { name: 'Wooden stick', how: 'Hold the stick level. One hand tries to lift its end while the other pins its end down, then they exchange. Keep the stick from striking anything.' },
         { name: 'Doorway', how: 'One forearm braces the jamb while the free arm sweeps across the body against that fixed pressure. Step to the other jamb and swap arms.' },
       ],

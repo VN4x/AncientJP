@@ -112,6 +112,9 @@ test('the wrist-and-arm lines stop if a joint complains', () => {
   const limbs = drill?.alone?.implements.find((tool) => tool.name === 'Two limbs');
   assert.match(limbs?.how || '', /Clasp your own wrists/);
   assert.match(limbs?.how || '', /Stop if a joint complains/);
+  const band = drill?.alone?.implements.find((tool) => tool.name === 'Rubber band');
+  assert.match(band?.how || '', /draws the band up and out/);
+  assert.match(band?.how || '', /Stop if a joint complains/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
