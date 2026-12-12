@@ -555,7 +555,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     setup:
       'Two practitioners stand face-to-face, extend arms laterally, interlace fingers palm-to-palm, and fall forward chest-to-chest. Place feet as far back and wide apart as possible, forming a slanting body position.',
     execution:
-      'Both contestants push forcefully chest-to-chest, attempting to drive the opponent backward from a center line across a designated goal line. Maintain tense muscle engagement without overtaxing the heart.',
+      'Both contestants push forcefully chest-to-chest, attempting to drive the opponent backward from a center line across a designated goal line. Maintain tense muscle engagement without overtaxing the heart. Stop if you pant or the heart races.',
     alone: {
       flow: 'The chest and the arms trade the role of the missing partner, feet as far back and wide apart as possible. For five slow counts the chest drives forward while the arms hold it back at equal force. For the next five the arms win a few centimetres and the chest yields without going slack. Then they trade again. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation. Stop if you pant or the heart races.',
       implements: [

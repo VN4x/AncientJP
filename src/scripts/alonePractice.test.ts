@@ -97,6 +97,8 @@ test('the corner struggle wall line places the feet as far back and wide apart a
   assert.match(drill?.alone?.flow || '', /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
   assert.equal(/keep the breath low/i.test(drill?.alone?.flow || ''), false);
   assert.match(drill?.alone?.flow || '', /Stop if you pant or the heart races/);
+  assert.match(drill?.execution || '', /without overtaxing the heart/);
+  assert.match(drill?.execution || '', /Stop if you pant or the heart races/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
