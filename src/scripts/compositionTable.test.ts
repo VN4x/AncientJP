@@ -421,6 +421,14 @@ test('the summer breakfast names a modest portion of cooked fresh fish', () => {
   assert.equal(meals.breakfast.items.includes('Modest cooked fresh fish'), false);
 });
 
+test('the nutrition opening says adaptation deconstructs the core food groups', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /To successfully adapt traditional Japanese vitality practices into contemporary life, one must deconstruct the functional roles of their core food groups/,
+  );
+});
+
 test('the nutrition opening calls nutrition the primary fuel source', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(
