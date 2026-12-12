@@ -663,7 +663,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
       'Engage in mutual pulling, pushing, and twisting contests to build grip density and bodily equilibrium. Stop if a joint complains.',
     extraTitle: 'Solo Agility & Safe-Falling Drills',
     extraText:
-      'Hop on one leg while delivering backward mule-kicks; practice cat-like forward bounds; fall safely onto the sides (never landing flat on the back) followed by lightning-fast recovery springs to the feet.',
+      'Hop on one leg while delivering backward mule-kicks; practice cat-like forward bounds; fall safely onto the sides (never landing flat on the back) followed by lightning-fast recovery springs to the feet. Stop if a joint complains.',
     alone: {
       flow: 'The stick is already the partner. One hand pushes along the shaft while the other pulls, for five counts, then they swap. Add a slow twist in each direction. Falls stay as Hancock has them: onto the side, never flat on the back, then straight up. A band or a doorway only changes the handle, not the rule. Stop if a joint complains.',
       implements: [
