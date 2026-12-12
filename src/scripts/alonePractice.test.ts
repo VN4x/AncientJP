@@ -170,6 +170,9 @@ test('the pole lines stop if a joint complains', () => {
   const limbs = drill?.alone?.implements.find((tool) => tool.name === 'Two limbs');
   assert.match(limbs?.how || '', /clasp the hands and try to pull them apart/);
   assert.match(limbs?.how || '', /Stop if a joint complains/);
+  const band = drill?.alone?.implements.find((tool) => tool.name === 'Rubber band');
+  assert.match(band?.how || '', /Do not aim the band at the eyes/);
+  assert.match(band?.how || '', /Stop if a joint complains/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
