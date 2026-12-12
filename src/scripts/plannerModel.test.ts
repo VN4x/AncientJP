@@ -207,6 +207,8 @@ test('the breath timer says the abdominal wall moves beside the circle', () => {
   assert.match(page.slice(circleEnd, rest), /breathPhase === 'Complete'/);
   assert.equal(page.slice(circle, circleEnd).includes('Rest and repeat'), false);
   assert.match(page.slice(circle, circleEnd), /x-show="breathPhase !== 'Complete'" x-text="breathCountdown"/);
+  assert.match(page.slice(circle, circleEnd), /max-w-\[6\.5rem\] text-center text-xs font-bold uppercase leading-tight text-sky-200" x-text="breathPhase"/);
+  assert.equal(page.slice(circle, circleEnd).includes('tracking-wider'), false);
   const finish = page.indexOf('breathElapsedSec >= self.breathSessionMin * 60');
   const finishBlock = page.slice(finish, finish + 320);
   assert.match(finishBlock, /pauseBreath\(\)/);
