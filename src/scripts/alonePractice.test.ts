@@ -157,6 +157,9 @@ test('the seated-leg lines stop if a joint complains', () => {
   const band = drill?.alone?.implements.find((tool) => tool.name === 'Rubber band');
   assert.match(band?.how || '', /Press the knees out against it/);
   assert.match(band?.how || '', /Stop if a joint complains/);
+  const doorway = drill?.alone?.implements.find((tool) => tool.name === 'Doorway');
+  assert.match(doorway?.how || '', /Press the knees outward into the frame/);
+  assert.match(doorway?.how || '', /Stop if a joint complains/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
