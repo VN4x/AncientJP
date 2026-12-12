@@ -144,8 +144,12 @@ test('the home bathhouse stat follows each soak with a cold rinse or shower', ()
 
 test('the external conditioning tier names a near-boiling soak then a cold rinse', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
-  assert.match(page, /a near-boiling soak then a cold rinse or shower, and daily resistant gymnastics/);
+  assert.match(
+    page,
+    /precise fluid intake to flush cellular waste, while a near-boiling soak then a cold rinse or shower tones the vascular network/,
+  );
   assert.equal(page.includes('hot-to-cold thermal bath protocols'), false);
+  assert.equal(page.includes('42–45'), false);
 });
 
 test('the hydropathy pillar follows the soak with a cold rinse or shower', () => {

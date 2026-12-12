@@ -97,7 +97,7 @@ export const SAMURAI_TIERS = [
   {
     tier: 'External Conditioning',
     element: 'Kūkan · Atmospheric & Thermal',
-    description: 'Continuous atmospheric ventilation, a near-boiling soak then a cold rinse or shower, and daily resistant gymnastics.',
+    description: 'Utilizing precise fluid intake to flush cellular waste, while a near-boiling soak then a cold rinse or shower tones the vascular network.',
   },
   {
     tier: 'Psychological Governance',
