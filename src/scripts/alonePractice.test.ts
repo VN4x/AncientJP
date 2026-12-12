@@ -118,6 +118,9 @@ test('the wrist-and-arm lines stop if a joint complains', () => {
   const stick = drill?.alone?.implements.find((tool) => tool.name === 'Wooden stick');
   assert.match(stick?.how || '', /Keep the stick from striking anything/);
   assert.match(stick?.how || '', /Stop if a joint complains/);
+  const doorway = drill?.alone?.implements.find((tool) => tool.name === 'Doorway');
+  assert.match(doorway?.how || '', /One forearm braces the jamb/);
+  assert.match(doorway?.how || '', /Stop if a joint complains/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
