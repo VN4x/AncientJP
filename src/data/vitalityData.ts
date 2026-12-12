@@ -579,7 +579,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     extraText:
       'Stand erect, fists tightly clenched below the waist. Force arms upward while pressing downward with equal self-applied muscular resistance; then lower arms against upward self-resistance.',
     alone: {
-      flow: 'This is the book’s own solo form, extended to an alternating current between the two arms. One arm arcs outward while the other resists that arc at the wrist, then at the forearm, then at the elbow. After five counts they swap roles. The moving arm never goes limp and the resisting arm never stops it dead.',
+      flow: 'This is the book’s own solo form, extended to an alternating current between the two arms. One arm arcs outward while the other resists that arc at the wrist, then at the forearm, then at the elbow. After five counts they swap roles. The moving arm never goes limp and the resisting arm never stops it dead. Stop if a joint complains.',
       implements: [
         { name: 'Two limbs', how: 'Clasp your own wrists. The right arm tries to rise and sweep out while the left presses it down and in. Reverse. Repeat the same argument at the elbows and then with the arms crossed at the chest.' },
         { name: 'Rubber band', how: 'Hold a light band in both hands at the waist. One hand draws the band up and out while the other hand keeps the near end from following. Trade hands each arc.' },
