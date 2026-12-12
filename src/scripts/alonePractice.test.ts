@@ -88,6 +88,11 @@ test('the corner struggle wall line places the feet as far back and wide apart a
   assert.match(wall?.how || '', /feet as far back and wide apart as possible/);
   assert.equal(/feet well back/i.test(wall?.how || ''), false);
   assert.match(drill?.setup || '', /Place feet as far back and wide apart as possible/);
+  const doorway = drill?.alone?.implements.find((tool) => tool.name === 'Doorway');
+  assert.match(doorway?.how || '', /feet as far back and wide apart as possible/);
+  assert.match(doorway?.how || '', /Hands on both jambs at shoulder height/);
+  assert.match(doorway?.how || '', /Elbows stay soft/);
+  assert.equal(/as in the partner stance/i.test(doorway?.how || ''), false);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {

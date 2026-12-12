@@ -560,7 +560,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
       flow: 'The chest and the arms trade the role of the missing partner. For five slow counts the chest drives forward while the arms hold it back at equal force. For the next five the arms win a few centimetres and the chest yields without going slack. Then they trade again. Keep the breath low. Stop if you pant or the heart races.',
       implements: [
         { name: 'Wall corner', how: 'Face the corner, feet as far back and wide apart as possible, forearms on both walls. Press the chest toward the corner while the arms push the walls away. Alternate which side wins.' },
-        { name: 'Doorway', how: 'Hands on both jambs at shoulder height, body slanted back as in the partner stance. Lean through the frame, then let the arms push you back to the start. Elbows stay soft.' },
+        { name: 'Doorway', how: 'Hands on both jambs at shoulder height, feet as far back and wide apart as possible, body slanted back. Lean through the frame, then let the arms push you back to the start. Elbows stay soft.' },
         { name: 'Rubber band', how: 'Loop a light band across the upper back and hold the ends in front. Press the chest through the band while the hands pull backward. Swap the emphasis every five counts. Do not let a band snap toward the face.' },
         { name: 'Wooden stick', how: 'Hold a short stick upright against the sternum. The hands push the stick away while the chest pushes into it. Trade which one advances.' },
       ],
