@@ -82,6 +82,14 @@ test('the deep-breathing alone flow draws the breath for 10 to 15 minutes, morni
   assert.equal(/\bthroat\b|\bjaw\b/i.test(drill.alone.flow), false);
 });
 
+test('the corner struggle wall line places the feet as far back and wide apart as possible', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.id === 'the-struggle');
+  const wall = drill?.alone?.implements.find((tool) => tool.name === 'Wall corner');
+  assert.match(wall?.how || '', /feet as far back and wide apart as possible/);
+  assert.equal(/feet well back/i.test(wall?.how || ''), false);
+  assert.match(drill?.setup || '', /Place feet as far back and wide apart as possible/);
+});
+
 test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
   assert.match(ALONE_DAY_LIMIT, /Hand-edge strikes stay light/);
