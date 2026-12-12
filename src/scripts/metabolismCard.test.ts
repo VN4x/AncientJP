@@ -35,3 +35,12 @@ test('the metabolism card rises stomach, heart and lungs, skin, then legs', () =
   assert.ok(note > list);
   assert.match(page, /\{level\.note\}/);
 });
+
+test('the origins hierarchy says approximately one gallon every 24 hours', () => {
+  const page = readFileSync(new URL('../pages/origins.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours keep the tract clear/,
+  );
+  assert.equal(page.includes('approaching a gallon'), false);
+});
