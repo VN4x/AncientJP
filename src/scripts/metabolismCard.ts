@@ -3,7 +3,7 @@ export const METABOLISM_PRINCIPLE =
 
 export const METABOLISM_LEVELS = [
   { n: '01', title: 'Stomach', role: 'Makes the level', note: 'Light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours.' },
-  { n: '02', title: 'Heart and lungs', role: 'Makes the level', note: 'Deep diaphragmatic breathing, the lowest abdominal wall extending outward prominently on inhalation and contracting firmly toward the spine on exhalation.' },
+  { n: '02', title: 'Heart and lungs', role: 'Makes the level', note: 'Deep diaphragmatic breathing, the lowest abdominal wall extending outward prominently on inhalation and contracting firmly toward the spine on exhalation. Draw air deep into the lungs for 10 to 15 minutes. Rest and repeat morning and evening.' },
   { n: '03', title: 'Skin', role: 'Makes the level', note: 'Near-boiling soak, then a cold rinse or shower that locks in body heat.' },
   { n: '04', title: 'Legs', role: 'Carries it', note: 'They carry the march. They are not the wellspring of stamina.' },
 ] as const;
