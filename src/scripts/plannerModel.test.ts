@@ -193,4 +193,6 @@ test('the breath timer says the abdominal wall moves beside the circle', () => {
   assert.match(between, /breathPreset === 'traditional'/);
   assert.equal(between.includes('x-text="breathPhase"'), false);
   assert.equal(breathSequence('traditional')[0].label, 'Abdominal Inhale');
+  assert.match(page, /<h2[^>]*>The lowest abdominal wall extends outward prominently on inhalation<\/h2>/);
+  assert.equal(page.includes('Abdominal Lung Expansion'), false);
 });
