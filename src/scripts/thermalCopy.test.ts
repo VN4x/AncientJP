@@ -99,10 +99,17 @@ test('the Mental Temperance pillar says anger accelerates physical fatigue', () 
     /Uncontrolled anger acts as a poisonous irritant to the heart, destabilizing nervous equilibrium and accelerating physical fatigue/,
   );
   assert.equal(page.includes('accelerating physical exhaustion'), false);
-  const practice = page.slice(page.indexOf("id: 'mental-temperance'"), page.indexOf("id: 'mental-temperance'") + 1200);
+  const start = page.indexOf("id: 'mental-temperance'");
+  const practice = page.slice(start, start + 1800);
   assert.match(practice, /Pair morning and evening deep abdominal breathing \(10–15 minutes\)/);
-  assert.match(practice, /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
   assert.match(practice, /deliberate emotional composure under physical and environmental stress/);
+  const lensAt = practice.indexOf('contemporaryLens:');
+  assert.ok(lensAt > 0);
+  const lens = practice.slice(lensAt);
+  assert.match(lens, /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
+  assert.match(lens, /the exhale longer than the inhale/);
+  assert.match(lens, /activates vagal tone/);
+  assert.equal(/Slow diaphragmatic breathing/i.test(lens), false);
 });
 
 test('the Mental Temperance pillar calls weakness an unnatural eccentricity, not an inevitable natural variance', () => {

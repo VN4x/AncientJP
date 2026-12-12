@@ -156,7 +156,7 @@ export const FOUR_PILLARS: Pillar[] = [
     operationalPractice:
       'Pair morning and evening deep abdominal breathing (10–15 minutes) with deliberate emotional composure under physical and environmental stress. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation.',
     contemporaryLens:
-      'Slow diaphragmatic breathing (exhale longer than inhale) directly activates vagal tone, dampening amygdala reactivity and catecholamine spikes that strain arterial walls.',
+      'The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation. That slow breath, the exhale longer than the inhale, directly activates vagal tone, dampening amygdala reactivity and catecholamine spikes that strain arterial walls.',
     accent: 'water',
   },
 ];
