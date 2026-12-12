@@ -594,6 +594,13 @@ test('the nutrition plate calls evening lettuce a sedative', () => {
   assert.equal(page.includes('effortless digestion'), false);
 });
 
+test('the Western home line celebrates massive muscular bulk and high-calorie consumption', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(page, /Frequently celebrates massive muscular bulk and high-calorie consumption/);
+  assert.equal(page.includes('heavy iron exertion'), false);
+  assert.equal(page.includes('meat-heavy feeding'), false);
+});
+
 test('the home contrast calls bulk without clean digestion an encumbrance', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.match(
