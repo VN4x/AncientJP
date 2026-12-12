@@ -596,7 +596,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     focus: 'Spinal erector development & posterior trunk leverage',
     setup: 'Stand back-to-back with a partner, arms extended horizontally at the sides, fingers tightly interlaced with backs of hands opposing.',
     execution:
-      'One practitioner bends forward at the hips, leveraging the partner off the floor and holding them suspended for 10 to 60 seconds. Alternate turns to strengthen back muscles and spinal column leverage.',
+      'One practitioner bends forward at the hips, leveraging the partner off the floor and holding them suspended for 10 to 60 seconds. Alternate turns to strengthen back muscles and spinal column leverage. Stop if the low back pinches.',
     alone: {
       flow: 'You cannot lift a second person alone, so the stick or the doorframe takes their weight and your two arms argue over it. Hinge forward for five counts while the hands try to keep the stick from rising, then return tall for five counts while the back resists the hands pulling you down. The neck stays long. Stop if the low back pinches.',
       implements: [

@@ -138,6 +138,8 @@ test('the back-to-back lines stop if the low back pinches', () => {
   assert.match(corner?.how || '', /Press the back into the corner/);
   assert.match(corner?.how || '', /Stop if the low back pinches/);
   assert.match(drill?.alone?.flow || '', /Stop if the low back pinches/);
+  assert.match(drill?.execution || '', /holding them suspended for 10 to 60 seconds/);
+  assert.match(drill?.execution || '', /Stop if the low back pinches/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
