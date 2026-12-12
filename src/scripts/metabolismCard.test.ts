@@ -42,6 +42,7 @@ test('the origins heart card says the lowest abdominal wall moves on the breath'
     page,
     /deep diaphragmatic breathing, the lowest abdominal wall extending outward prominently on inhalation and contracting firmly toward the spine on exhalation/,
   );
+  assert.match(page, /Draw air deep into the lungs for 10 to 15 minutes\. Rest and repeat morning and evening/);
   assert.equal(page.includes('lowest muscles of the abdomen'), false);
 });
 
