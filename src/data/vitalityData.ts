@@ -617,7 +617,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     execution:
       'Press the flat of the right foot against the flat of the opponent’s left foot, raising engaged feet high while applying maximum force to drive the opponent backward. Repeat with inside ankle-to-ankle, mid-shin, and knee-to-knee contact. Stop if a joint complains.',
     alone: {
-      flow: 'Sit as the book describes, but set one foot against the other, or one foot against the wall. For five counts the right leg drives and the left yields only a little. For five counts they reverse. Run the same trade at the soles, then the inner ankles, then the shins, then the knees. Hands stay on the floor behind you. Do not bounce.',
+      flow: 'Sit as the book describes, but set one foot against the other, or one foot against the wall. For five counts the right leg drives and the left yields only a little. For five counts they reverse. Run the same trade at the soles, then the inner ankles, then the shins, then the knees. Hands stay on the floor behind you. Do not bounce. Stop if a joint complains.',
       implements: [
         { name: 'Two limbs', how: 'Soles together, or the sole of one foot against the inner ankle of the other. Lift both and let them push. Swap which leg is trying to topple you.' },
         { name: 'Wall corner', how: 'Sit facing the wall, one foot flat on it. The other foot presses that ankle or shin. Trade feet. The wall is the partner who does not move.' },
