@@ -72,6 +72,7 @@ test('the deep-breathing alone flow draws the breath for 10 to 15 minutes, morni
   const doorway = drill.alone.implements.find((tool) => tool.name === 'Doorway');
   assert.match(doorway?.how || '', /The lowest abdominal wall extends outward prominently on inhalation/);
   assert.match(doorway?.how || '', /contracts firmly toward the spine on exhalation/);
+  assert.match(doorway?.how || '', /Stand in the frame with the feet shoulder-width apart, fingertips on both jambs/);
   assert.match(doorway?.how || '', /chest opens into the doorway without the neck reaching/);
   assert.match(drill.execution, /Draw air deep into the lungs for 10 to 15 minutes/);
   assert.match(drill.setup, /Stand erect in open outdoor air or before an open window with feet shoulder-width apart/);
