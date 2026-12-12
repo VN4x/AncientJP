@@ -574,7 +574,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     focus: 'Forearm toughness, joint stability & bicep/tricep force',
     setup: 'Stand erect facing a partner; cross forearms at the wrists with steady muscular tension.',
     execution:
-      'One partner attempts to swerve the opponent’s arms in an arc while the defender applies constant counter-resistance without stopping the movement. Repeat crossing midway to the elbow, at the elbows, at mid-bicep, and interlocking shoulders.',
+      'One partner attempts to swerve the opponent’s arms in an arc while the defender applies constant counter-resistance without stopping the movement. Repeat crossing midway to the elbow, at the elbows, at mid-bicep, and interlocking shoulders. Stop if a joint complains.',
     extraTitle: 'Self-Resistant Variation (Solo)',
     extraText:
       'Stand erect, fists tightly clenched below the waist. Force arms upward while pressing downward with equal self-applied muscular resistance; then lower arms against upward self-resistance.',

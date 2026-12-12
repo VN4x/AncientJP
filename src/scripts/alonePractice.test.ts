@@ -101,6 +101,12 @@ test('the corner struggle wall line places the feet as far back and wide apart a
   assert.match(drill?.execution || '', /Stop if you pant or the heart races/);
 });
 
+test('the wrist-and-arm partner line stops if a joint complains', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.id === 'wrist-arm-resistance');
+  assert.match(drill?.execution || '', /constant counter-resistance without stopping the movement/);
+  assert.match(drill?.execution || '', /Stop if a joint complains/);
+});
+
 test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
   assert.match(ALONE_DAY_LIMIT, /Hand-edge strikes stay light/);
