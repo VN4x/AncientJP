@@ -594,6 +594,15 @@ test('the nutrition plate calls evening lettuce a sedative', () => {
   assert.equal(page.includes('effortless digestion'), false);
 });
 
+test('the Japanese home line says digestive purity supersedes raw physical force', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Foundational diet, digestive purity, and daily environmental habits supersede raw physical force/,
+  );
+  assert.equal(page.includes('supersede raw muscular bulk'), false);
+});
+
 test('the Western home line celebrates massive muscular bulk and high-calorie consumption', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.match(page, /Frequently celebrates massive muscular bulk and high-calorie consumption/);
