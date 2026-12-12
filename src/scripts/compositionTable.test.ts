@@ -537,6 +537,14 @@ test('the aquatic title uses the book heading for essential fats', () => {
   assert.equal(page.includes('Essential Marine Lipids'), false);
 });
 
+test('the aquatic card calls ocean fish clean marine lipids and amino acids', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Raw, salted, dried, or broiled ocean fish \(clean marine lipids and amino acids\)/,
+  );
+});
+
 test('the aquatic summary names marine proteins and vital lipids', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(

@@ -173,7 +173,7 @@ export const NUTRITIONAL_PILLARS = {
   },
   aquatic: {
     title: 'Protein & Essential Fats (Aquatic Sources)',
-    summary: 'Marine proteins provide essential amino acids and vital lipids without the metabolic strain associated with red meat.',
+    summary: 'Raw, salted, dried, or broiled ocean fish (clean marine lipids and amino acids). Marine proteins provide essential amino acids and vital lipids without the metabolic strain associated with red meat.',
     preparations: [
       { name: 'Raw Fish', detail: 'Served clean or in a very mild pickle solution, preserving delicate natural enzymes.' },
       { name: 'Boiled Fish', detail: 'Prepared simply with salt, preserving organic mineral ratios and structural integrity.' },
