@@ -73,6 +73,8 @@ test('the deep-breathing alone flow draws the breath for 10 to 15 minutes, morni
   assert.match(doorway?.how || '', /contracts firmly toward the spine on exhalation/);
   assert.match(doorway?.how || '', /chest opens into the doorway without the neck reaching/);
   assert.match(drill.execution, /Draw air deep into the lungs for 10 to 15 minutes/);
+  assert.match(drill.setup, /Stand erect in open outdoor air or before an open window with feet shoulder-width apart/);
+  assert.match(drill.setup, /Draw the breath for 10 to 15 minutes, morning and evening/);
   assert.match(drill.focus, /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
   assert.equal(/internal organ massage/i.test(drill.focus), false);
   assert.equal(/\bthroat\b|\bjaw\b/i.test(drill.alone.flow), false);

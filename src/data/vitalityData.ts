@@ -535,7 +535,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     name: 'Deep Abdominal Breathing Protocol',
     category: 'solo',
     focus: 'The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation.',
-    setup: 'Stand erect in open outdoor air or before an open window with feet shoulder-width apart.',
+    setup: 'Stand erect in open outdoor air or before an open window with feet shoulder-width apart. Draw the breath for 10 to 15 minutes, morning and evening.',
     execution:
       'Draw air deep into the lungs for 10 to 15 minutes, forcing the lowest abdominal wall to extend outward prominently on inhalation and contract firmly toward the spine on exhalation. Rest and repeat morning and evening.',
     alone: {
