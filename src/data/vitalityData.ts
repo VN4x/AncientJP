@@ -539,7 +539,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     execution:
       'Draw air deep into the lungs for 10 to 15 minutes, forcing the lowest abdominal wall to extend outward prominently on inhalation and contract firmly toward the spine on exhalation. Rest and repeat morning and evening.',
     alone: {
-      flow: 'Already a one-person drill. Stand at an open window. The breath itself is drawn for 10 to 15 minutes, morning and evening. Let the belly drive one breath out for five counts while the ribs stay quiet, then let the ribs widen while the belly yields. Stop if the heart pounds violently.',
+      flow: 'Already a one-person drill. Stand at an open window. The breath itself is drawn for 10 to 15 minutes, morning and evening, the lowest abdominal wall extending outward prominently on inhalation and contracting firmly toward the spine on exhalation. Let the belly drive one breath out for five counts while the ribs stay quiet, then let the ribs widen while the belly yields. Stop if the heart pounds violently.',
       implements: [
         { name: 'Two limbs', how: 'Hands rest on the lower ribs. As the belly expands, the hands resist it lightly; as you breathe out, the hands follow without collapsing the chest.' },
         { name: 'Doorway', how: 'Stand in the frame, fingertips on both jambs, and breathe so the chest opens into the doorway without the neck reaching.' },
