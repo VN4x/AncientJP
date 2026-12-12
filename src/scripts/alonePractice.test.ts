@@ -68,7 +68,7 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_ORDER, /deep diaphragmatic breath at the window/);
   assert.match(ALONE_DAY_ORDER, /lowest muscles of the abdomen/);
   assert.match(ALONE_DAY_ORDER, /After the practice, a near-boiling soak, then a cold rinse or shower/);
-  assert.match(ALONE_DAY_ORDER, /light food, chiefly rice and vegetables, and a daily flush of cool pure water approaching a gallon/);
+  assert.match(ALONE_DAY_ORDER, /light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours/);
   assert.match(ALONE_DAY_ORDER, /The legs carry the march\. They are not the wellspring of stamina/);
   assert.match(ALONE_DAY_ORDER, /at least 10 hours for leanness/);
   assert.match(ALONE_DAY_ORDER, /not more than 5 or 6 hours for a short reduction/);
