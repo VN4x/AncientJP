@@ -58,6 +58,15 @@ test('drill 06 alone focus is the chest opening, not the throat counter', () => 
   assert.match(page.slice(focusAt - 80, focusAt), /company === 'alone'/);
 });
 
+test('the deep-breathing alone flow draws the breath for 10 to 15 minutes, morning and evening', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.id === 'deep-breathing');
+  assert.ok(drill?.alone);
+  assert.match(drill.alone.flow, /The breath itself is drawn for 10 to 15 minutes, morning and evening/);
+  assert.match(drill.alone.flow, /one breath out for five counts/);
+  assert.match(drill.execution, /Draw air deep into the lungs for 10 to 15 minutes/);
+  assert.equal(/\bthroat\b|\bjaw\b/i.test(drill.alone.flow), false);
+});
+
 test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
   assert.match(ALONE_DAY_LIMIT, /Hand-edge strikes stay light/);
