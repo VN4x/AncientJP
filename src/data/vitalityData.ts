@@ -92,7 +92,7 @@ export const SAMURAI_TIERS = [
   {
     tier: 'Internal Foundation',
     element: 'Kaen · Digestive Fire',
-    description: 'Digestive purity, stomach health, and strategic hyper-hydration form the unencumbered metabolic engine.',
+    description: 'Preserving the digestive tract as the primary engine of vital energy, recognizing that all functional strength rests upon clean assimilation.',
   },
   {
     tier: 'External Conditioning',

@@ -65,6 +65,15 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the Internal Foundation tier calls the digestive tract the primary engine of vital energy', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Preserving the digestive tract as the primary engine of vital energy, recognizing that all functional strength rests upon clean assimilation/,
+  );
+  assert.equal(page.includes('unencumbered metabolic engine'), false);
+});
+
 test('the Even Temper tier keeps composure and emotional equilibrium', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(
