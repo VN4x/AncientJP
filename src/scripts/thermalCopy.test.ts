@@ -65,6 +65,15 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the Anatomical Mastery line optimizes mechanical leverage in exertion and defensive combat', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /understands physical vulnerabilities, pressure points, and nerve centers to optimize mechanical leverage in both athletic exertion and defensive combat/,
+  );
+  assert.equal(page.includes('superficial muscular hypertrophy'), false);
+});
+
 test('the Mental Temperance pillar says anger accelerates physical fatigue', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(

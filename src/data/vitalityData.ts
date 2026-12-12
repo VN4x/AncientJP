@@ -126,7 +126,7 @@ export const FOUR_PILLARS: Pillar[] = [
     title: 'Anatomical Mastery',
     subtitle: 'Mechanical Leverage & Resistant Strength',
     historicalPrinciple:
-      'Passed down through warrior schools such as that of Inouye San, veteran master instructor to the Nagasaki police department, anatomical mastery maps physical vulnerabilities, pressure points, and nerve centers—building functional leverage rather than superficial muscular hypertrophy.',
+      'Passed down through warrior schools such as that of Inouye San, veteran master instructor to the Nagasaki police department, anatomical mastery understands physical vulnerabilities, pressure points, and nerve centers to optimize mechanical leverage in both athletic exertion and defensive combat.',
     operationalPractice:
       'Train daily with partner and self-resistant movements ("The Struggle", wrist-to-wrist arcs, back-to-back lifts, pole tensioning) and agility fall-and-recovery drills.',
     contemporaryLens:
