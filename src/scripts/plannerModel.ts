@@ -138,7 +138,7 @@ export function timelineItems(input: {
   const wake = input.wakeTime;
   const items: TimelineItem[] = [
     { id: 't-wake', time: wake, title: 'Wake & Open Windows', detail: 'Air out sleeping space + 16 oz cool spring/distilled water flush.' },
-    { id: 't-breath-am', time: addMinutes(wake, 15), title: 'Morning Deep Abdominal Breathing', detail: '10–15 min open-window diaphragmatic expansion & contraction.' },
+    { id: 't-breath-am', time: addMinutes(wake, 15), title: 'Morning Deep Abdominal Breathing', detail: '10–15 min at an open window. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation.' },
     { id: 't-walk', time: addMinutes(wake, 30), title: `Morning Dew Walk (${input.walkMinutes} min)`, detail: `${input.walkDistanceKm} km (${input.walkSteps} steps). Barefoot in morning dew if outdoors.` },
     { id: 't-breakfast', time: addMinutes(wake, 85), title: meals.breakfast?.label || '', detail: mealText(meals.breakfast) },
     { id: 't-hands', time: addMinutes(wake, 180), title: 'Light Hand-Edge Strikes (Set 1–2)', detail: 'Light springy recoil blows against wooden desk/chair arm (outer hand edge). Stop if the edge bruises or a joint complains.' },
