@@ -16,7 +16,7 @@ test('the metabolism card rises stomach, heart and lungs, skin, then legs', () =
     assert.equal(level.role, 'Makes the level');
   }
   assert.equal(METABOLISM_LEVELS[3].role, 'Carries it');
-  assert.equal(METABOLISM_LEVELS[0].note, 'Light food, chiefly rice and vegetables, and a daily flush of cool pure water approaching a gallon.');
+  assert.equal(METABOLISM_LEVELS[0].note, 'Light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours.');
   assert.equal(METABOLISM_LEVELS[1].note, 'Deep diaphragmatic breathing that moves the lowest muscles of the abdomen.');
   assert.equal(METABOLISM_LEVELS[2].note, 'Near-boiling soak, then a cold rinse or shower that locks in body heat.');
   assert.equal(METABOLISM_LEVELS[3].note, 'They carry the march. They are not the wellspring of stamina.');
