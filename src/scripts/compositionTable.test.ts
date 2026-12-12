@@ -132,6 +132,8 @@ test('roadmap task p1-1 says morning and evening breathing', () => {
   const task = INTEGRATION_PHASES.flatMap((phase) => phase.tasks).find((item) => item.id === 'p1-1');
   assert.ok(task);
   assert.match(task.text, /Practice morning and evening deep abdominal breathing/);
+  assert.match(task.text, /10–15 minutes upon waking and before retiring/);
+  assert.match(task.text, /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
   assert.equal(task.text.includes('morning & evening'), false);
 });
 
