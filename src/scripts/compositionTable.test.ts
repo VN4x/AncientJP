@@ -421,6 +421,14 @@ test('the summer breakfast names a modest portion of cooked fresh fish', () => {
   assert.equal(meals.breakfast.items.includes('Modest cooked fresh fish'), false);
 });
 
+test('the nutrition opening calls nutrition the primary fuel source', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Nutrition serves as the primary fuel source for human energy production and metabolic renewal/,
+  );
+});
+
 test('the nutrition opening avoids heavy culinary preparations for easily assimilated whole foods', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(
