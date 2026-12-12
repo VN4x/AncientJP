@@ -594,6 +594,15 @@ test('the nutrition plate calls evening lettuce a sedative', () => {
   assert.equal(page.includes('effortless digestion'), false);
 });
 
+test('the Japanese home line calls weakness an unnatural eccentricity, not an inevitable natural variance', () => {
+  const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Physical weakness, chronic fatigue, or long illness is viewed not as an inevitable natural variance, but as an unnatural eccentricity or freak occurrence/,
+  );
+  assert.equal(page.includes('not as ordinary variance'), false);
+});
+
 test('the Japanese home line says digestive purity supersedes raw physical force', () => {
   const page = readFileSync(new URL('../pages/index.astro', import.meta.url), 'utf8');
   assert.match(
