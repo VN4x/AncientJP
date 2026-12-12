@@ -154,7 +154,7 @@ export const FOUR_PILLARS: Pillar[] = [
     historicalPrinciple:
       'Physical weakness, chronic fatigue, or long illness is viewed not as an inevitable natural variance, but as an unnatural eccentricity or freak occurrence. Hancock writes that the Japanese look upon lack of fitness as a freak or an eccentricity. Uncontrolled anger acts as a poisonous irritant to the heart, destabilizing nervous equilibrium and accelerating physical fatigue.',
     operationalPractice:
-      'Pair morning and evening deep abdominal breathing (10–15 minutes) with deliberate emotional composure under physical and environmental stress.',
+      'Pair morning and evening deep abdominal breathing (10–15 minutes) with deliberate emotional composure under physical and environmental stress. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation.',
     contemporaryLens:
       'Slow diaphragmatic breathing (exhale longer than inhale) directly activates vagal tone, dampening amygdala reactivity and catecholamine spikes that strain arterial walls.',
     accent: 'water',
