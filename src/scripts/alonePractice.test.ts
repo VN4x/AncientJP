@@ -123,11 +123,14 @@ test('the wrist-and-arm lines stop if a joint complains', () => {
   assert.match(doorway?.how || '', /Stop if a joint complains/);
 });
 
-test('the back-to-back two-limbs line stops if the low back pinches', () => {
+test('the back-to-back lines stop if the low back pinches', () => {
   const drill = MOVEMENT_MATRIX.find((item) => item.id === 'back-to-back-lift');
   const limbs = drill?.alone?.implements.find((tool) => tool.name === 'Two limbs');
   assert.match(limbs?.how || '', /Clasp your hands behind the waist/);
   assert.match(limbs?.how || '', /Stop if the low back pinches/);
+  const stick = drill?.alone?.implements.find((tool) => tool.name === 'Wooden stick');
+  assert.match(stick?.how || '', /Hinge forward as if lifting/);
+  assert.match(stick?.how || '', /Stop if the low back pinches/);
   assert.match(drill?.alone?.flow || '', /Stop if the low back pinches/);
 });
 
