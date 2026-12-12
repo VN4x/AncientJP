@@ -148,6 +148,9 @@ test('the seated-leg lines stop if a joint complains', () => {
   assert.match(drill?.execution || '', /Stop if a joint complains/);
   assert.match(drill?.alone?.flow || '', /Do not bounce/);
   assert.match(drill?.alone?.flow || '', /Stop if a joint complains/);
+  const limbs = drill?.alone?.implements.find((tool) => tool.name === 'Two limbs');
+  assert.match(limbs?.how || '', /Lift both and let them push/);
+  assert.match(limbs?.how || '', /Stop if a joint complains/);
 });
 
 test('the alone day order shows the throat and jaw limit', () => {
