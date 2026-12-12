@@ -579,6 +579,14 @@ test('the maintain dinner row names the night-time sedative', () => {
   assert.equal(maintain.dinner.shortLabel.includes('DINNER + SEDATIVE'), false);
 });
 
+test('the exclusion section names the complete absence of land meats, dairy, tea-milk, and refined sugars', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Complete absence of land meats, dairy, tea-milk mixtures, and refined sugars/,
+  );
+});
+
 test('the botanical card names enzyme-rich plants, evening sedatives, and hot-boiled roots', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   const view = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
