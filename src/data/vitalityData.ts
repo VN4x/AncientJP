@@ -185,6 +185,7 @@ export const NUTRITIONAL_PILLARS = {
   },
   botanical: {
     title: 'Vegetable & Botanical Dynamics',
+    summary: 'Raw enzyme-rich plants, evening sedatives, and hot-boiled roots.',
     cards: [
       {
         name: 'Raw Vegetables',

@@ -579,6 +579,13 @@ test('the maintain dinner row names the night-time sedative', () => {
   assert.equal(maintain.dinner.shortLabel.includes('DINNER + SEDATIVE'), false);
 });
 
+test('the botanical card names enzyme-rich plants, evening sedatives, and hot-boiled roots', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  const view = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(page, /Raw enzyme-rich plants, evening sedatives, and hot-boiled roots/);
+  assert.match(view, /NUTRITIONAL_PILLARS\.botanical\.summary/);
+});
+
 test('the botanical section heading says Night-time Sedatives', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(page, /Raw Vegetables, Night-time Sedatives &amp; Boiled Delicacies/);
