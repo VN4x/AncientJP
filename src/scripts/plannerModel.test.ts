@@ -206,6 +206,7 @@ test('the breath timer says the abdominal wall moves beside the circle', () => {
   assert.ok(rest > circleEnd);
   assert.match(page.slice(circleEnd, rest), /breathPhase === 'Complete'/);
   assert.equal(page.slice(circle, circleEnd).includes('Rest and repeat'), false);
+  assert.match(page.slice(circle, circleEnd), /x-show="breathPhase !== 'Complete'" x-text="breathCountdown"/);
   assert.equal(page.includes('Abdominal Lung Expansion'), false);
   assert.equal(page.includes('Diaphragmatic Breathing Pacer</span>'), false);
 });

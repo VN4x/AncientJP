@@ -698,7 +698,7 @@ import KanjiSeal from '../components/KanjiSeal.astro';
                 :style="'transform: scale(' + breathScale + ');'"
               >
                 <span class="stat-mono text-xs font-bold uppercase tracking-wider text-sky-200" x-text="breathPhase">Ready</span>
-                <span class="stat-mono mt-1 text-3xl font-bold text-white" x-text="breathCountdown">5</span>
+                <span class="stat-mono mt-1 text-3xl font-bold text-white" x-show="breathPhase !== 'Complete'" x-text="breathCountdown">5</span>
               </div>
               <p
                 x-show="breathPreset === 'traditional' && breathPhase !== 'Complete'"
