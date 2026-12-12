@@ -453,6 +453,14 @@ test('the nutrition opening avoids heavy culinary preparations for easily assimi
   assert.equal(page.includes('visceral sluggishness'), false);
 });
 
+test('the seasonal opening says requirements fluctuate with temperature and seasonal stress', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Human nutritional requirements fluctuate with ambient temperature and seasonal environmental stresses/,
+  );
+});
+
 test('the seasonal opening says pure ingredients give a flexible seasonal nutrition', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(
