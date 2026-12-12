@@ -102,7 +102,7 @@ export const SAMURAI_TIERS = [
   {
     tier: 'Psychological Governance',
     element: 'Fudōshin · Even Temper',
-    description: 'Absolute emotional composure ("even temper") protecting the heart and autonomic nervous system from enervation.',
+    description: 'Maintaining absolute composure and emotional equilibrium to protect the heart and nervous system from enervation.',
   },
 ];
 

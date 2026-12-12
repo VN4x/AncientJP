@@ -65,6 +65,15 @@ test('the home hydropathy card names a near-boiling soak then a cold rinse', () 
   assert.equal(page.includes('cold plunge'), false);
 });
 
+test('the Even Temper tier keeps composure and emotional equilibrium', () => {
+  const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /Maintaining absolute composure and emotional equilibrium to protect the heart and nervous system from enervation/,
+  );
+  assert.equal(page.includes('autonomic nervous system from enervation'), false);
+});
+
 test('the Anatomical Mastery line optimizes mechanical leverage in exertion and defensive combat', () => {
   const page = readFileSync(new URL('../data/vitalityData.ts', import.meta.url), 'utf8');
   assert.match(
