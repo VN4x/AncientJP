@@ -594,6 +594,15 @@ test('the nutrition plate calls evening lettuce a sedative', () => {
   assert.equal(page.includes('effortless digestion'), false);
 });
 
+test('the lineage note says these principles enable complete physiological governance', () => {
+  const page = readFileSync(new URL('../components/PillarExplorer.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /these principles enable the individual to achieve complete physiological governance/,
+  );
+  assert.equal(page.includes('Transmitted through specialized warrior schools'), false);
+});
+
 test('the pillar footer calls digestive health the bedrock of physical power', () => {
   const page = readFileSync(new URL('../components/PillarExplorer.astro', import.meta.url), 'utf8');
   assert.match(
