@@ -453,6 +453,14 @@ test('the nutrition opening avoids heavy culinary preparations for easily assimi
   assert.equal(page.includes('visceral sluggishness'), false);
 });
 
+test('the seasonal opening says pure ingredients give a flexible seasonal nutrition', () => {
+  const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
+  assert.match(
+    page,
+    /By strategically combining these pure, unadulterated ingredients across varying thermal and environmental demands, the traditional system provides a flexible, seasonal approach to daily nutrition/,
+  );
+});
+
 test('the nutrition close says vitalization blends diet with fluid and environmental exposure', () => {
   const page = readFileSync(new URL('../pages/nutrition.astro', import.meta.url), 'utf8');
   assert.match(
