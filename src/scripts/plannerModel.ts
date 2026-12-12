@@ -177,7 +177,7 @@ export function timelineItems(input: {
       detail: '20-min near-boiling soak followed immediately by a cold rinse or shower.',
     },
     { id: 't-dinner', time: addMinutes(wake, 690), title: meals.dinner?.label || '', detail: mealText(meals.dinner) },
-    { id: 't-breath-pm', time: addMinutes(wake, bedDelta - 35), title: 'Evening Breath & Even Temper Review', detail: '10–15 min diaphragmatic breathing + release daily tension.' },
+    { id: 't-breath-pm', time: addMinutes(wake, bedDelta - 35), title: 'Evening Breath & Even Temper Review', detail: '10–15 min. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation. Then release daily tension.' },
     { id: 't-sleep', time: addMinutes(wake, bedDelta), title: 'Ventilated Night-Air Sleep', detail: `Target: ${targetSleepHours(input.goal)}. Loose attire, open window airflow.` },
   );
 

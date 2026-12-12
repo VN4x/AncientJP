@@ -122,6 +122,9 @@ test('breath presets and the markdown export keep their labels', () => {
   assert.match(morning?.detail || '', /10–15 min at an open window/);
   assert.match(morning?.detail || '', /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
   assert.equal(/expansion & contraction/.test(morning?.detail || ''), false);
+  const evening = items.find((item) => item.id === 't-breath-pm');
+  assert.match(evening?.detail || '', /10–15 min\. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation\. Then release daily tension/);
+  assert.equal(/diaphragmatic breathing/i.test(evening?.detail || ''), false);
   const text = markdownPlan({
     date: '2026-12-05',
     displayWeight: 72,
@@ -143,6 +146,7 @@ test('breath presets and the markdown export keep their labels', () => {
   });
   assert.match(text, /historical gallon/);
   assert.match(text, /The lowest abdominal wall extends outward prominently on inhalation/);
+  assert.match(text, /Evening Breath & Even Temper Review: 10–15 min\. The lowest abdominal wall/);
   assert.match(text, /Water logged today: 16 oz of 128 oz/);
   assert.match(text, /Sleep Target: 7 or 8 hours/);
   assert.match(text, /- \[x\] \*\*06:30\*\* — Wake & Open Windows/);
