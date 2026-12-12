@@ -94,6 +94,8 @@ test('the corner struggle wall line places the feet as far back and wide apart a
   assert.match(doorway?.how || '', /Elbows stay soft/);
   assert.equal(/as in the partner stance/i.test(doorway?.how || ''), false);
   assert.match(drill?.alone?.flow || '', /feet as far back and wide apart as possible/);
+  assert.match(drill?.alone?.flow || '', /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
+  assert.equal(/keep the breath low/i.test(drill?.alone?.flow || ''), false);
   assert.match(drill?.alone?.flow || '', /Stop if you pant or the heart races/);
 });
 
