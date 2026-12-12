@@ -142,6 +142,12 @@ test('the back-to-back lines stop if the low back pinches', () => {
   assert.match(drill?.execution || '', /Stop if the low back pinches/);
 });
 
+test('the seated-leg partner line stops if a joint complains', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.id === 'seated-leg-resistance');
+  assert.match(drill?.execution || '', /drive the opponent backward/);
+  assert.match(drill?.execution || '', /Stop if a joint complains/);
+});
+
 test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
   assert.match(ALONE_DAY_LIMIT, /Hand-edge strikes stay light/);

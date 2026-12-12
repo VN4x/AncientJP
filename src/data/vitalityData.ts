@@ -615,7 +615,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     focus: 'Quadricep, hamstring, and hip adductor/abductor power',
     setup: 'Both practitioners sit on the floor facing each other, trunks erect, palms braced firmly on the ground behind them for arm support.',
     execution:
-      'Press the flat of the right foot against the flat of the opponent’s left foot, raising engaged feet high while applying maximum force to drive the opponent backward. Repeat with inside ankle-to-ankle, mid-shin, and knee-to-knee contact.',
+      'Press the flat of the right foot against the flat of the opponent’s left foot, raising engaged feet high while applying maximum force to drive the opponent backward. Repeat with inside ankle-to-ankle, mid-shin, and knee-to-knee contact. Stop if a joint complains.',
     alone: {
       flow: 'Sit as the book describes, but set one foot against the other, or one foot against the wall. For five counts the right leg drives and the left yields only a little. For five counts they reverse. Run the same trade at the soles, then the inner ankles, then the shins, then the knees. Hands stay on the floor behind you. Do not bounce.',
       implements: [
