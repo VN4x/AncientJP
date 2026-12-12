@@ -200,6 +200,8 @@ test('the breath timer says the abdominal wall moves beside the circle', () => {
   assert.match(page, /x-if="breathPreset !== 'traditional'"/);
   assert.match(page, /<option value="5">5 min<\/option>/);
   assert.match(page, /if \(breathPreset === 'traditional' && breathSessionMin < 10\) breathSessionMin = 10/);
+  assert.match(page, /x-show="breathPreset === 'traditional'">Morning and evening<\/span>/);
+  assert.match(page, /x-show="breathPreset !== 'traditional'" x-cloak>Target<\/span>/);
   assert.equal(page.includes('Abdominal Lung Expansion'), false);
   assert.equal(page.includes('Diaphragmatic Breathing Pacer</span>'), false);
 });
