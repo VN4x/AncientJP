@@ -600,7 +600,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     alone: {
       flow: 'You cannot lift a second person alone, so the stick or the doorframe takes their weight and your two arms argue over it. Hinge forward for five counts while the hands try to keep the stick from rising, then return tall for five counts while the back resists the hands pulling you down. The neck stays long. Stop if the low back pinches.',
       implements: [
-        { name: 'Two limbs', how: 'Clasp your hands behind the waist. One elbow draws back while the other elbow resists, then they swap, and only then hinge a little at the hips.' },
+        { name: 'Two limbs', how: 'Clasp your hands behind the waist. One elbow draws back while the other elbow resists, then they swap, and only then hinge a little at the hips. Stop if the low back pinches.' },
         { name: 'Wooden stick', how: 'Rest a broom handle across the shoulders, hands wider than the shoulders. Hinge forward as if lifting, while each hand in turn tries to press its end of the stick down.' },
         { name: 'Doorway', how: 'Hold both jambs behind you. Lean the chest forward through the frame while the hands hold you. Come back upright against that hold. Do not hang from the neck.' },
         { name: 'Wall corner', how: 'Shoulder blades touch the walls, feet a step forward. Press the back into the corner while the hands, clasped at the waist, pull forward. Alternate which shoulder presses harder.' },
