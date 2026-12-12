@@ -51,6 +51,8 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.match(page, /Dietary Restriction/);
   assert.equal(page.includes('Targeted Elimination'), false);
   assert.match(page, /Systematically eliminate starches/);
+  assert.match(page, /raw\/boiled green vegetables/);
+  assert.equal(page.includes('raw or boiled green vegetables'), false);
   assert.equal(page.includes('Systematically remove'), false);
   const start = page.indexOf('Near-boiling soak, then cold');
   assert.ok(start > 0);
