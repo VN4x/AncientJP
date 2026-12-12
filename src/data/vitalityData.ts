@@ -660,7 +660,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
     focus: 'Grip density, forearm power, dynamic balance & safe falling',
     setup: 'Two practitioners grasp a short, stout bamboo pole held horizontally between them.',
     execution:
-      'Engage in mutual pulling, pushing, and twisting contests to build grip density and bodily equilibrium.',
+      'Engage in mutual pulling, pushing, and twisting contests to build grip density and bodily equilibrium. Stop if a joint complains.',
     extraTitle: 'Solo Agility & Safe-Falling Drills',
     extraText:
       'Hop on one leg while delivering backward mule-kicks; practice cat-like forward bounds; fall safely onto the sides (never landing flat on the back) followed by lightning-fast recovery springs to the feet.',
