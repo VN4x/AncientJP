@@ -58,6 +58,7 @@ test('the obesity protocol paragraph keeps the soak before the cold', () => {
   assert.match(slice, /twenty minutes in a near-boiling soak/);
   assert.match(slice, /cold rinse or shower/);
   assert.match(slice, /do not replace the soak/);
+  assert.match(slice, /The intense cold forces immediate vascular contraction, driving rapid calorie consumption for internal thermogenesis/);
   assert.match(slice, /winter ice-breaking baths/i);
   assert.equal(slice.includes('Cold water immersion'), false);
   assert.equal(/42|45/.test(slice), false);
