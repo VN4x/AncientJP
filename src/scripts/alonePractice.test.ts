@@ -134,6 +134,9 @@ test('the back-to-back lines stop if the low back pinches', () => {
   const doorway = drill?.alone?.implements.find((tool) => tool.name === 'Doorway');
   assert.match(doorway?.how || '', /Do not hang from the neck/);
   assert.match(doorway?.how || '', /Stop if the low back pinches/);
+  const corner = drill?.alone?.implements.find((tool) => tool.name === 'Wall corner');
+  assert.match(corner?.how || '', /Press the back into the corner/);
+  assert.match(corner?.how || '', /Stop if the low back pinches/);
   assert.match(drill?.alone?.flow || '', /Stop if the low back pinches/);
 });
 
