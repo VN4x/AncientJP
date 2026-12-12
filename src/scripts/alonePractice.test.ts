@@ -131,6 +131,9 @@ test('the back-to-back lines stop if the low back pinches', () => {
   const stick = drill?.alone?.implements.find((tool) => tool.name === 'Wooden stick');
   assert.match(stick?.how || '', /Hinge forward as if lifting/);
   assert.match(stick?.how || '', /Stop if the low back pinches/);
+  const doorway = drill?.alone?.implements.find((tool) => tool.name === 'Doorway');
+  assert.match(doorway?.how || '', /Do not hang from the neck/);
+  assert.match(doorway?.how || '', /Stop if the low back pinches/);
   assert.match(drill?.alone?.flow || '', /Stop if the low back pinches/);
 });
 

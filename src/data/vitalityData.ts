@@ -602,7 +602,7 @@ export const MOVEMENT_MATRIX: MovementProtocol[] = [
       implements: [
         { name: 'Two limbs', how: 'Clasp your hands behind the waist. One elbow draws back while the other elbow resists, then they swap, and only then hinge a little at the hips. Stop if the low back pinches.' },
         { name: 'Wooden stick', how: 'Rest a broom handle across the shoulders, hands wider than the shoulders. Hinge forward as if lifting, while each hand in turn tries to press its end of the stick down. Stop if the low back pinches.' },
-        { name: 'Doorway', how: 'Hold both jambs behind you. Lean the chest forward through the frame while the hands hold you. Come back upright against that hold. Do not hang from the neck.' },
+        { name: 'Doorway', how: 'Hold both jambs behind you. Lean the chest forward through the frame while the hands hold you. Come back upright against that hold. Do not hang from the neck. Stop if the low back pinches.' },
         { name: 'Wall corner', how: 'Shoulder blades touch the walls, feet a step forward. Press the back into the corner while the hands, clasped at the waist, pull forward. Alternate which shoulder presses harder.' },
       ],
     },
