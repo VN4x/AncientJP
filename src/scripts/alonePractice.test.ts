@@ -162,6 +162,13 @@ test('the seated-leg lines stop if a joint complains', () => {
   assert.match(doorway?.how || '', /Stop if a joint complains/);
 });
 
+test('the pole stick line stops if a joint complains', () => {
+  const drill = MOVEMENT_MATRIX.find((item) => item.id === 'pole-tensioning-agility');
+  const stick = drill?.alone?.implements.find((tool) => tool.name === 'Wooden stick');
+  assert.match(stick?.how || '', /Keep it clear of the face and of glass/);
+  assert.match(stick?.how || '', /Stop if a joint complains/);
+});
+
 test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_LIMIT, /do not press the throat or jaw/i);
   assert.match(ALONE_DAY_LIMIT, /Hand-edge strikes stay light/);
