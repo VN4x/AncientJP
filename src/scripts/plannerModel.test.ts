@@ -79,6 +79,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.equal(maintain.find((item) => item.id === 't-sleep')?.time, '22:30');
   assert.equal(maintain.find((item) => item.id === 't-sleep')?.detail, 'Target: 7 or 8 hours. Loose attire, open window airflow.');
   assert.equal(maintain.find((item) => item.id === 't-drill')?.detail.startsWith('"The Struggle"'), true);
+  assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Stop if you pant or the heart races/);
   assert.equal(maintain.some((item) => item.id === 't-lunch'), true);
   assert.equal(maintain.some((item) => item.id === 't-vibecode'), false);
 
