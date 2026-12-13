@@ -91,6 +91,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   const seated = day('maintain', false, 4).find((item) => item.id === 't-drill')?.detail || '';
   assert.match(seated, /^Seated Leg Resistance \(Foot, Ankle, Shin & Knee\) \+ evening hand-edge set/);
   assert.match(seated, /Do not bounce/);
+  assert.match(seated, /Stop if a joint complains/);
   const pole = day('maintain', false, 6).find((item) => item.id === 't-drill')?.detail || '';
   assert.match(pole, /^Bamboo Pole Tensioning & Side-Falling Agility \+ evening hand-edge set/);
   assert.match(pole, /Keep the stick clear of the face and of glass/);
