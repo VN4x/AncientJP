@@ -119,6 +119,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(wrist, /The right arm tries to rise and sweep out while the left presses it down and in/);
   assert.match(wrist, /Reverse/);
   assert.match(wrist, /Repeat the same argument at the elbows and then with the arms crossed at the chest/);
+  assert.match(wrist, /Hold a light band in both hands at the waist/);
   assert.match(wrist, /The resisting arm never stops the arc dead/);
   assert.match(wrist, /Stop if a joint complains/);
   const back = day('maintain', false, 3).find((item) => item.id === 't-drill')?.detail || '';
