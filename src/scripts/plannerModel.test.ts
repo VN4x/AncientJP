@@ -94,7 +94,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   const obesityBath = day('obesity').find((item) => item.id === 't-bath')?.detail || '';
   assert.equal(obesityBath, '20-min near-boiling soak followed immediately by a cold rinse or shower.');
   assert.equal(/42|45/.test(obesityBath), false);
-  assert.equal(day('obesity').find((item) => item.id === 't-sleep')?.detail, 'Target: not more than 5 or 6 hours. Loose attire, open window airflow.');
+  assert.equal(day('obesity').find((item) => item.id === 't-sleep')?.detail, 'Target: not more than 5 or 6 hours. The short figure is not a standing bedtime. Loose attire, open window airflow.');
   assert.match(day('maintain', false, 5).find((item) => item.id === 't-drill')?.detail || '', /no neck compression/);
 });
 

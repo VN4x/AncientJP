@@ -178,7 +178,7 @@ export function timelineItems(input: {
     },
     { id: 't-dinner', time: addMinutes(wake, 690), title: meals.dinner?.label || '', detail: mealText(meals.dinner) },
     { id: 't-breath-pm', time: addMinutes(wake, bedDelta - 35), title: 'Evening Breath & Even Temper Review', detail: '10–15 min. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation. Let the belly drive one breath out for five counts while the ribs stay quiet. Then let the ribs widen while the belly yields. Stop if the heart pounds violently. Then release daily tension.' },
-    { id: 't-sleep', time: addMinutes(wake, bedDelta), title: 'Ventilated Night-Air Sleep', detail: `Target: ${targetSleepHours(input.goal)}. Loose attire, open window airflow.` },
+    { id: 't-sleep', time: addMinutes(wake, bedDelta), title: 'Ventilated Night-Air Sleep', detail: `Target: ${targetSleepHours(input.goal)}.${input.goal === 'obesity' ? ' The short figure is not a standing bedtime.' : ''} Loose attire, open window airflow.` },
   );
 
   return items;
