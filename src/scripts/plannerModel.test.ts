@@ -98,6 +98,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Alternate which side wins/);
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Press the chest toward the corner while the arms push the walls away/);
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Hands on both jambs at shoulder height/);
+  assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /The forearms are on both walls/);
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /The body is slanted back/);
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Lean through the frame, then let the arms push you back to the start/);
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /The hands push the stick away while the chest pushes into it/);
