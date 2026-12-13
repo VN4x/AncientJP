@@ -194,6 +194,7 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_ORDER, /deep diaphragmatic breath at the window with the feet shoulder-width apart/);
   assert.match(ALONE_DAY_ORDER, /the lowest abdominal wall extending outward prominently on inhalation and contracting firmly toward the spine on exhalation/);
   assert.match(ALONE_DAY_ORDER, /The breath itself is drawn for 10 to 15 minutes, morning and evening/);
+  assert.match(ALONE_DAY_ORDER, /Let the belly drive one breath out for five counts while the ribs stay quiet/);
   assert.match(ALONE_DAY_ORDER, /Stop if the heart pounds violently/);
   assert.match(ALONE_DAY_ORDER, /corner struggle, feet as far back and wide apart as possible/);
   assert.match(ALONE_DAY_ORDER, /Stop if you pant or the heart races/);
