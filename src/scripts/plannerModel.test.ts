@@ -82,6 +82,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   const breathDrill = day('maintain', false, 0).find((item) => item.id === 't-drill')?.detail || '';
   assert.match(breathDrill, /^Deep Abdominal Breathing \+ Self-Resistant Arm Arcs \+ evening hand-edge set/);
   assert.match(breathDrill, /Let the belly drive one breath out for five counts while the ribs stay quiet/);
+  assert.match(breathDrill, /Then let the ribs widen while the belly yields/);
   assert.match(breathDrill, /Stop if the heart pounds violently/);
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Feet as far back and wide apart as possible/);
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Stop if you pant or the heart races/);
