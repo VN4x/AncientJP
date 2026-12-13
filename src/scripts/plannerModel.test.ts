@@ -88,6 +88,9 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   const back = day('maintain', false, 3).find((item) => item.id === 't-drill')?.detail || '';
   assert.match(back, /^Back-to-Back Spinal Leverage Lift \+ evening hand-edge set/);
   assert.match(back, /Stop if the low back pinches/);
+  const seated = day('maintain', false, 4).find((item) => item.id === 't-drill')?.detail || '';
+  assert.match(seated, /^Seated Leg Resistance \(Foot, Ankle, Shin & Knee\) \+ evening hand-edge set/);
+  assert.match(seated, /Do not bounce/);
   assert.equal(maintain.some((item) => item.id === 't-lunch'), true);
   assert.equal(maintain.some((item) => item.id === 't-vibecode'), false);
 
