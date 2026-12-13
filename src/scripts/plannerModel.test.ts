@@ -124,6 +124,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(wrist, /Trade hands each arc/);
   assert.match(wrist, /Hold the stick level/);
   assert.match(wrist, /One hand tries to lift its end while the other pins its end down, then they exchange/);
+  assert.match(wrist, /Keep the stick from striking anything/);
   assert.match(wrist, /The resisting arm never stops the arc dead/);
   assert.match(wrist, /Stop if a joint complains/);
   const back = day('maintain', false, 3).find((item) => item.id === 't-drill')?.detail || '';
