@@ -114,6 +114,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(wrist, /The moving arm never goes limp/);
   assert.match(wrist, /One arm arcs outward while the other resists that arc at the wrist, then at the forearm, then at the elbow/);
   assert.match(wrist, /After five counts they swap roles/);
+  assert.match(wrist, /This is the book’s own solo form, extended to an alternating current between the two arms/);
   assert.match(wrist, /The resisting arm never stops the arc dead/);
   assert.match(wrist, /Stop if a joint complains/);
   const back = day('maintain', false, 3).find((item) => item.id === 't-drill')?.detail || '';
