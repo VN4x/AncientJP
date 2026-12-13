@@ -118,6 +118,7 @@ test('the daily rotator does not schedule drill 06 as a throat counter', () => {
   assert.match(detail, /no neck compression/);
   assert.match(detail, /hand-edge strikes stay light/);
   assert.match(detail, /Stop if the edge bruises or a joint complains/);
+  assert.match(detail, /Stop if the neck complains/);
   assert.equal(/Throat Counters/.test(detail), false);
 });
 
