@@ -168,7 +168,7 @@ export function timelineItems(input: {
       id: 't-drill',
       time: addMinutes(wake, 540),
       title: 'Daily Resistant Movement Drill',
-      detail: `${drill} + evening hand-edge set.${input.drillIndex === 1 ? ' Feet as far back and wide apart as possible. Stop if you pant or the heart races.' : ''}${input.drillIndex === 2 ? ' The moving arm never goes limp. The resisting arm never stops the arc dead.' : ''}${input.drillIndex === 5 ? ' Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light. Stop if the edge bruises or a joint complains.' : ''}`,
+      detail: `${drill} + evening hand-edge set.${input.drillIndex === 1 ? ' Feet as far back and wide apart as possible. Stop if you pant or the heart races.' : ''}${input.drillIndex === 2 ? ' The moving arm never goes limp. The resisting arm never stops the arc dead.' : ''}${input.drillIndex === 3 ? ' Stop if the low back pinches.' : ''}${input.drillIndex === 5 ? ' Training limit: no neck compression, no partner drill without a cooperative partner, and hand-edge strikes stay light. Stop if the edge bruises or a joint complains.' : ''}`,
     },
     {
       id: 't-bath',
