@@ -208,6 +208,7 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_ORDER, /the stick twist plus a side fall/);
   assert.match(ALONE_DAY_ORDER, /Keep the stick clear of the face and of glass/);
   assert.match(ALONE_DAY_ORDER, /The fall stays onto the side, never flat on the back/);
+  assert.match(ALONE_DAY_ORDER, /Then rise straight up/);
   assert.match(ALONE_DAY_ORDER, /Stop if a joint complains/);
   assert.match(ALONE_DAY_ORDER, /Morning about fifteen to twenty minutes\. Later, twenty to thirty/);
   assert.equal(ALONE_DAY_ORDER.includes('lowest muscles of the abdomen'), false);
