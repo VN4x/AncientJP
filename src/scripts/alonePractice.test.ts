@@ -197,6 +197,7 @@ test('the alone day order shows the throat and jaw limit', () => {
   assert.match(ALONE_DAY_ORDER, /corner struggle, feet as far back and wide apart as possible/);
   assert.match(ALONE_DAY_ORDER, /Stop if you pant or the heart races/);
   assert.match(ALONE_DAY_ORDER, /the two-arm arcs/);
+  assert.match(ALONE_DAY_ORDER, /The moving arm never goes limp/);
   assert.match(ALONE_DAY_ORDER, /The resisting arm never stops the arc dead/);
   assert.match(ALONE_DAY_ORDER, /the stick hinge/);
   assert.match(ALONE_DAY_ORDER, /Stop if the low back pinches/);
