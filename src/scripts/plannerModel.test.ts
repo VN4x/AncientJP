@@ -83,6 +83,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(maintain.find((item) => item.id === 't-drill')?.detail || '', /Stop if you pant or the heart races/);
   const wrist = day('maintain', false, 2).find((item) => item.id === 't-drill')?.detail || '';
   assert.match(wrist, /^Wrist-to-Wrist & Self-Resistant Forearm Arcs \+ evening hand-edge set/);
+  assert.match(wrist, /The moving arm never goes limp/);
   assert.match(wrist, /The resisting arm never stops the arc dead/);
   assert.equal(maintain.some((item) => item.id === 't-lunch'), true);
   assert.equal(maintain.some((item) => item.id === 't-vibecode'), false);
