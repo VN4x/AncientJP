@@ -143,6 +143,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(back, /Lean the chest forward through the frame while the hands hold you/);
   assert.match(back, /Come back upright against that hold/);
   assert.match(back, /Do not hang from the neck/);
+  assert.match(back, /Shoulder blades touch the walls, feet a step forward/);
   const seated = day('maintain', false, 4).find((item) => item.id === 't-drill')?.detail || '';
   assert.match(seated, /^Seated Leg Resistance \(Foot, Ankle, Shin & Knee\) \+ evening hand-edge set/);
   assert.match(seated, /Do not bounce/);
