@@ -96,6 +96,7 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.match(pole, /Keep the stick clear of the face and of glass/);
   assert.match(pole, /The fall stays onto the side, never flat on the back/);
   assert.match(pole, /Then rise straight up/);
+  assert.match(pole, /Stop if a joint complains/);
   assert.equal(maintain.some((item) => item.id === 't-lunch'), true);
   assert.equal(maintain.some((item) => item.id === 't-vibecode'), false);
 
