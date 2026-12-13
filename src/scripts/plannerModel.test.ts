@@ -122,6 +122,7 @@ test('breath presets and the markdown export keep their labels', () => {
   const morning = items.find((item) => item.id === 't-breath-am');
   assert.match(morning?.detail || '', /10–15 min at an open window/);
   assert.match(morning?.detail || '', /The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation/);
+  assert.match(morning?.detail || '', /Let the belly drive one breath out for five counts while the ribs stay quiet/);
   assert.equal(/expansion & contraction/.test(morning?.detail || ''), false);
   const evening = items.find((item) => item.id === 't-breath-pm');
   assert.match(evening?.detail || '', /10–15 min\. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation\. Then release daily tension/);
