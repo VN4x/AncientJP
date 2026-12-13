@@ -116,10 +116,10 @@ test('sleep wording follows Hancock and the timeline keeps Vibecode optional', (
   assert.equal(lean.some((item) => item.id === 't-lunch'), false);
   assert.equal(lean.find((item) => item.id === 't-bath')?.title, 'Near-Boiling Soak, then Cold Rinse or Shower');
   assert.equal(/Contrast/.test(lean.find((item) => item.id === 't-bath')?.title || ''), false);
-  assert.equal(lean.find((item) => item.id === 't-bath')?.detail, '20-min near-boiling soak followed immediately by a cold rinse or shower.');
-  assert.equal(day('maintain').find((item) => item.id === 't-bath')?.detail, '20-min near-boiling soak followed immediately by a cold rinse or shower.');
+  assert.equal(lean.find((item) => item.id === 't-bath')?.detail, '20-min near-boiling soak followed immediately by a cold rinse or shower. The day keeps light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours.');
+  assert.equal(day('maintain').find((item) => item.id === 't-bath')?.detail, '20-min near-boiling soak followed immediately by a cold rinse or shower. The day keeps light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours.');
   const obesityBath = day('obesity').find((item) => item.id === 't-bath')?.detail || '';
-  assert.equal(obesityBath, '20-min near-boiling soak followed immediately by a cold rinse or shower.');
+  assert.equal(obesityBath, '20-min near-boiling soak followed immediately by a cold rinse or shower. The day keeps light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours.');
   assert.equal(/42|45/.test(obesityBath), false);
   assert.equal(day('obesity').find((item) => item.id === 't-sleep')?.detail, 'Target: not more than 5 or 6 hours. The short figure is not a standing bedtime. Loose attire, open window airflow.');
   assert.match(day('maintain', false, 5).find((item) => item.id === 't-drill')?.detail || '', /no neck compression/);

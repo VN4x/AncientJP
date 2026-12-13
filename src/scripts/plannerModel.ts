@@ -174,7 +174,7 @@ export function timelineItems(input: {
       id: 't-bath',
       time: addMinutes(wake, 615),
       title: 'Near-Boiling Soak, then Cold Rinse or Shower',
-      detail: '20-min near-boiling soak followed immediately by a cold rinse or shower.',
+      detail: '20-min near-boiling soak followed immediately by a cold rinse or shower. The day keeps light food, chiefly rice and vegetables, and approximately one gallon of cool, pure water every 24 hours.',
     },
     { id: 't-dinner', time: addMinutes(wake, 690), title: meals.dinner?.label || '', detail: mealText(meals.dinner) },
     { id: 't-breath-pm', time: addMinutes(wake, bedDelta - 35), title: 'Evening Breath & Even Temper Review', detail: '10–15 min. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation. Let the belly drive one breath out for five counts while the ribs stay quiet. Then let the ribs widen while the belly yields. Stop if the heart pounds violently. Then release daily tension.' },
