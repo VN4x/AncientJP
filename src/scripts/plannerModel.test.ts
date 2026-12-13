@@ -129,6 +129,9 @@ test('breath presets and the markdown export keep their labels', () => {
   const evening = items.find((item) => item.id === 't-breath-pm');
   assert.match(evening?.detail || '', /10–15 min\. The lowest abdominal wall extends outward prominently on inhalation and contracts firmly toward the spine on exhalation\. Let the belly drive one breath out for five counts while the ribs stay quiet\. Then let the ribs widen while the belly yields\. Stop if the heart pounds violently\. Then release daily tension/);
   assert.equal(/diaphragmatic breathing/i.test(evening?.detail || ''), false);
+  const walk = items.find((item) => item.id === 't-walk');
+  assert.match(walk?.detail || '', /Barefoot in morning dew if outdoors/);
+  assert.match(walk?.detail || '', /The legs carry the march\. They are not the wellspring of stamina/);
   const text = markdownPlan({
     date: '2026-12-05',
     displayWeight: 72,
